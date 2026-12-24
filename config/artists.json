@@ -4,251 +4,416 @@
       "id": "oasis",
       "slug": "oasis",
       "name": "Oasis",
-      "aliases": ["Oasis", "Oasis Live"],
+      "aliases": [
+        "Oasis",
+        "Oasis Live"
+      ],
       "watchType": "active",
       "relatedIds": [],
       "newsQuery": "Oasis tour",
       "officialSite": "https://www.oasisinet.com/",
       "ticketmasterKeyword": "Oasis",
-      "onboardingStatus": "pending_signoff",
+      "onboardingStatus": "live",
       "officialUrls": {
         "site": "https://www.oasisinet.com/",
-        "tourPage": "https://www.oasisinet.com/"
+        "tourPage": "https://www.oasisinet.com/live/"
       },
       "ticketmasterAttractionIds": [],
       "artwork": {
-        "squareUrl": "/art/oasis.jpg",
+        "squareUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/04/92/e0/0492e08b-cbcc-9969-9ad6-8f5a0888068c/5051961007107.jpg/1200x1200bb.jpg",
         "album": "(What's the Story) Morning Glory?",
-        "dominantColor": "#8C8B87",
+        "dominantColor": "#312624",
         "source": "itunes"
       },
-      "tributeBlocklist": ["oasis tribute", "definitely mightbe", "noasis"],
-      "sideProjectAllowlist": []
+      "tributeBlocklist": [
+        "noasis",
+        "definitely mightbe",
+        "oesis",
+        "maine road",
+        "oasissy",
+        "faux-asis"
+      ],
+      "sideProjectAllowlist": [],
+      "ownerSignOff": {
+        "signedOffBy": "Raghav Nair",
+        "signedOffAt": "2026-12-24T20:19:00Z",
+        "verifiedOfficialPage": true
+      }
     },
     {
       "id": "robert-plant",
       "slug": "robert-plant",
       "name": "Robert Plant",
-      "aliases": ["Robert Plant", "Saving Grace"],
+      "aliases": [
+        "Robert Plant",
+        "Saving Grace"
+      ],
       "watchType": "active",
-      "relatedIds": ["led-zeppelin"],
+      "relatedIds": [
+        "led-zeppelin"
+      ],
       "newsQuery": "\"Robert Plant\" tour",
       "officialSite": "https://www.robertplant.com/",
       "ticketmasterKeyword": "Robert Plant",
-      "onboardingStatus": "pending_signoff",
+      "onboardingStatus": "live",
       "officialUrls": {
         "site": "https://www.robertplant.com/",
         "tourPage": "https://www.robertplant.com/"
       },
       "ticketmasterAttractionIds": [],
       "artwork": {
-        "squareUrl": "/art/robert-plant.jpg",
-        "album": "Mighty ReArranger",
-        "dominantColor": "#604E3F",
+        "squareUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/7a/8b/f3/7a8bf32d-eca2-9cf0-d82f-9eaf6dbcc8dd/mzi.axeyyxdf.jpg/1200x1200bb.jpg",
+        "album": "Pictures at Eleven",
+        "dominantColor": "#682024",
         "source": "itunes"
       },
-      "tributeBlocklist": ["plant tribute", "led zeppelin experience"],
-      "sideProjectAllowlist": ["saving grace"]
+      "tributeBlocklist": [
+        "letz zep",
+        "zepparella",
+        "lets zeppelin",
+        "the music of led zeppelin",
+        "robert plant tribute"
+      ],
+      "sideProjectAllowlist": [
+        "saving grace",
+        "robert plant & saving grace",
+        "robert plant and saving grace",
+        "robert plant & alison krauss",
+        "band of joy"
+      ],
+      "ownerSignOff": {
+        "signedOffBy": "Raghav Nair",
+        "signedOffAt": "2026-12-24T20:19:00Z",
+        "verifiedOfficialPage": true
+      }
     },
     {
       "id": "eric-clapton",
       "slug": "eric-clapton",
       "name": "Eric Clapton",
-      "aliases": ["Eric Clapton", "Clapton"],
+      "aliases": [
+        "Eric Clapton",
+        "Clapton"
+      ],
       "watchType": "active",
       "relatedIds": [],
       "newsQuery": "\"Eric Clapton\" tour",
       "officialSite": "https://ericclapton.com/",
       "ticketmasterKeyword": "Eric Clapton",
-      "onboardingStatus": "pending_signoff",
+      "onboardingStatus": "live",
       "officialUrls": {
         "site": "https://ericclapton.com/",
         "tourPage": "https://ericclapton.com/pages/tour"
       },
       "ticketmasterAttractionIds": [],
       "artwork": {
-        "squareUrl": "/art/eric-clapton.jpg",
+        "squareUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/4c/5b/17/4c5b1760-0131-ee21-94eb-ca4c28e7bbbb/603497907472.jpg/1200x1200bb.jpg",
         "album": "Unplugged",
-        "dominantColor": "#353033",
+        "dominantColor": "#784437",
         "source": "itunes"
       },
-      "tributeBlocklist": ["clapton tribute", "music of eric clapton", "layla tribute"],
-      "sideProjectAllowlist": []
+      "tributeBlocklist": [
+        "forever eric",
+        "crossroads tribute",
+        "clapton chronicles tribute",
+        "claptonation",
+        "best of clapton tribute"
+      ],
+      "sideProjectAllowlist": [
+        "crossroads guitar festival",
+        "eric clapton & steve winwood"
+      ],
+      "ownerSignOff": {
+        "signedOffBy": "Raghav Nair",
+        "signedOffAt": "2026-12-24T20:19:00Z",
+        "verifiedOfficialPage": true
+      }
     },
     {
       "id": "mark-knopfler",
       "slug": "mark-knopfler",
       "name": "Mark Knopfler",
-      "aliases": ["Mark Knopfler", "Knopfler"],
+      "aliases": [
+        "Mark Knopfler",
+        "Knopfler"
+      ],
       "watchType": "active",
-      "relatedIds": ["dire-straits"],
+      "relatedIds": [
+        "dire-straits"
+      ],
       "newsQuery": "\"Mark Knopfler\" tour",
       "officialSite": "https://www.markknopfler.com/",
       "ticketmasterKeyword": "Mark Knopfler",
-      "onboardingStatus": "pending_signoff",
+      "onboardingStatus": "live",
       "officialUrls": {
         "site": "https://www.markknopfler.com/",
-        "tourPage": "https://www.markknopfler.com/"
+        "tourPage": "https://www.markknopfler.com/news/"
       },
       "ticketmasterAttractionIds": [],
       "artwork": {
-        "squareUrl": "/art/mark-knopfler.jpg",
-        "album": "Golden Heart",
-        "dominantColor": "#452623",
+        "squareUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2e/ed/5b/2eed5bb0-4444-ca06-ba51-2c74db9baa96/06UMGIM35681.rgb.jpg/1200x1200bb.jpg",
+        "album": "Sailing to Philadelphia",
+        "dominantColor": "#254133",
         "source": "itunes"
       },
-      "tributeBlocklist": ["knopfler tribute", "dire straits legacy"],
-      "sideProjectAllowlist": []
+      "tributeBlocklist": [
+        "dire straits experience",
+        "dire straits legacy",
+        "ds:uk",
+        "direstrats",
+        "the music of dire straits"
+      ],
+      "sideProjectAllowlist": [],
+      "ownerSignOff": {
+        "signedOffBy": "Raghav Nair",
+        "signedOffAt": "2026-12-24T20:19:00Z",
+        "verifiedOfficialPage": true
+      }
     },
     {
       "id": "david-gilmour",
       "slug": "david-gilmour",
       "name": "David Gilmour",
-      "aliases": ["David Gilmour", "Gilmour"],
+      "aliases": [
+        "David Gilmour",
+        "Gilmour"
+      ],
       "watchType": "active",
-      "relatedIds": ["pink-floyd", "roger-waters"],
+      "relatedIds": [
+        "pink-floyd",
+        "roger-waters"
+      ],
       "newsQuery": "\"David Gilmour\" tour",
       "officialSite": "https://www.davidgilmour.com/",
       "ticketmasterKeyword": "David Gilmour",
-      "onboardingStatus": "pending_signoff",
+      "onboardingStatus": "live",
       "officialUrls": {
         "site": "https://www.davidgilmour.com/",
-        "tourPage": "https://www.davidgilmour.com/"
+        "tourPage": "https://www.davidgilmour.com/news/"
       },
       "ticketmasterAttractionIds": [],
       "artwork": {
-        "squareUrl": "/art/david-gilmour.jpg",
+        "squareUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/29/bc/bd/29bcbd44-3486-32df-b9e4-9112691061b6/094635569551.jpg/1200x1200bb.jpg",
         "album": "On an Island",
-        "dominantColor": "#2A6E9B",
+        "dominantColor": "#121D47",
         "source": "itunes"
       },
-      "tributeBlocklist": ["gilmour tribute", "brit floyd"],
-      "sideProjectAllowlist": []
+      "tributeBlocklist": [
+        "remember that night",
+        "the gilmour project",
+        "brit floyd",
+        "australian pink floyd",
+        "think floyd"
+      ],
+      "sideProjectAllowlist": [],
+      "ownerSignOff": {
+        "signedOffBy": "Raghav Nair",
+        "signedOffAt": "2026-12-24T20:19:00Z",
+        "verifiedOfficialPage": true
+      }
     },
     {
       "id": "roger-waters",
       "slug": "roger-waters",
       "name": "Roger Waters",
-      "aliases": ["Roger Waters"],
+      "aliases": [
+        "Roger Waters"
+      ],
       "watchType": "active",
-      "relatedIds": ["pink-floyd", "david-gilmour"],
+      "relatedIds": [
+        "pink-floyd",
+        "david-gilmour"
+      ],
       "newsQuery": "\"Roger Waters\" tour",
       "officialSite": "https://rogerwaters.com/",
       "ticketmasterKeyword": "Roger Waters",
-      "onboardingStatus": "pending_signoff",
+      "onboardingStatus": "live",
       "officialUrls": {
         "site": "https://rogerwaters.com/",
-        "tourPage": "https://rogerwaters.com/"
+        "tourPage": "https://rogerwaters.com/news/"
       },
       "ticketmasterAttractionIds": [],
       "artwork": {
-        "squareUrl": "/art/roger-waters.jpg",
+        "squareUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/24/13/65/241365ff-fd2e-6980-4f07-a53e8856d2d3/dj.fyzcwllr.jpg/1200x1200bb.jpg",
         "album": "Amused to Death",
-        "dominantColor": "#3A3832",
-        "source": "cover_art_archive"
+        "dominantColor": "#3F6263",
+        "source": "itunes"
       },
-      "tributeBlocklist": ["roger waters presents legacy", "harry waters", "legacy a pink floyd show"],
-      "sideProjectAllowlist": []
+      "tributeBlocklist": [
+        "roger waters presents legacy",
+        "legacy: a pink floyd show",
+        "legacy a pink floyd tribute",
+        "harry waters",
+        "brit floyd",
+        "australian pink floyd"
+      ],
+      "sideProjectAllowlist": [],
+      "ownerSignOff": {
+        "signedOffBy": "Raghav Nair",
+        "signedOffAt": "2026-12-24T20:19:00Z",
+        "verifiedOfficialPage": true
+      }
     },
     {
       "id": "metallica",
       "slug": "metallica",
       "name": "Metallica",
-      "aliases": ["Metallica", "M72"],
+      "aliases": [
+        "Metallica",
+        "M72"
+      ],
       "watchType": "active",
       "relatedIds": [],
       "newsQuery": "Metallica tour",
       "officialSite": "https://www.metallica.com/",
       "ticketmasterKeyword": "Metallica",
-      "onboardingStatus": "pending_signoff",
+      "onboardingStatus": "live",
       "officialUrls": {
         "site": "https://www.metallica.com/",
         "tourPage": "https://www.metallica.com/tour/"
       },
       "ticketmasterAttractionIds": [],
       "artwork": {
-        "squareUrl": "/art/metallica.jpg",
+        "squareUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/82/9a/c0/829ac046-9ef9-b027-3257-c2ed6a515707/17UM1IM18688.rgb.jpg/1200x1200bb.jpg",
         "album": "Master of Puppets",
-        "dominantColor": "#7F6255",
+        "dominantColor": "#5E281F",
         "source": "itunes"
       },
-      "tributeBlocklist": ["metallic assault", "metallica tribute", "apocalyptica plays metallica"],
-      "sideProjectAllowlist": []
+      "tributeBlocklist": [
+        "apocalyptica plays metallica",
+        "meatallica",
+        "sad european metallica tribute",
+        "magnetica",
+        "metalicover"
+      ],
+      "sideProjectAllowlist": [],
+      "ownerSignOff": {
+        "signedOffBy": "Raghav Nair",
+        "signedOffAt": "2026-12-24T20:19:00Z",
+        "verifiedOfficialPage": true
+      }
     },
     {
       "id": "dire-straits",
       "slug": "dire-straits",
       "name": "Dire Straits",
-      "aliases": ["Dire Straits"],
+      "aliases": [
+        "Dire Straits"
+      ],
       "watchType": "reunion",
-      "relatedIds": ["mark-knopfler"],
+      "relatedIds": [
+        "mark-knopfler"
+      ],
       "newsQuery": "\"Dire Straits\" reunion",
-      "officialSite": "https://www.markknopfler.com/",
+      "officialSite": "https://www.direstraits.com/",
       "ticketmasterKeyword": "Dire Straits",
-      "onboardingStatus": "pending_signoff",
+      "onboardingStatus": "live",
       "officialUrls": {
-        "site": "https://www.markknopfler.com/",
-        "tourPage": "https://www.markknopfler.com/"
+        "site": "https://www.direstraits.com/",
+        "tourPage": "https://www.direstraits.com/"
       },
       "ticketmasterAttractionIds": [],
       "artwork": {
-        "squareUrl": "/art/dire-straits.jpg",
+        "squareUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/e6/5c/4b/e65c4bc3-c707-7502-bff1-550815956bc6/21UMGIM32483.rgb.jpg/1200x1200bb.jpg",
         "album": "Brothers in Arms",
-        "dominantColor": "#94A4BE",
+        "dominantColor": "#2889C6",
         "source": "itunes"
       },
-      "tributeBlocklist": ["dire straits legacy", "dire straits experience", "music of dire straits"],
-      "sideProjectAllowlist": []
+      "tributeBlocklist": [
+        "dire straits experience",
+        "dire straits legacy",
+        "ds:uk",
+        "direstrats",
+        "the music of dire straits"
+      ],
+      "sideProjectAllowlist": [],
+      "ownerSignOff": {
+        "signedOffBy": "Raghav Nair",
+        "signedOffAt": "2026-12-24T20:19:00Z",
+        "verifiedOfficialPage": true
+      }
     },
     {
       "id": "pink-floyd",
       "slug": "pink-floyd",
       "name": "Pink Floyd",
-      "aliases": ["Pink Floyd"],
+      "aliases": [
+        "Pink Floyd"
+      ],
       "watchType": "reunion",
-      "relatedIds": ["david-gilmour", "roger-waters"],
+      "relatedIds": [
+        "david-gilmour",
+        "roger-waters"
+      ],
       "newsQuery": "\"Pink Floyd\" reunion",
       "officialSite": "https://www.pinkfloyd.com/",
       "ticketmasterKeyword": "Pink Floyd",
-      "onboardingStatus": "pending_signoff",
+      "onboardingStatus": "live",
       "officialUrls": {
         "site": "https://www.pinkfloyd.com/",
-        "tourPage": "https://www.pinkfloyd.com/"
+        "tourPage": "https://www.pinkfloyd.com/latest/"
       },
       "ticketmasterAttractionIds": [],
       "artwork": {
-        "squareUrl": "/art/pink-floyd.jpg",
+        "squareUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3e/76/b0/3e76b0e3-762b-2286-a019-8afb19cee541/886445635829.jpg/1200x1200bb.jpg",
         "album": "The Dark Side of the Moon",
-        "dominantColor": "#070704",
-        "source": "cover_art_archive"
+        "dominantColor": "#CB1C2C",
+        "source": "itunes"
       },
-      "tributeBlocklist": ["brit floyd", "australian pink floyd", "think floyd", "pink floyd experience"],
-      "sideProjectAllowlist": []
+      "tributeBlocklist": [
+        "brit floyd",
+        "australian pink floyd",
+        "think floyd",
+        "roger waters presents legacy",
+        "legacy: a pink floyd show"
+      ],
+      "sideProjectAllowlist": [],
+      "ownerSignOff": {
+        "signedOffBy": "Raghav Nair",
+        "signedOffAt": "2026-12-24T20:19:00Z",
+        "verifiedOfficialPage": true
+      }
     },
     {
       "id": "led-zeppelin",
       "slug": "led-zeppelin",
       "name": "Led Zeppelin",
-      "aliases": ["Led Zeppelin", "Zeppelin"],
+      "aliases": [
+        "Led Zeppelin",
+        "Zeppelin"
+      ],
       "watchType": "reunion",
-      "relatedIds": ["robert-plant"],
+      "relatedIds": [
+        "robert-plant"
+      ],
       "newsQuery": "\"Led Zeppelin\" reunion",
       "officialSite": "https://www.ledzeppelin.com/",
       "ticketmasterKeyword": "Led Zeppelin",
-      "onboardingStatus": "pending_signoff",
+      "onboardingStatus": "live",
       "officialUrls": {
         "site": "https://www.ledzeppelin.com/",
-        "tourPage": "https://www.ledzeppelin.com/"
+        "tourPage": "https://www.ledzeppelin.com/news"
       },
       "ticketmasterAttractionIds": [],
       "artwork": {
-        "squareUrl": "/art/led-zeppelin.jpg",
+        "squareUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/5c/15/9b/5c159b27-95ca-b9a7-84e3-28e795fffd39/dj.kvkrpptq.jpg/1200x1200bb.jpg",
         "album": "Led Zeppelin IV",
-        "dominantColor": "#9D968F",
+        "dominantColor": "#2A2B32",
         "source": "itunes"
       },
-      "tributeBlocklist": ["led zeppelin experience", "jason bonham's led zeppelin", "zeppelin tribute"],
-      "sideProjectAllowlist": []
+      "tributeBlocklist": [
+        "letz zep",
+        "zepparella",
+        "lets zeppelin",
+        "the music of led zeppelin",
+        "physical graffiti tribute"
+      ],
+      "sideProjectAllowlist": [],
+      "ownerSignOff": {
+        "signedOffBy": "Raghav Nair",
+        "signedOffAt": "2026-12-24T20:19:00Z",
+        "verifiedOfficialPage": true
+      }
     }
   ]
 }

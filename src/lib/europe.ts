@@ -105,6 +105,39 @@ const COUNTRY_ALIASES: Record<string, EuropeCountryCode> = {
   NORWAY: "NO",
 };
 
+export const EUROPE_COUNTRY_NAME: Record<EuropeCountryCode, string> = {
+  AT: "Austria",
+  BE: "Belgium",
+  BG: "Bulgaria",
+  HR: "Croatia",
+  CY: "Cyprus",
+  CZ: "Czechia",
+  DK: "Denmark",
+  EE: "Estonia",
+  FI: "Finland",
+  FR: "France",
+  DE: "Germany",
+  GR: "Greece",
+  HU: "Hungary",
+  IE: "Ireland",
+  IT: "Italy",
+  LV: "Latvia",
+  LT: "Lithuania",
+  LU: "Luxembourg",
+  MT: "Malta",
+  NL: "Netherlands",
+  PL: "Poland",
+  PT: "Portugal",
+  RO: "Romania",
+  SK: "Slovakia",
+  SI: "Slovenia",
+  ES: "Spain",
+  SE: "Sweden",
+  GB: "United Kingdom",
+  CH: "Switzerland",
+  NO: "Norway",
+};
+
 export function normalizeCountryCode(input: string | null | undefined): EuropeCountryCode | null {
   if (!input) return null;
   const key = input.trim().toUpperCase();

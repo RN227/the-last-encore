@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { loadBoard } from "../src/lib/board";
+import { formatLastEuropeanCard, loadBoard } from "../src/lib/board";
 
 describe("24 Dec 2026 verified board baseline", () => {
   const board = loadBoard();
@@ -61,6 +61,34 @@ describe("24 Dec 2026 verified board baseline", () => {
     ]) {
       expect(byId[id].status).toBe("quiet");
       expect(byId[id].upcoming).toHaveLength(0);
+      expect(byId[id].lastPlayed).not.toBeNull();
     }
+
+    expect(formatLastEuropeanCard(byId["david-gilmour"].lastPlayed!.date, byId["david-gilmour"].lastPlayed!.city)).toBe(
+      "Last EU · Oct 2024, London",
+    );
+    expect(formatLastEuropeanCard(byId["led-zeppelin"].lastPlayed!.date, byId["led-zeppelin"].lastPlayed!.city)).toBe(
+      "Last EU · Dec 2007, London",
+    );
+    expect(byId["pink-floyd"].lastPlayed).toMatchObject({
+      date: "2005-07-02",
+      venue: "Hyde Park (Live 8)",
+      city: "London",
+      country: "England, UK",
+      sourceUrl: "https://en.wikipedia.org/wiki/Live_8_concert,_London",
+    });
+    expect(byId["led-zeppelin"].lastPlayed).toMatchObject({
+      date: "2007-12-10",
+      venue: "The O2 Arena",
+      city: "London",
+      country: "England, UK",
+      sourceUrl: "https://en.wikipedia.org/wiki/Ahmet_Ertegun_Tribute_Concert",
+    });
+    expect(byId["david-gilmour"].lastPlayed).toMatchObject({
+      date: "2024-10-15",
+      venue: "Royal Albert Hall",
+      city: "London",
+      country: "England, UK",
+    });
   });
 });

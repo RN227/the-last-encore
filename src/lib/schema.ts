@@ -94,6 +94,7 @@ export const lastPlayedSchema = z.object({
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   venue: z.string().min(1),
   city: z.string().min(1),
+  country: z.string().min(1),
   countryCode: countryCodeSchema,
   sourceName: z.string().min(1),
   sourceUrl: z.string().url(),

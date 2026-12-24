@@ -1,14 +1,14 @@
 import Link from "next/link";
 import { AlbumArt } from "@/components/AlbumArt";
 import { StatusDot } from "@/components/StatusDot";
-import { formatDisplayDate } from "@/lib/board";
+import { formatDisplayDate, formatLastEuropeanCard } from "@/lib/board";
 import type { Artist, BandRecord } from "@/lib/schema";
 
 type Card = { artist: Artist; record: BandRecord };
 
 function lastLine(record: BandRecord): string {
   if (record.lastPlayed) {
-    return `Last EU · ${formatDisplayDate(record.lastPlayed.date)} · ${record.lastPlayed.city}`;
+    return formatLastEuropeanCard(record.lastPlayed.date, record.lastPlayed.city);
   }
   return "Quiet";
 }

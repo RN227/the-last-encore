@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { StatusDot } from "@/components/StatusDot";
 import { ARTISTS, getArtistBySlug, isPubliclyListed, relatedArtists } from "@/lib/artists";
 import { formatDisplayDate, getBandRecord } from "@/lib/board";
+import type { LastPlayed } from "@/lib/schema";
 
 export function generateStaticParams() {
   return ARTISTS.filter(isPubliclyListed).map((artist) => ({ slug: artist.slug }));
@@ -15,6 +16,28 @@ function dateStatus(concert: { onSaleAt: string | null; soldOut: boolean }): str
   if (concert.soldOut) return "Verified · Sold out";
   if (concert.onSaleAt) return "Verified · On Sale";
   return "Verified";
+}
+
+function LastEuropeanShow({ lastPlayed }: { lastPlayed: LastPlayed }) {
+  return (
+    <div className="mt-4 text-sm leading-6 text-muted">
+      <p className="font-mono text-ink">
+        {formatDisplayDate(lastPlayed.date)} · {lastPlayed.venue}
+      </p>
+      <p>
+        {lastPlayed.city}, {lastPlayed.country}
+      </p>
+      <p className="mt-2">{lastPlayed.note}</p>
+      <a
+        href={lastPlayed.sourceUrl}
+        target="_blank"
+        rel="noreferrer"
+        className="mt-2 inline-block text-ink underline decoration-[rgba(255,255,255,0.2)] underline-offset-4"
+      >
+        {lastPlayed.sourceName}
+      </a>
+    </div>
+  );
 }
 
 export default async function BandPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -125,23 +148,7 @@ export default async function BandPage({ params }: { params: Promise<{ slug: str
           <div className="mt-4 bg-surface p-5">
             <p className="text-muted">No verified European dates announced.</p>
             {record.lastPlayed ? (
-              <div className="mt-4 text-sm leading-6 text-muted">
-                <p className="font-mono text-ink">
-                  Last EU · {formatDisplayDate(record.lastPlayed.date)} · {record.lastPlayed.countryCode}
-                </p>
-                <p>
-                  {record.lastPlayed.venue}, {record.lastPlayed.city}
-                </p>
-                <p className="mt-2">{record.lastPlayed.note}</p>
-                <a
-                  href={record.lastPlayed.sourceUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-2 inline-block text-ink underline"
-                >
-                  {record.lastPlayed.sourceName}
-                </a>
-              </div>
+              <LastEuropeanShow lastPlayed={record.lastPlayed} />
             ) : (
               <p className="mt-3 text-sm text-muted">No verified European appearance is on file.</p>
             )}
@@ -211,23 +218,7 @@ export default async function BandPage({ params }: { params: Promise<{ slug: str
         <section className="mt-10">
           <h2 className="font-display text-2xl text-ink">Last played in Europe</h2>
           {record.lastPlayed ? (
-            <div className="mt-3 text-sm leading-6 text-muted">
-              <p className="font-mono text-ink">
-                {formatDisplayDate(record.lastPlayed.date)} · {record.lastPlayed.countryCode}
-              </p>
-              <p>
-                {record.lastPlayed.venue}, {record.lastPlayed.city}
-              </p>
-              <p className="mt-2">{record.lastPlayed.note}</p>
-              <a
-                href={record.lastPlayed.sourceUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-2 inline-block text-ink underline"
-              >
-                {record.lastPlayed.sourceName}
-              </a>
-            </div>
+            <LastEuropeanShow lastPlayed={record.lastPlayed} />
           ) : (
             <p className="mt-3 text-muted">No verified European appearance is on file.</p>
           )}

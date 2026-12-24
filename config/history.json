@@ -5,100 +5,110 @@
       "date": "2025-09-28",
       "venue": "Wembley Stadium",
       "city": "London",
+      "country": "England, UK",
       "countryCode": "GB",
       "sourceName": "Oasis official site",
-      "sourceUrl": "https://www.oasisinet.com/news/oasis-live-25/",
-      "note": "Final European date of the Oasis Live '25 tour."
-    },
-    {
-      "artistId": "mark-knopfler",
-      "date": "2019-07-22",
-      "venue": "Arena di Verona",
-      "city": "Verona",
-      "countryCode": "IT",
-      "sourceName": "Wikipedia — Down the Road Wherever Tour",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Down_the_Road_Wherever_Tour",
-      "note": "Closing European date of the 2019 tour. Knopfler later said he would not tour One Deep River."
-    },
-    {
-      "artistId": "eric-clapton",
-      "date": "2026-05-17",
-      "venue": "Olympiahalle",
-      "city": "Munich",
-      "countryCode": "DE",
-      "sourceName": "Olympiapark München",
-      "sourceUrl": "https://www.olympiapark.de/en/events/eric-clapton-n5369",
-      "note": "Olympic Hall date closing the European run of Clapton's 2026 tour. Later 2026 dates were in the United States."
+      "sourceUrl": "https://www.oasisinet.com/live/page/2/",
+      "note": "Closing UK nights of Live '25 (27 and 28 Sep 2025, Wembley). Later 2025 tour dates were in Asia, Australia and South America; the tour ended 23 Nov 2025 in São Paulo."
     },
     {
       "artistId": "robert-plant",
       "date": "2026-12-03",
       "venue": "Royal Albert Hall",
       "city": "London",
+      "country": "England, UK",
       "countryCode": "GB",
-      "sourceName": "Worcester News",
-      "sourceUrl": "https://www.worcesternews.co.uk/news/26757387.robert-plant-end-2026-live-schedule-london-shows/",
-      "note": "Second of two sold-out Royal Albert Hall dates closing Plant's 2026 live schedule."
+      "sourceName": "Setlist.fm",
+      "sourceUrl": "https://www.setlist.fm/search?query=artist:%28Robert+Plant%29+date:%282026%29",
+      "note": "Robert Plant & Saving Grace with Suzi Dian, short sets at the 'Stand By Me: Bob Harris – A Celebration of Life in Music' concerts on 2 and 3 Dec 2026. Next EU date: 19 Jun 2027, Hampton Court Palace."
+    },
+    {
+      "artistId": "eric-clapton",
+      "date": "2026-05-17",
+      "venue": "Olympiahalle",
+      "city": "Munich",
+      "country": "Germany",
+      "countryCode": "DE",
+      "sourceName": "Setlist.fm",
+      "sourceUrl": "https://www.setlist.fm/setlist/eric-clapton/2026/olympiahalle-munich-germany-1b4e3108.html",
+      "note": "Last night of his European Tour 2026. His later 2026 shows (Sep–Oct) were in the US, including Crossroads Guitar Festival, Austin, 26–27 Sep 2026."
+    },
+    {
+      "artistId": "mark-knopfler",
+      "date": "2019-07-22",
+      "venue": "Arena di Verona",
+      "city": "Verona",
+      "country": "Italy",
+      "countryCode": "IT",
+      "sourceName": "Setlist.fm",
+      "sourceUrl": "https://www.setlist.fm/setlist/mark-knopfler/2019/arena-di-verona-verona-italy-7b9e3210.html",
+      "note": "Last European date of the Down the Road Wherever Tour; the tour ended 25 Sep 2019 at Madison Square Garden, New York. He has since said he stopped touring. Setlist.fm also lists two minor later entries (17 Nov 2019, a filmed appearance with Brian Johnson at a Northumberland university; 17 Oct 2020, one song at an unknown Chichester venue), which are not counted as concerts."
     },
     {
       "artistId": "david-gilmour",
       "date": "2024-10-15",
       "venue": "Royal Albert Hall",
       "city": "London",
+      "country": "England, UK",
       "countryCode": "GB",
-      "sourceName": "Sony Music Japan",
-      "sourceUrl": "https://www.sonymusic.co.jp/artist/DavidGilmour/info/568015",
-      "note": "Final London date of the Luck and Strange tour, after six nights in Rome."
+      "sourceName": "Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Luck_and_Strange_tour",
+      "note": "Last of six Royal Albert Hall nights (9–15 Oct 2024) on the Luck and Strange tour; the tour ended 10 Nov 2024 at Madison Square Garden, New York. He also sang at a memorial for Alan Yentob in a BBC studio in London on 5 Nov 2026, which was not a concert."
     },
     {
       "artistId": "roger-waters",
       "date": "2023-06-10",
       "venue": "AO Arena",
       "city": "Manchester",
+      "country": "England, UK",
       "countryCode": "GB",
-      "sourceName": "Wikipedia — This Is Not a Drill",
-      "sourceUrl": "https://en.wikipedia.org/wiki/This_Is_Not_a_Drill",
-      "note": "Closing European date of This Is Not a Drill. Later 2027 'Legacy' dates are performed by Harry Waters and are not Roger Waters concerts."
+      "sourceName": "Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/This_Is_Not_a_Drill_Tour",
+      "note": "Last European date of This Is Not a Drill; the tour ended 9 Dec 2023 in Quito, Ecuador. His 2026 appearances were in the US (SVA Theater New York 12 Apr 2026; Suffolk Theater Riverhead 22 Nov 2026). The 2027 LEGACY shows are performed by Harry Waters' band without Roger."
     },
     {
       "artistId": "metallica",
       "date": "2026-07-05",
       "venue": "London Stadium",
       "city": "London",
+      "country": "England, UK",
       "countryCode": "GB",
-      "sourceName": "Metallica official past tour archive",
-      "sourceUrl": "https://www.metallica.com/tour/past/?year=2026",
-      "note": "Second London Stadium date closing the 2026 M72 European leg."
+      "sourceName": "Metallica official tour page",
+      "sourceUrl": "https://www.metallica.com/tour/2026-07-05-london-england.html",
+      "note": "Second of two London Stadium nights (3 and 5 Jul 2026) and the M72 European leg finale. Later 2026 shows were the 'Life Burns Faster' US dates (Sphere Las Vegas, Mohegan Sun in Nov 2026)."
     },
     {
       "artistId": "dire-straits",
       "date": "1992-10-09",
       "venue": "Estadio de La Romareda",
       "city": "Zaragoza",
+      "country": "Spain",
       "countryCode": "ES",
-      "sourceName": "Louder",
-      "sourceUrl": "https://www.loudersound.com/bands-artists/dire-straits-tangled-story",
-      "note": "Last Dire Straits concert, closing the On Every Street tour."
+      "sourceName": "Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/On_Every_Street_Tour",
+      "note": "Final concert of the On Every Street Tour and the band's last show. No Dire Straits reunion performance since; Knopfler did not attend the 2018 Rock Hall induction and no performance took place there. Current 'Dire Straits Experience' / 'Dire Straits Legacy' shows are tribute-style acts."
     },
     {
       "artistId": "pink-floyd",
       "date": "2005-07-02",
-      "venue": "Hyde Park",
+      "venue": "Hyde Park (Live 8)",
       "city": "London",
+      "country": "England, UK",
       "countryCode": "GB",
-      "sourceName": "Wikipedia — Live 8 concert, London",
+      "sourceName": "Wikipedia",
       "sourceUrl": "https://en.wikipedia.org/wiki/Live_8_concert,_London",
-      "note": "Live 8 reunion of the classic lineup. Last time Pink Floyd performed together."
+      "note": "Live 8 London: the classic line-up (Gilmour, Waters, Wright, Mason) reunited, and the last time all four played together. Last tour show: 29 Oct 1994, Earls Court, London. Later partial reunion: 10 May 2007, Barbican Centre, London ('The Madcap's Last Laugh' Syd Barrett tribute), where Gilmour, Wright and Mason played 'Arnold Layne' with Andy Bell; Waters played separately that night, so it was not the full band."
     },
     {
       "artistId": "led-zeppelin",
       "date": "2007-12-10",
-      "venue": "The O2",
+      "venue": "The O2 Arena",
       "city": "London",
+      "country": "England, UK",
       "countryCode": "GB",
-      "sourceName": "Gold Radio",
-      "sourceUrl": "https://www.goldradio.com/news/music/led-zeppelin-reunion-robert-plant/",
-      "note": "Ahmet Ertegun Tribute Concert, the last time Plant, Page, Jones and Jason Bonham performed as Led Zeppelin."
+      "sourceName": "Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Ahmet_Ertegun_Tribute_Concert",
+      "note": "Ahmet Ertegun Tribute Concert, a one-off reunion with Jason Bonham on drums; the last time the surviving members played together. Last tour show in Europe: Tour Over Europe, 1980."
     }
   ]
 }

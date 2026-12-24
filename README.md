@@ -15,7 +15,7 @@ Free Europe classic-rock gig board for ten acts. Editorial status board, cited d
 
 - `config/artists.json` is the stable artist registry, including onboarding status, official URLs, artwork, and tribute rules.
 - `data/bands.json` is the scanned board. Later watchlists can layer on the registry without rewriting the scan.
-- All ten acts are `pending_signoff`. Preview builds set `NEXT_PUBLIC_SHOW_PENDING_PREVIEW=true` so the full roster can be inspected. Public production lists an act only when `onboardingStatus` is `live` and `ownerSignOff.verifiedOfficialPage` is true.
+- All ten acts are `live` after owner sign-off. Public production lists an act only when `onboardingStatus` is `live` and `ownerSignOff.verifiedOfficialPage` is true. Preview builds can still set `NEXT_PUBLIC_SHOW_PENDING_PREVIEW=true` so any future `pending_signoff` act remains inspectable.
 
 ## Scripts
 

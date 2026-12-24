@@ -1,4 +1,4 @@
-import { isEurope30, normalizeCountryCode } from "./europe";
+import { EUROPE_COUNTRY_NAME, isEurope30, normalizeCountryCode } from "./europe";
 import type { Artist, LastPlayed } from "./schema";
 
 type Setlist = {
@@ -50,6 +50,7 @@ export async function fetchLastEuropeanSetlist(
         date,
         venue,
         city,
+        country: EUROPE_COUNTRY_NAME[countryCode],
         countryCode,
         sourceName: "Setlist.fm",
         sourceUrl: setlist.url,

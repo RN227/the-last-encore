@@ -6,10 +6,22 @@ import type { Artist, BandRecord } from "./schema";
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
-async function artworkDataUrl(squareUrl: string): Promise<string | null> {
-  if (!squareUrl.startsWith("/art/")) return null;
+async function artworkDataUrl(squareUrl: string, slug: string): Promise<string | null> {
+  if (squareUrl.startsWith("https://")) {
+    try {
+      const response = await fetch(squareUrl);
+      if (response.ok) {
+        const bytes = Buffer.from(await response.arrayBuffer());
+        return `data:image/jpeg;base64,${bytes.toString("base64")}`;
+      }
+    } catch {
+      // Fall through to the local verified cover.
+    }
+  }
+
+  const localPath = squareUrl.startsWith("/art/") ? squareUrl : `/art/${slug}.jpg`;
   try {
-    const file = await readFile(path.join(process.cwd(), "public", squareUrl));
+    const file = await readFile(path.join(process.cwd(), "public", localPath));
     return `data:image/jpeg;base64,${file.toString("base64")}`;
   } catch {
     return null;
@@ -49,7 +61,7 @@ export function boardOgImage(scannedAt: string) {
 
 export async function bandOgImage(artist: Artist, record: BandRecord) {
   const next = record.upcoming[0];
-  const art = await artworkDataUrl(artist.artwork.squareUrl);
+  const art = await artworkDataUrl(artist.artwork.squareUrl, artist.slug);
   return new ImageResponse(
     (
       <div

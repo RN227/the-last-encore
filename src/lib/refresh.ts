@@ -36,6 +36,7 @@ function lastPlayedFor(artistId: string): LastPlayed | null {
     date: row.date,
     venue: row.venue,
     city: row.city,
+    country: row.country,
     countryCode: row.countryCode,
     sourceName: row.sourceName,
     sourceUrl: row.sourceUrl,

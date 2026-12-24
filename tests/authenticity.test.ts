@@ -96,6 +96,10 @@ describe("4-stage authenticity engine", () => {
     const floyd = getArtistById("pink-floyd")!;
     expect(isTributeListing("Brit Floyd tribute band announces UK tour", floyd)).toBe(true);
     expect(isTributeListing("Candlelight: Tribute to Pink Floyd", floyd)).toBe(true);
+    expect(isTributeListing("Roger Waters Presents LEGACY live in Manchester", getArtistById("roger-waters")!)).toBe(
+      true,
+    );
+    expect(isTributeListing("Roger Waters Presents LEGACY live in London", floyd)).toBe(true);
     expect(isTributeListing("Orchestra plays Metallica", getArtistById("metallica")!)).toBe(true);
     expect(isTributeListing("Robert Plant and Saving Grace announce 2027 dates", plant)).toBe(false);
     expect(needsCapacityReview(800)).toBe(true);

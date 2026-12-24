@@ -17,9 +17,26 @@ describe("artist config and cross-link integrity", () => {
     ]);
     expect(ARTISTS.filter((artist) => artist.watchType === "active")).toHaveLength(7);
     expect(ARTISTS.filter((artist) => artist.watchType === "reunion")).toHaveLength(3);
-    expect(ARTISTS.every((artist) => artist.onboardingStatus === "pending_signoff")).toBe(true);
+    expect(ARTISTS.every((artist) => artist.onboardingStatus === "live")).toBe(true);
+    expect(
+      ARTISTS.every(
+        (artist) =>
+          artist.ownerSignOff?.signedOffBy === "Raghav Nair" &&
+          artist.ownerSignOff.signedOffAt === "2026-12-24T20:19:00Z" &&
+          artist.ownerSignOff.verifiedOfficialPage === true,
+      ),
+    ).toBe(true);
     expect(ARTISTS.every((artist) => !("musicBrainzId" in artist))).toBe(true);
-    expect(getArtistById("robert-plant")?.sideProjectAllowlist).toEqual(["saving grace"]);
+    expect(getArtistById("robert-plant")?.sideProjectAllowlist).toEqual([
+      "saving grace",
+      "robert plant & saving grace",
+      "robert plant and saving grace",
+      "robert plant & alison krauss",
+      "band of joy",
+    ]);
+    expect(getArtistById("roger-waters")?.tributeBlocklist).toContain("roger waters presents legacy");
+    expect(getArtistById("pink-floyd")?.tributeBlocklist).toContain("roger waters presents legacy");
+    expect(getArtistById("dire-straits")?.officialUrls.site).toBe("https://www.direstraits.com/");
   });
 
   it("keeps stable ids, slugs and bidirectional relatedIds", () => {

@@ -61,6 +61,16 @@ export function formatDisplayDate(isoDate: string): string {
   }).format(date);
 }
 
+export function formatLastEuropeanCard(isoDate: string, city: string): string {
+  const date = new Date(`${isoDate}T00:00:00Z`);
+  const monthYear = new Intl.DateTimeFormat("en-GB", {
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(date);
+  return `Last EU · ${monthYear}, ${city}`;
+}
+
 export function artistName(id: string): string {
   return getArtistById(id)?.name ?? id;
 }
