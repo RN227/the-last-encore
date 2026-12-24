@@ -110,6 +110,10 @@ export function verifiedTourName(artistId: string, status: BandStatus): string |
   return VERIFIED_TOUR_NAMES[artistId] ?? null;
 }
 
+export function datesSectionTitle(artistId: string, status: BandStatus): string {
+  return verifiedTourName(artistId, status) ?? "Tour dates";
+}
+
 export function artistName(id: string): string {
   return getArtistById(id)?.name ?? id;
 }

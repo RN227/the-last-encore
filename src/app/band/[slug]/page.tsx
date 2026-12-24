@@ -3,10 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AlbumArt } from "@/components/AlbumArt";
 import { Countdown } from "@/components/Countdown";
+import { RegionTabs } from "@/components/RegionTabs";
 import { SiteFooter } from "@/components/SiteFooter";
 import { StatusDot } from "@/components/StatusDot";
 import { ARTISTS, getArtistBySlug, isPubliclyListed, relatedArtists } from "@/lib/artists";
-import { formatDisplayDate, getBandRecord, verifiedTourName } from "@/lib/board";
+import { datesSectionTitle, formatDisplayDate, getBandRecord } from "@/lib/board";
 import type { LastPlayed } from "@/lib/schema";
 
 export function generateStaticParams() {
@@ -61,7 +62,7 @@ export default async function BandPage({ params }: { params: Promise<{ slug: str
   if (!record) notFound();
   const related = relatedArtists(artist).filter(isPubliclyListed);
   const next = record.upcoming[0];
-  const tourName = verifiedTourName(artist.id, record.status);
+  const datesTitle = datesSectionTitle(artist.id, record.status);
 
   return (
     <main className="mx-auto min-h-screen w-full max-w-4xl px-4 py-8 sm:px-6">
@@ -123,10 +124,11 @@ export default async function BandPage({ params }: { params: Promise<{ slug: str
         </div>
       </header>
 
-      {tourName ? <p className="mt-10 font-display text-2xl text-ink">{tourName}</p> : null}
-
       <section className="mt-10">
-        <h2 className="font-display text-2xl text-ink">European dates</h2>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <h2 className="font-display text-2xl text-ink">{datesTitle}</h2>
+          <RegionTabs />
+        </div>
         {record.upcoming.length === 0 ? (
           <div className="mt-4 bg-surface p-5">
             <p className="text-muted">No verified European dates announced.</p>
