@@ -1,0 +1,35 @@
+name: Daily scan
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Refresh board
+        run: npm run refresh
+        env:
+          TICKETMASTER_API_KEY: ${{ secrets.TICKETMASTER_API_KEY }}
+      - name: Commit scan if changed
+        run: |
+          git config user.name "encore-scan"
+          git config user.email "encore-scan@users.noreply.github.com"
+          git add data/bands.json
+          if git diff --cached --quiet; then
+            echo "No board changes"
+          else
+            git commit -m "chore: refresh European tour board"
+            git push
+          fi

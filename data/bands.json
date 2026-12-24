@@ -1,0 +1,1285 @@
+{
+  "scannedAt": "2026-12-24T14:36:50.369Z",
+  "ticketmasterUsed": false,
+  "bands": [
+    {
+      "artistId": "oasis",
+      "status": "touring",
+      "verdict": "Verified European dates are on the books. Next: 2027-05-21 · Celtic Park, Glasgow (GB). The listed run is sold out.",
+      "credibility": 100,
+      "citations": [
+        {
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "publishedAt": null
+        }
+      ],
+      "upcoming": [
+        {
+          "id": "oasis-2027-05-21-glasgow",
+          "date": "2027-05-21",
+          "venue": "Celtic Park",
+          "city": "Glasgow",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.oasisinet.com/",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true
+        },
+        {
+          "id": "oasis-2027-05-23-glasgow",
+          "date": "2027-05-23",
+          "venue": "Celtic Park",
+          "city": "Glasgow",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.oasisinet.com/",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true
+        },
+        {
+          "id": "oasis-2027-05-25-glasgow",
+          "date": "2027-05-25",
+          "venue": "Celtic Park",
+          "city": "Glasgow",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.oasisinet.com/",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true
+        },
+        {
+          "id": "oasis-2027-05-28-glasgow",
+          "date": "2027-05-28",
+          "venue": "Celtic Park",
+          "city": "Glasgow",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.oasisinet.com/",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true
+        },
+        {
+          "id": "oasis-2027-05-29-glasgow",
+          "date": "2027-05-29",
+          "venue": "Celtic Park",
+          "city": "Glasgow",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.oasisinet.com/",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true
+        },
+        {
+          "id": "oasis-2027-06-04-manchester",
+          "date": "2027-06-04",
+          "venue": "Etihad Stadium",
+          "city": "Manchester",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.oasisinet.com/",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true
+        },
+        {
+          "id": "oasis-2027-06-06-manchester",
+          "date": "2027-06-06",
+          "venue": "Etihad Stadium",
+          "city": "Manchester",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.oasisinet.com/",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true
+        },
+        {
+          "id": "oasis-2027-06-08-manchester",
+          "date": "2027-06-08",
+          "venue": "Etihad Stadium",
+          "city": "Manchester",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.oasisinet.com/",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true
+        },
+        {
+          "id": "oasis-2027-06-11-manchester",
+          "date": "2027-06-11",
+          "venue": "Etihad Stadium",
+          "city": "Manchester",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.oasisinet.com/",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true
+        },
+        {
+          "id": "oasis-2027-06-12-manchester",
+          "date": "2027-06-12",
+          "venue": "Etihad Stadium",
+          "city": "Manchester",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.oasisinet.com/",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true
+        },
+        {
+          "id": "oasis-2027-06-15-manchester",
+          "date": "2027-06-15",
+          "venue": "Etihad Stadium",
+          "city": "Manchester",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.oasisinet.com/",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true
+        },
+        {
+          "id": "oasis-2027-06-18-manchester",
+          "date": "2027-06-18",
+          "venue": "Etihad Stadium",
+          "city": "Manchester",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.oasisinet.com/",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true
+        },
+        {
+          "id": "oasis-2027-06-19-manchester",
+          "date": "2027-06-19",
+          "venue": "Etihad Stadium",
+          "city": "Manchester",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.oasisinet.com/",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true
+        },
+        {
+          "id": "oasis-2027-06-22-manchester",
+          "date": "2027-06-22",
+          "venue": "Etihad Stadium",
+          "city": "Manchester",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.oasisinet.com/",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true
+        },
+        {
+          "id": "oasis-2027-06-25-manchester",
+          "date": "2027-06-25",
+          "venue": "Etihad Stadium",
+          "city": "Manchester",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.oasisinet.com/",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true
+        },
+        {
+          "id": "oasis-2027-06-26-manchester",
+          "date": "2027-06-26",
+          "venue": "Etihad Stadium",
+          "city": "Manchester",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.oasisinet.com/",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true
+        },
+        {
+          "id": "oasis-2027-07-02-munich",
+          "date": "2027-07-02",
+          "venue": "Allianz Arena",
+          "city": "Munich",
+          "countryCode": "DE",
+          "ticketUrl": "https://www.oasisinet.com/",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true
+        },
+        {
+          "id": "oasis-2027-07-03-munich",
+          "date": "2027-07-03",
+          "venue": "Allianz Arena",
+          "city": "Munich",
+          "countryCode": "DE",
+          "ticketUrl": "https://www.oasisinet.com/",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true
+        },
+        {
+          "id": "oasis-2027-07-06-munich",
+          "date": "2027-07-06",
+          "venue": "Allianz Arena",
+          "city": "Munich",
+          "countryCode": "DE",
+          "ticketUrl": "https://www.oasisinet.com/",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true
+        },
+        {
+          "id": "oasis-2027-07-10-barcelona",
+          "date": "2027-07-10",
+          "venue": "Estadi Olímpic Lluís Companys",
+          "city": "Barcelona",
+          "countryCode": "ES",
+          "ticketUrl": "https://www.oasisinet.com/",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true
+        },
+        {
+          "id": "oasis-2027-07-11-barcelona",
+          "date": "2027-07-11",
+          "venue": "Estadi Olímpic Lluís Companys",
+          "city": "Barcelona",
+          "countryCode": "ES",
+          "ticketUrl": "https://www.oasisinet.com/",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true
+        },
+        {
+          "id": "oasis-2027-07-16-amsterdam",
+          "date": "2027-07-16",
+          "venue": "Johan Cruijff ArenA",
+          "city": "Amsterdam",
+          "countryCode": "NL",
+          "ticketUrl": "https://www.oasisinet.com/",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true
+        },
+        {
+          "id": "oasis-2027-07-17-amsterdam",
+          "date": "2027-07-17",
+          "venue": "Johan Cruijff ArenA",
+          "city": "Amsterdam",
+          "countryCode": "NL",
+          "ticketUrl": "https://www.oasisinet.com/",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true
+        },
+        {
+          "id": "oasis-2027-07-20-paris",
+          "date": "2027-07-20",
+          "venue": "Stade de France",
+          "city": "Paris",
+          "countryCode": "FR",
+          "ticketUrl": "https://www.oasisinet.com/",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true
+        },
+        {
+          "id": "oasis-2027-07-23-paris",
+          "date": "2027-07-23",
+          "venue": "Stade de France",
+          "city": "Paris",
+          "countryCode": "FR",
+          "ticketUrl": "https://www.oasisinet.com/",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true
+        },
+        {
+          "id": "oasis-2027-07-26-rome",
+          "date": "2027-07-26",
+          "venue": "Stadio Olimpico",
+          "city": "Rome",
+          "countryCode": "IT",
+          "ticketUrl": "https://www.oasisinet.com/",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true
+        },
+        {
+          "id": "oasis-2027-07-29-rome",
+          "date": "2027-07-29",
+          "venue": "Stadio Olimpico",
+          "city": "Rome",
+          "countryCode": "IT",
+          "ticketUrl": "https://www.oasisinet.com/",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true
+        },
+        {
+          "id": "oasis-2027-07-30-rome",
+          "date": "2027-07-30",
+          "venue": "Stadio Olimpico",
+          "city": "Rome",
+          "countryCode": "IT",
+          "ticketUrl": "https://www.oasisinet.com/",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true
+        },
+        {
+          "id": "oasis-2027-09-04-slane",
+          "date": "2027-09-04",
+          "venue": "Slane Castle",
+          "city": "Slane",
+          "countryCode": "IE",
+          "ticketUrl": "https://www.oasisinet.com/",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true
+        },
+        {
+          "id": "oasis-2027-09-05-slane",
+          "date": "2027-09-05",
+          "venue": "Slane Castle",
+          "city": "Slane",
+          "countryCode": "IE",
+          "ticketUrl": "https://www.oasisinet.com/",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true
+        },
+        {
+          "id": "oasis-2027-09-11-knebworth",
+          "date": "2027-09-11",
+          "venue": "Knebworth Park",
+          "city": "Knebworth",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.oasisinet.com/",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true
+        },
+        {
+          "id": "oasis-2027-09-12-knebworth",
+          "date": "2027-09-12",
+          "venue": "Knebworth Park",
+          "city": "Knebworth",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.oasisinet.com/",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true
+        },
+        {
+          "id": "oasis-2027-09-18-knebworth",
+          "date": "2027-09-18",
+          "venue": "Knebworth Park",
+          "city": "Knebworth",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.oasisinet.com/",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true
+        },
+        {
+          "id": "oasis-2027-09-19-knebworth",
+          "date": "2027-09-19",
+          "venue": "Knebworth Park",
+          "city": "Knebworth",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.oasisinet.com/",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true
+        },
+        {
+          "id": "oasis-2027-09-25-knebworth",
+          "date": "2027-09-25",
+          "venue": "Knebworth Park",
+          "city": "Knebworth",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.oasisinet.com/",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true
+        },
+        {
+          "id": "oasis-2027-09-26-knebworth",
+          "date": "2027-09-26",
+          "venue": "Knebworth Park",
+          "city": "Knebworth",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.oasisinet.com/",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true
+        }
+      ],
+      "lastPlayed": {
+        "date": "2025-09-28",
+        "venue": "Wembley Stadium",
+        "city": "London",
+        "countryCode": "GB",
+        "sourceName": "Oasis official site",
+        "sourceUrl": "https://www.oasisinet.com/news/oasis-live-25/",
+        "note": "Final European date of the Oasis Live '25 tour."
+      },
+      "signals": [
+        {
+          "id": "oasis-6f949ad8",
+          "title": "Oasis announce UK tour for 2027, including a historic return to Knebworth",
+          "sourceName": "Ticketmaster Discover",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPbUdSZTl5M1Z0S0I5cENfR2o1dzFfS3pPWUMxZzBDUkhuUGhuSnBqVm0xM0VrdlJydFlVM2VwcUhrU0xtVUJpRDdPUl9COXM5UmV1Mkh1M3NDd0RYODF3djVvUGNIYlA1Z3NjM2t3N1JUM0FQMDlLV2RlN3AyUVkyQklsdnByVVc2MmhVUHRGSHppeEszNFNwTnJyWWMwR1M5TTA2MmlNaXluMWNlM2c?oc=5",
+          "publishedAt": "2026-09-23T07:00:00.000Z",
+          "credibility": 100,
+          "breakdown": {
+            "sourceKind": "ticketmaster_no_onsale",
+            "base": 85,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 100
+          }
+        },
+        {
+          "id": "oasis-e012f7b6",
+          "title": "More Oasis tickets for every sold-out Manchester show at Etihad Stadium",
+          "sourceName": "Manchester Evening News",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQUjFRTTFCSDE3QWtxYjk0a2lreENoZDJOOXVvZlpnamhFMk1IcXc2SXc1Z2JOWkltdlhnYzhzVGUxMjJxSXZkNC1MYVQ1N2ZWX1ZSelJ5T0RkejdpVExNSkdWVFFsRV9NSll1LUdRZ0RxLU5QZmMyTVFQOXZNclR6Sm9PcHRsMHZhRlAxUjhINVNQb3FHQmpyeVlNZVpkcG5qWG92eUlDUm1pVEZE0gGyAUFVX3lxTE5Ra1VWSkhkVkdJdnkwbG84YUhESE1kTGpGaVJDdlc2V3Q3Q0JvajRBT1ZYdkFoRXBCUkwydGo0QXY2R3F1RDEtZWk5bzRpRnlHU254MWpDd2VsWmxFZ09IZm5pWjRnUEtORWRpUWU2cEV0VnZvY09OakQ2dmZ0Vzc0bzYza2pSQjFMckZCdzZxb2J0MGxIVjBMMENwUzlZSlBkT1o0c1A3alVCWVVhenV2dVE?oc=5",
+          "publishedAt": "2026-12-23T14:56:00.000Z",
+          "credibility": 88,
+          "breakdown": {
+            "sourceKind": "major_music_press",
+            "base": 70,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 88
+          }
+        },
+        {
+          "id": "oasis-a637c902",
+          "title": "'That's all folks': Liam Gallagher comments on Oasis 2027 tour tickets selling out",
+          "sourceName": "Sky News",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNUGZmLWFJRS12NEMxaW5fQkNmSW5STm9BZHFRazJYX2NVdlFIZUo4VjZYQVotdzN6ZjE2bFVnVTZaLUZOT3hsbDdYb3dVRktjZ01zT0o2dXVELVUtbUtGNnhpVlhqbWpTdWFVdGxvbjdmZVNQbUdHeGlYVzFkQTdaN1NDYTBJNGM1UXhhY3dpZUxNV0hLek9RSXhUZHo0U19BSUROVnpRdDJDSUlzUzRoY1Q0bzc?oc=5",
+          "publishedAt": "2026-09-28T07:00:00.000Z",
+          "credibility": 88,
+          "breakdown": {
+            "sourceKind": "major_music_press",
+            "base": 70,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 88
+          }
+        },
+        {
+          "id": "oasis-996d80af",
+          "title": "Oasis’ ‘Live ’27’ tour completely sells out after staggered weekend ticket sales",
+          "sourceName": "NME",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNb0Q0YWxWamF1Ulk2MG1rUDRZaUtRM0lCOE92SnYtNlF0ZTN5QWdNbm9uMkwyblZQSzV3d3d4N0tFbnQ3OERBb2oxMHJsTG5ZN0hodXFEV0MtSzlpbFVpUmR4aUpFbi1sVElaMWJpRWFPTl9Rd05BN1ZUcFlJc2Rham9nUUVpMDIxS3ZYbEFHMV9qS2JDUW1VWnNBZS12b1RCQUlGTnF6aFVZZDVkZXlZQ1d2QXhGZw?oc=5",
+          "publishedAt": "2026-09-28T07:00:00.000Z",
+          "credibility": 88,
+          "breakdown": {
+            "sourceKind": "major_music_press",
+            "base": 70,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 88
+          }
+        },
+        {
+          "id": "oasis-17f1bcb1",
+          "title": "Are Oasis 2027 tour tickets sold out?",
+          "sourceName": "Manchester Evening News",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQMVBXckVoVGNxLXBDbmF6UlBzQ2RkMlZZZDdtUGZMeHRCWDFreWRvMnV1SjkzRTVTRkptU2sxMW95TGVsYV9Kc1MzQVF6aVpsUFpvdmFyMk5qc2YxbTJTWXdJZ0VNLWNMR3hEU09hck9fU25wc2UtRXpkdi1KX2JOamZSdExsY3RzMHp1OFpwMzVKWEVMSjNzZFBhbkNlOEh6clpadWRNeUVfeHfSAbABQVVfeXFMUFJBQ2YzZk5fQmFDc1IzUXhGbVlzR24wT0c5bVhndVRJUkU1Yi1NamZGMXBYalhNZ0J6Q0JNX2RoLXpKcGNfdmxMWkV6M0plOVZPT0cydEVhZVExenFPRE8wTkJwTzlVOEVTOVRfeTZYTE9hX3phLWxDd1dpNmk5M0phY0VRUTBGUUdiU0w0bjZyTkJvbkx4N21TOE5sYzRfM05nMWRVeThlOHNUQ2xRbS0?oc=5",
+          "publishedAt": "2026-09-27T07:00:00.000Z",
+          "credibility": 88,
+          "breakdown": {
+            "sourceKind": "major_music_press",
+            "base": 70,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 88
+          }
+        },
+        {
+          "id": "oasis-c0d611e6",
+          "title": "Liam Gallagher sends blunt message to fans amid complaints over Oasis tour ticket prices",
+          "sourceName": "The Independent",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQVmRDbkxGbURfeVJERXBZQ2lCY1dNVjcxaVptYmZYbkE1QkF1eXkyQTVhZXdVeWpka0tYdXRwQkx4YmY3OGc3aF9ZUnFpT21qanlfcVJQRHJBUlFoTk1hVWF6emtRclJScWszSnR0TmlmV0FBanlLWjdUQWZyZEwzSWxjRHRBZ2lrR3hvM3pQQjlNUmRJakk3NjE2UU9JSGczc2J5Tm8wVkg?oc=5",
+          "publishedAt": "2026-09-26T07:00:00.000Z",
+          "credibility": 88,
+          "breakdown": {
+            "sourceKind": "major_music_press",
+            "base": 70,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 88
+          }
+        },
+        {
+          "id": "oasis-7811d62e",
+          "title": "What Oasis fans need to know as ticket sales for 2027 tour begin",
+          "sourceName": "The Independent",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPeFZubHN3MkxIZ3A1eDFMMFJiZXlrNFFUMkhsMkxCUTJNdmVTLWVTc294dkNPcTFjUFE4ZlhQSEtjcEdtVDdYZDk5S2YtSzl0VFNpSnp0R0MwSURMRUdYRm1sMVlaYms0NkNiM29Jc2xsdXljNWpIdW1lOGFhMHhHU25ZVGhfMXpOdE5FZERhdHpOM054aXc4?oc=5",
+          "publishedAt": "2026-09-25T07:00:00.000Z",
+          "credibility": 88,
+          "breakdown": {
+            "sourceKind": "major_music_press",
+            "base": 70,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 88
+          }
+        },
+        {
+          "id": "oasis-fd2690a2",
+          "title": "Oasis Adds Four Dates To 2027 Tour",
+          "sourceName": "Pollstar News",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1GVzAwaFJ6LTA0WkN5WnR5QTM4Y1RpNk5qUEpLU0tXUWc4SGRRUWt0dElrbFRadkwxemxkc1MzbVl0d1ppeU1UeklJM0kxNFo3X2d5dmh3MXdubm82T2JtYW5Gbl80NVBhRVc5Z3Foakx6Q1NfMXVoZ3d2MDM?oc=5",
+          "publishedAt": "2026-09-23T07:00:00.000Z",
+          "credibility": 88,
+          "breakdown": {
+            "sourceKind": "major_music_press",
+            "base": 70,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 88
+          }
+        }
+      ],
+      "nextOnSaleAt": null
+    },
+    {
+      "artistId": "mark-knopfler",
+      "status": "quiet",
+      "verdict": "No verified European dates announced.",
+      "credibility": null,
+      "citations": [
+        {
+          "sourceName": "Wikipedia — Down the Road Wherever Tour",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Down_the_Road_Wherever_Tour",
+          "publishedAt": "2019-07-22"
+        }
+      ],
+      "upcoming": [],
+      "lastPlayed": {
+        "date": "2019-07-22",
+        "venue": "Arena di Verona",
+        "city": "Verona",
+        "countryCode": "IT",
+        "sourceName": "Wikipedia — Down the Road Wherever Tour",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Down_the_Road_Wherever_Tour",
+        "note": "Closing European date of the 2019 tour. Knopfler later said he would not tour One Deep River."
+      },
+      "signals": [],
+      "nextOnSaleAt": null
+    },
+    {
+      "artistId": "robert-plant",
+      "status": "touring",
+      "verdict": "Verified European dates are on the books. Next: 2027-06-19 · Hampton Court Palace, London (GB).",
+      "credibility": 98,
+      "citations": [
+        {
+          "sourceName": "Pollstar News",
+          "sourceUrl": "https://news.pollstar.com/2026/11/16/robert-plant-expands-2027-tour-with-saving-grace/",
+          "publishedAt": null
+        }
+      ],
+      "upcoming": [
+        {
+          "id": "robert-plant-2027-06-19-london",
+          "date": "2027-06-19",
+          "venue": "Hampton Court Palace",
+          "city": "London",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.robertplant.com/",
+          "sourceName": "Pollstar News",
+          "sourceUrl": "https://news.pollstar.com/2026/11/16/robert-plant-expands-2027-tour-with-saving-grace/",
+          "onSaleAt": null,
+          "soldOut": false
+        },
+        {
+          "id": "robert-plant-2027-06-21-birmingham",
+          "date": "2027-06-21",
+          "venue": "Birmingham Town Hall",
+          "city": "Birmingham",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.robertplant.com/",
+          "sourceName": "Pollstar News",
+          "sourceUrl": "https://news.pollstar.com/2026/11/16/robert-plant-expands-2027-tour-with-saving-grace/",
+          "onSaleAt": null,
+          "soldOut": false
+        },
+        {
+          "id": "robert-plant-2027-06-22-bristol",
+          "date": "2027-06-22",
+          "venue": "Bristol Beacon",
+          "city": "Bristol",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.robertplant.com/",
+          "sourceName": "Pollstar News",
+          "sourceUrl": "https://news.pollstar.com/2026/11/16/robert-plant-expands-2027-tour-with-saving-grace/",
+          "onSaleAt": null,
+          "soldOut": false
+        },
+        {
+          "id": "robert-plant-2027-06-24-lincoln",
+          "date": "2027-06-24",
+          "venue": "Lincoln Castle",
+          "city": "Lincoln",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.robertplant.com/",
+          "sourceName": "Pollstar News",
+          "sourceUrl": "https://news.pollstar.com/2026/11/16/robert-plant-expands-2027-tour-with-saving-grace/",
+          "onSaleAt": null,
+          "soldOut": false
+        },
+        {
+          "id": "robert-plant-2027-06-26-scarborough",
+          "date": "2027-06-26",
+          "venue": "Open Air Theatre",
+          "city": "Scarborough",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.robertplant.com/",
+          "sourceName": "Pollstar News",
+          "sourceUrl": "https://news.pollstar.com/2026/11/16/robert-plant-expands-2027-tour-with-saving-grace/",
+          "onSaleAt": null,
+          "soldOut": false
+        },
+        {
+          "id": "robert-plant-2027-06-27-halifax",
+          "date": "2027-06-27",
+          "venue": "The Piece Hall",
+          "city": "Halifax",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.robertplant.com/",
+          "sourceName": "Pollstar News",
+          "sourceUrl": "https://news.pollstar.com/2026/11/16/robert-plant-expands-2027-tour-with-saving-grace/",
+          "onSaleAt": null,
+          "soldOut": false
+        },
+        {
+          "id": "robert-plant-2027-06-29-dublin",
+          "date": "2027-06-29",
+          "venue": "Trinity College",
+          "city": "Dublin",
+          "countryCode": "IE",
+          "ticketUrl": "https://www.robertplant.com/",
+          "sourceName": "Pollstar News",
+          "sourceUrl": "https://news.pollstar.com/2026/11/16/robert-plant-expands-2027-tour-with-saving-grace/",
+          "onSaleAt": null,
+          "soldOut": false
+        },
+        {
+          "id": "robert-plant-2027-07-10-ghent",
+          "date": "2027-07-10",
+          "venue": "Gent Jazz",
+          "city": "Ghent",
+          "countryCode": "BE",
+          "ticketUrl": "https://www.robertplant.com/",
+          "sourceName": "Pollstar News",
+          "sourceUrl": "https://news.pollstar.com/2026/11/16/robert-plant-expands-2027-tour-with-saving-grace/",
+          "onSaleAt": null,
+          "soldOut": false
+        },
+        {
+          "id": "robert-plant-2027-07-13-uppsala",
+          "date": "2027-07-13",
+          "venue": "Parksnäckan",
+          "city": "Uppsala",
+          "countryCode": "SE",
+          "ticketUrl": "https://www.robertplant.com/",
+          "sourceName": "Pollstar News",
+          "sourceUrl": "https://news.pollstar.com/2026/11/16/robert-plant-expands-2027-tour-with-saving-grace/",
+          "onSaleAt": null,
+          "soldOut": false
+        },
+        {
+          "id": "robert-plant-2027-07-15-pori",
+          "date": "2027-07-15",
+          "venue": "Pori Jazz Festival",
+          "city": "Pori",
+          "countryCode": "FI",
+          "ticketUrl": "https://www.robertplant.com/",
+          "sourceName": "Pollstar News",
+          "sourceUrl": "https://news.pollstar.com/2026/11/16/robert-plant-expands-2027-tour-with-saving-grace/",
+          "onSaleAt": null,
+          "soldOut": false
+        },
+        {
+          "id": "robert-plant-2027-07-17-sigulda",
+          "date": "2027-07-17",
+          "venue": "Sigulda Castle",
+          "city": "Sigulda",
+          "countryCode": "LV",
+          "ticketUrl": "https://www.robertplant.com/",
+          "sourceName": "Pollstar News",
+          "sourceUrl": "https://news.pollstar.com/2026/11/16/robert-plant-expands-2027-tour-with-saving-grace/",
+          "onSaleAt": null,
+          "soldOut": false
+        },
+        {
+          "id": "robert-plant-2027-07-19-munich",
+          "date": "2027-07-19",
+          "venue": "Isarphilharmonie",
+          "city": "Munich",
+          "countryCode": "DE",
+          "ticketUrl": "https://www.robertplant.com/",
+          "sourceName": "Pollstar News",
+          "sourceUrl": "https://news.pollstar.com/2026/11/16/robert-plant-expands-2027-tour-with-saving-grace/",
+          "onSaleAt": null,
+          "soldOut": false
+        },
+        {
+          "id": "robert-plant-2027-07-20-sankt-margarethen-im-burgenland",
+          "date": "2027-07-20",
+          "venue": "St Margarethen Roman Quarry",
+          "city": "Sankt Margarethen im Burgenland",
+          "countryCode": "AT",
+          "ticketUrl": "https://www.robertplant.com/",
+          "sourceName": "Pollstar News",
+          "sourceUrl": "https://news.pollstar.com/2026/11/16/robert-plant-expands-2027-tour-with-saving-grace/",
+          "onSaleAt": null,
+          "soldOut": false
+        },
+        {
+          "id": "robert-plant-2027-07-24-modena",
+          "date": "2027-07-24",
+          "venue": "Jazz Open Modena",
+          "city": "Modena",
+          "countryCode": "IT",
+          "ticketUrl": "https://www.robertplant.com/",
+          "sourceName": "Pollstar News",
+          "sourceUrl": "https://news.pollstar.com/2026/11/16/robert-plant-expands-2027-tour-with-saving-grace/",
+          "onSaleAt": null,
+          "soldOut": false
+        }
+      ],
+      "lastPlayed": {
+        "date": "2026-12-03",
+        "venue": "Royal Albert Hall",
+        "city": "London",
+        "countryCode": "GB",
+        "sourceName": "Worcester News",
+        "sourceUrl": "https://www.worcesternews.co.uk/news/26757387.robert-plant-end-2026-live-schedule-london-shows/",
+        "note": "Second of two sold-out Royal Albert Hall dates closing Plant's 2026 live schedule."
+      },
+      "signals": [
+        {
+          "id": "robert-plant-2a151a45",
+          "title": "Robert Plant and Saving Grace announces tour dates for 2027",
+          "sourceName": "UNCUT",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPVndSbjMtRERtLTNOUU5MeUlWV3lpOGp6c29qN2ctV1ZiU3ZRRGZsdy1oSEdnUmk3cjY5SVRqbVJWT2M0dERMdk5zVWh2VHotQXVKNVpUMVVZRFQ5TnJheDlhdEhXU0dGQ0JUalY0MGczTmdta0I4X0lEck5UdHhZbXVMWUY0V2VVM0Qtd2tHcW1kd1JkaHVZNUZqbHQ?oc=5",
+          "publishedAt": "2026-11-02T08:00:00.000Z",
+          "credibility": 98,
+          "breakdown": {
+            "sourceKind": "major_music_press",
+            "base": 70,
+            "boosts": [
+              {
+                "label": "announces tour",
+                "delta": 10
+              }
+            ],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 98
+          }
+        },
+        {
+          "id": "robert-plant-173dce58",
+          "title": "Robert Plant and Saving Grace announce new 2027 UK and Ireland summer tour",
+          "sourceName": "Far Out Magazine",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQZTdCai1JYTRvTkxWVFhxLWlJX3JfcnNmT3U4dHpZZFc2U1JralZSQVlJWWJsc2VJdWMxYi1XU1FfUUN4QWpoRU5RX1REYzJyd2kyV3otZlBKc0YyVnRzR2xTVDBFRXRLYnRtLTJGR0RKXzFsbldjWW42aTdUVUt0MVlHb2ZvdHlIbk5VYnhrRjlhZGRSaURUUEpWcjI?oc=5",
+          "publishedAt": "2026-11-02T08:00:00.000Z",
+          "credibility": 96,
+          "breakdown": {
+            "sourceKind": "major_music_press",
+            "base": 70,
+            "boosts": [
+              {
+                "label": "european dates",
+                "delta": 8
+              }
+            ],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 96
+          }
+        },
+        {
+          "id": "robert-plant-5e55bccf",
+          "title": "Robert Plant and Saving Grace extend 2027 UK tour",
+          "sourceName": "Far Out Magazine",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQMl9MbXdRTjdSeVUzNnBRTVdfYVNGaGJHc1FZdk56MGs1bklXRWw5LWJVTDRHVl82V19ZRW1EZktpRGd6RGJGQU5WUk1vVDc2X1BWOGRDc0RVbWZTRERDeFByTmhRbjE3N0JqejVCajlLVHlfSl94NnFVTzFZekNXTWdBRV9qTUhJbnYwNWlrREg?oc=5",
+          "publishedAt": "2026-11-17T08:00:00.000Z",
+          "credibility": 88,
+          "breakdown": {
+            "sourceKind": "major_music_press",
+            "base": 70,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 88
+          }
+        },
+        {
+          "id": "robert-plant-4822b7a0",
+          "title": "Worcestershire rock legend Robert Plant adds new Birmingham date to 2027 tour",
+          "sourceName": "The Worcester News",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPOE5Wa2dwbzNzLU8tTGowZUJWLUhJQmZSMkpOeV8wc19vYzJoS242bUNkVDRaVDM0TW1jbnRaTkhaXzNaX3RUbF9YaWZmVEFBUjhvY21haE5zeDk4MkJjZmJoVU1tN09JLXlyYXFpaW9ieVF2eEY0NUIxWTdnNDBzS09GQTV0b21VTUFsalZqaVdmQkQ3THlMNWVta21NaGc?oc=5",
+          "publishedAt": "2026-11-16T08:00:00.000Z",
+          "credibility": 88,
+          "breakdown": {
+            "sourceKind": "major_music_press",
+            "base": 70,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 88
+          }
+        },
+        {
+          "id": "robert-plant-9f65ec1d",
+          "title": "Robert Plant reveals first tour dates for 2027",
+          "sourceName": "Far Out Magazine",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNelRnQThUenlHd3N0SFNqbWVFN0xRUDBKYzdqQUdLMWgzekNGWGs1bEljRlpsSWVNZ2x3ck1maGVYWFdYTnAybFVCWWlVSHNHNVU0V0pMVjg1bUxINGRrV2hUdHhwN3VwelozZlpVbTNYNVhqZS1GLVV1SHdfcXUtb2x3?oc=5",
+          "publishedAt": "2026-10-28T07:00:00.000Z",
+          "credibility": 88,
+          "breakdown": {
+            "sourceKind": "major_music_press",
+            "base": 70,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 88
+          }
+        },
+        {
+          "id": "robert-plant-384e4537",
+          "title": "Robert Plant confirms new North American tour with Saving Grace",
+          "sourceName": "Far Out Magazine",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMihgFBVV95cUxORzV1ekNiM3VSRjRFd05oSlFFRXphX3psdTN1RXg4SFFBdnBVeWpORDlZZ1BmRHByNXlKV01GbWhBTEpZd1pERkJZOS02eGt1RUt5MGZuWTlOMTlWakJKZVBpNXA0TUJSdHlvcDhycU5ZcHVYeXRwakxLY2tLNkxpdG1VVTNCZw?oc=5",
+          "publishedAt": "2026-06-10T07:00:00.000Z",
+          "credibility": 88,
+          "breakdown": {
+            "sourceKind": "major_music_press",
+            "base": 70,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 88
+          }
+        },
+        {
+          "id": "robert-plant-a35863a2",
+          "title": "Tickets go on sale Friday for Robert Plant, Saving Grace tour",
+          "sourceName": "Rapid City Journal",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQX1ZvT01HVGtZSTFfSWJCTVd6Tm5ucndMSkRXa3JvVUlMTFlrUXRPVm5YQVBzT1ZLdk9paVlrVXZGM3gwdmo1U1BIRjB3ck4weEhiTmZ4QTBhSzktaW5tNGRmb3lzaHpkeW1mSjBYOHpJQ19LM1FlMVZadmNidFBfLVMxclprcVpXU2VnQTNCTnJPRkUyMzE5aW5FS2VLTnh4MXE3VGUzOW1HUnhmY1E?oc=5",
+          "publishedAt": "2026-06-10T22:37:20.000Z",
+          "credibility": 56,
+          "breakdown": {
+            "sourceKind": "small_blog",
+            "base": 30,
+            "boosts": [
+              {
+                "label": "tickets on sale",
+                "delta": 8
+              }
+            ],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 56
+          }
+        },
+        {
+          "id": "robert-plant-9fbb130d",
+          "title": "Robert Plant and Saving Grace: 15 Tour Dates in 2027",
+          "sourceName": "KarloBag.eu",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNR1ZQbDI5MHZLY1B3Q0paRHRGZzdYcm95OG5zUDd3d1Q5XzROYURUTXRXM3Z1bkZlNmtkdHNfLUNEWnhsQlF0TDRWY0JjalJsMzVKZkZfREp2UGNOMTlrYUdqNTM5azRUNFBzdVdjOXF3MmxTdVpQOS1PN2hRNnB4VnRqN2FNQUFLdVJtQ2ZaUTJCbXloUGxRSUJHX3E3RFVvT3RYMVVDM1ZhRC1xREY2Rm5fRWpUT0U?oc=5",
+          "publishedAt": "2026-11-13T08:00:00.000Z",
+          "credibility": 48,
+          "breakdown": {
+            "sourceKind": "small_blog",
+            "base": 30,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 48
+          }
+        }
+      ],
+      "nextOnSaleAt": null
+    },
+    {
+      "artistId": "david-gilmour",
+      "status": "quiet",
+      "verdict": "No verified European dates announced.",
+      "credibility": null,
+      "citations": [
+        {
+          "sourceName": "Sony Music Japan",
+          "sourceUrl": "https://www.sonymusic.co.jp/artist/DavidGilmour/info/568015",
+          "publishedAt": "2024-10-15"
+        }
+      ],
+      "upcoming": [],
+      "lastPlayed": {
+        "date": "2024-10-15",
+        "venue": "Royal Albert Hall",
+        "city": "London",
+        "countryCode": "GB",
+        "sourceName": "Sony Music Japan",
+        "sourceUrl": "https://www.sonymusic.co.jp/artist/DavidGilmour/info/568015",
+        "note": "Final London date of the Luck and Strange tour, after six nights in Rome."
+      },
+      "signals": [],
+      "nextOnSaleAt": null
+    },
+    {
+      "artistId": "roger-waters",
+      "status": "quiet",
+      "verdict": "No verified European dates announced.",
+      "credibility": 30,
+      "citations": [
+        {
+          "sourceName": "Wikipedia — This Is Not a Drill",
+          "sourceUrl": "https://en.wikipedia.org/wiki/This_Is_Not_a_Drill",
+          "publishedAt": "2023-06-10"
+        }
+      ],
+      "upcoming": [],
+      "lastPlayed": {
+        "date": "2023-06-10",
+        "venue": "AO Arena",
+        "city": "Manchester",
+        "countryCode": "GB",
+        "sourceName": "Wikipedia — This Is Not a Drill",
+        "sourceUrl": "https://en.wikipedia.org/wiki/This_Is_Not_a_Drill",
+        "note": "Closing European date of This Is Not a Drill. Later 2027 'Legacy' dates are performed by Harry Waters and are not Roger Waters concerts."
+      },
+      "signals": [
+        {
+          "id": "roger-waters-332d3635",
+          "title": "Roger Waters announces South American tour and show in Argentina.",
+          "sourceName": "Wikimetal",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBJbmowZHpmcGhrdklYMW9jNnRXQmxFdWdQbU9VZTlSUW1SOFhkdU56Y1Y3TUczMHlJWG9QUmpaTkhTRUprMkZiTDJqcTlUdUFFYlNUMENnenRUWEdWand5Yncyb0ZHdDRZc2Q40gFwQVVfeXFMT0NYSzB5TGV4X2FOamVJeERnNXdjcTBjWXJmS2pnalhnd0Q3ZW0xNjdGY1p6dU1ydFpzal9vOXZFM1o4b3dHV2t1bnpVVUNnd1dfY0pkUWhTb3VqeDVDcWFyNGtYekM4SE1lUWs0b3phSQ?oc=5",
+          "publishedAt": "2026-11-21T08:00:00.000Z",
+          "credibility": 30,
+          "breakdown": {
+            "sourceKind": "small_blog",
+            "base": 30,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 0,
+            "total": 30
+          }
+        }
+      ],
+      "nextOnSaleAt": null
+    },
+    {
+      "artistId": "metallica",
+      "status": "quiet",
+      "verdict": "No verified European dates announced.",
+      "credibility": 88,
+      "citations": [
+        {
+          "sourceName": "Metallica official past tour archive",
+          "sourceUrl": "https://www.metallica.com/tour/past/?year=2026",
+          "publishedAt": "2026-07-05"
+        }
+      ],
+      "upcoming": [],
+      "lastPlayed": {
+        "date": "2026-07-05",
+        "venue": "London Stadium",
+        "city": "London",
+        "countryCode": "GB",
+        "sourceName": "Metallica official past tour archive",
+        "sourceUrl": "https://www.metallica.com/tour/past/?year=2026",
+        "note": "Second London Stadium date closing the 2026 M72 European leg."
+      },
+      "signals": [
+        {
+          "id": "metallica-9c6795b5",
+          "title": "Metallica Announce 2027 North American Tour Dates with Limp Bizkit",
+          "sourceName": "Consequence of Sound",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9NUFAtYUZlQlBOckY1MFVwZUZLdk9xbEM0eXBtd3FyMmswb1JhaVNoRnRjQjE4T21vVVdZaE54WW1OSC16N1NGQ29Vdk15MnlyRk9DX0pqQzRDN2Jvb2VMYVMycXB6THVSTHAyY1p6WThRLVYxYXlYZTdfTUtaZw?oc=5",
+          "publishedAt": "2026-09-25T07:00:00.000Z",
+          "credibility": 88,
+          "breakdown": {
+            "sourceKind": "major_music_press",
+            "base": 70,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 88
+          }
+        },
+        {
+          "id": "metallica-19e882ba",
+          "title": "Metallica's M72 tour returns - with Limp Bizkit and Avatar",
+          "sourceName": "Louder",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBjbzUydlVvYzJ3Q1VEUEtYWkhWWmV5Q0dXVHBaRHNnbGNwM3JkVzctdnRmNGQ0aUtfS3R3REF6WDI4SjhqRHVxQTVpbkNXRVM4MnQxdThXUldWS29WVWJFRWFDZ1pSUDhiU25fbjM4dkJQdWlFam5Z?oc=5",
+          "publishedAt": "2026-09-16T07:00:00.000Z",
+          "credibility": 88,
+          "breakdown": {
+            "sourceKind": "major_music_press",
+            "base": 70,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 88
+          }
+        },
+        {
+          "id": "metallica-ddc5e74b",
+          "title": "Metallica Announce 2027 North American Tour Dates",
+          "sourceName": "Pitchfork",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNQl84cjdLSlczVThDa1RnLVRZbGJ5a3JaUHdlM0NpdE81NmlOWElTUGdVbV9SYm5UQlZFeW9KNHhILXpxVUhXSGcwc0JwQVBYR2s5TV9wZmF4eEUtOF9MYllKbGlpeC16SjBaMWZZbE1EU0JReEtlTFBYLWJmckw0QUhRTzI?oc=5",
+          "publishedAt": "2026-09-16T07:00:00.000Z",
+          "credibility": 88,
+          "breakdown": {
+            "sourceKind": "major_music_press",
+            "base": 70,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 88
+          }
+        },
+        {
+          "id": "metallica-a8c6eb67",
+          "title": "Metallica to Return to North America for More M72 Tour Dates in 2027",
+          "sourceName": "Rolling Stone",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQWXktNmUwRkxjS01XN2p5bXVwVXJ3NG5mTWtUd1BLZ2NFRU5yd0J0d0xCSF9tRWc2czh6SFlCaWdYQ3hVR3dHcEV3c3pRVFo4SWN4dkRfcWM0c2ZtRFhNSVdDT3dMV3lUcjMzTUJSSWUwRzJnY21QdFlGOHlmV1hhbVFlMHF1U1lyTkNVaGJlQk1NT0I4?oc=5",
+          "publishedAt": "2026-09-16T07:00:00.000Z",
+          "credibility": 88,
+          "breakdown": {
+            "sourceKind": "major_music_press",
+            "base": 70,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 88
+          }
+        },
+        {
+          "id": "metallica-1604975",
+          "title": "Metallica announce 2027 North American stadium tour with Limp Bizkit",
+          "sourceName": "Far Out Magazine",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPaTN6OXlETVBsSWJUSXl0U0pCendLOTNuaTZIWFd2eE5YeVE3bDVrYjhjNHB4c0tEa0lGSjFVWE55d01vSjJTMlRocTJLdkdnTVZfTzFDMzI5dzM5UnJHN2xZOC1XUlBMT3k4NzdkYS1lak1KdjhMSHBfSGdMUW5LRDNneW1sc01GZ2dqTUhLVVlIZ1RZ?oc=5",
+          "publishedAt": "2026-09-16T07:00:00.000Z",
+          "credibility": 88,
+          "breakdown": {
+            "sourceKind": "major_music_press",
+            "base": 70,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 88
+          }
+        },
+        {
+          "id": "metallica-1ee27bee",
+          "title": "Metallica Announces 12-Show North American Stadium Tour for 2027",
+          "sourceName": "TicketNews",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNWmswQVUtemxGLXJuV25YbXB3c1pDdm93Nk5XX0JVRVN2LWFuN0EwQ01CRC1Rc1g4UHFTUGRKaTBrUC1ZSnB0ZFN6M3VEUmlDaDF3RW9FY2pudDNienBNRnJIa0sxUEhNcjJLcWtQWXpqV2NnakhwRFhvUFdaS054ME5DVnpvcDJWb2dsZExvTG9FTzVIVmR6MENLcWc5WGNKVHc?oc=5",
+          "publishedAt": "2026-12-23T12:42:35.000Z",
+          "credibility": 48,
+          "breakdown": {
+            "sourceKind": "small_blog",
+            "base": 30,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 48
+          }
+        },
+        {
+          "id": "metallica-577dae14",
+          "title": "Metallica announces 2027 M72 World Tour, here's how to get tickets",
+          "sourceName": "USA Today",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNaW5CQjl4OExPTGROaHg2YkdldUlqNkRCMTVQOXFIaXctRjBoUXUzSXc3SUl1Smo3V3J3VmxtS215cmJmMi1fTnp6MjRsUG0wVHBTZ0NwYlZNMWFjZEt4TDBVZlpSbElQRVpBWVJtY3hVelVwMGRiTWtPRElaa1JEQlgwWG9IYlZuRlpRd0pUQzBYNHRqVUxlZUMtVjNMODJTc1V0Wjhpb3JlWnhRY3NmcWxqcnEtVVl6V3hzV2FJSDlEMmZad2hHQkJWMGZNdVI2NDJ1bXp5cFFabGM?oc=5",
+          "publishedAt": "2026-09-21T07:00:00.000Z",
+          "credibility": 48,
+          "breakdown": {
+            "sourceKind": "small_blog",
+            "base": 30,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 48
+          }
+        },
+        {
+          "id": "metallica-db65d50b",
+          "title": "Metallica: M72 World Tour: Where and when to buy tickets to see Metallica, tour dates, and more",
+          "sourceName": "Yahoo",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPem5jZXNyTTZiLW90Yl9mV1oxdlJuUTl2OGZyX1JycGV5ZzVJVlhOUGNVSTlCTnRlRG9lRmdMQUtkTGtpX0drX1ZnNmhEbmE4RVRQSDB2VU1mOXlYTkZQRDdPUFJ6Z0pOZWd1Y0ozd2J4R1BEUzQ3RF9vanB3N3lpY0l6RjZlMzFNR3pMUy1IeGNveUhHX2Z4NExrTEJhMXRtMFVyejUwM1VxRENLbUhjX3RlSXFqbHI1bV9waVY0TlI3ZFo5STU4M3VHd2tGRzdBbk5zbnpvSFJTa1RQN1VEa21yQ1NEdkZrNTQtSw?oc=5",
+          "publishedAt": "2026-09-21T07:00:00.000Z",
+          "credibility": 48,
+          "breakdown": {
+            "sourceKind": "small_blog",
+            "base": 30,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 48
+          }
+        }
+      ],
+      "nextOnSaleAt": null
+    },
+    {
+      "artistId": "dire-straits",
+      "status": "quiet",
+      "verdict": "Quiet. No verified reunion announced. Latest cited note: They might be Gen-Z's new favourite band, but the chances of a Dire Straits reunion are \"nil\"",
+      "credibility": 22,
+      "citations": [
+        {
+          "sourceName": "Yahoo",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQcFhhS2lGUERRLUNWVGxmRmpSRG5ETTBOeWNzZV81Z08tRVpTUGlTRDIwTl9RYW5BZDhhS1hBN3Q1Z3oyM0hkZU9IdEJBVjBtZjNDNFIwSTItdmhQZFM4dVVkQ05ENmlydnFiSnhmQnRvOEFPWVMzR2tpWDVfQlZ4aHduTkxxc2lwcWlhT2VrNkt4aVFXbkh1cA?oc=5",
+          "publishedAt": "2026-06-09T07:00:00.000Z"
+        }
+      ],
+      "upcoming": [],
+      "lastPlayed": {
+        "date": "1992-10-09",
+        "venue": "Estadio de La Romareda",
+        "city": "Zaragoza",
+        "countryCode": "ES",
+        "sourceName": "Louder",
+        "sourceUrl": "https://www.loudersound.com/bands-artists/dire-straits-tangled-story",
+        "note": "Last Dire Straits concert, closing the On Every Street tour."
+      },
+      "signals": [
+        {
+          "id": "dire-straits-56820351",
+          "title": "They might be Gen-Z's new favourite band, but the chances of a Dire Straits reunion are \"nil\"",
+          "sourceName": "Yahoo",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQcFhhS2lGUERRLUNWVGxmRmpSRG5ETTBOeWNzZV81Z08tRVpTUGlTRDIwTl9RYW5BZDhhS1hBN3Q1Z3oyM0hkZU9IdEJBVjBtZjNDNFIwSTItdmhQZFM4dVVkQ05ENmlydnFiSnhmQnRvOEFPWVMzR2tpWDVfQlZ4aHduTkxxc2lwcWlhT2VrNkt4aVFXbkh1cA?oc=5",
+          "publishedAt": "2026-06-09T07:00:00.000Z",
+          "credibility": 22,
+          "breakdown": {
+            "sourceKind": "small_blog",
+            "base": 30,
+            "boosts": [],
+            "penalties": [
+              {
+                "label": "might",
+                "delta": -8
+              }
+            ],
+            "corroboration": 0,
+            "total": 22
+          }
+        }
+      ],
+      "nextOnSaleAt": null
+    },
+    {
+      "artistId": "pink-floyd",
+      "status": "quiet",
+      "verdict": "Quiet. No verified reunion or European dates announced.",
+      "credibility": null,
+      "citations": [],
+      "upcoming": [],
+      "lastPlayed": {
+        "date": "2005-07-02",
+        "venue": "Hyde Park",
+        "city": "London",
+        "countryCode": "GB",
+        "sourceName": "Wikipedia — Live 8 concert, London",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Live_8_concert,_London",
+        "note": "Live 8 reunion of the classic lineup. Last time Pink Floyd performed together."
+      },
+      "signals": [],
+      "nextOnSaleAt": null
+    },
+    {
+      "artistId": "led-zeppelin",
+      "status": "quiet",
+      "verdict": "Quiet. No verified reunion announced. Latest cited note: Led Zeppelin reunion: Robert Plant says one-off show was always his plan",
+      "credibility": 70,
+      "citations": [
+        {
+          "sourceName": "Gold Radio",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9nWEFNcF84RVVKaFFrZ0NFbTdDdlk3NHl0LVY0MVgzYmNzM2wzY3F3VHNabTgwZzJSaFJwQlB3M19CcFFEYUVJcE92SmEzNmNXNHBnc0xRQ2dpSXRZOF82a2NPSl9RMXZNenpOUzYtaUpoa1E1aVNlLVBFTQ?oc=5",
+          "publishedAt": "2026-10-19T07:00:00.000Z"
+        }
+      ],
+      "upcoming": [],
+      "lastPlayed": {
+        "date": "2007-12-10",
+        "venue": "The O2",
+        "city": "London",
+        "countryCode": "GB",
+        "sourceName": "Gold Radio",
+        "sourceUrl": "https://www.goldradio.com/news/music/led-zeppelin-reunion-robert-plant/",
+        "note": "Ahmet Ertegun Tribute Concert, the last time Plant, Page, Jones and Jason Bonham performed as Led Zeppelin."
+      },
+      "signals": [
+        {
+          "id": "led-zeppelin-d694b0f3",
+          "title": "Led Zeppelin reunion: Robert Plant says one-off show was always his plan",
+          "sourceName": "Gold Radio",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9nWEFNcF84RVVKaFFrZ0NFbTdDdlk3NHl0LVY0MVgzYmNzM2wzY3F3VHNabTgwZzJSaFJwQlB3M19CcFFEYUVJcE92SmEzNmNXNHBnc0xRQ2dpSXRZOF82a2NPSl9RMXZNenpOUzYtaUpoa1E1aVNlLVBFTQ?oc=5",
+          "publishedAt": "2026-10-19T07:00:00.000Z",
+          "credibility": 70,
+          "breakdown": {
+            "sourceKind": "major_music_press",
+            "base": 70,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 0,
+            "total": 70
+          }
+        }
+      ],
+      "nextOnSaleAt": null
+    }
+  ]
+}

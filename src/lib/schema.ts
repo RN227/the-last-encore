@@ -1,0 +1,106 @@
+import { z } from "zod";
+import { EUROPE_30 } from "./europe";
+
+export const watchTypeSchema = z.enum(["active", "reunion"]);
+export const statusSchema = z.enum(["touring", "on_sale", "rumour", "quiet"]);
+export const countryCodeSchema = z.enum(EUROPE_30);
+
+export const artistSchema = z.object({
+  id: z.string().min(1),
+  slug: z.string().min(1),
+  name: z.string().min(1),
+  aliases: z.array(z.string().min(1)).min(1),
+  watchType: watchTypeSchema,
+  relatedIds: z.array(z.string().min(1)),
+  newsQuery: z.string().min(1),
+  officialSite: z.string().url(),
+  ticketmasterKeyword: z.string().min(1),
+});
+
+export const artistsFileSchema = z.object({
+  artists: z.array(artistSchema).length(9),
+});
+
+export const citationSchema = z.object({
+  sourceName: z.string().min(1),
+  sourceUrl: z.string().url(),
+  publishedAt: z.string().nullable(),
+});
+
+export const scoreBreakdownSchema = z.object({
+  sourceKind: z.enum([
+    "ticketmaster_with_onsale",
+    "official_artist_site",
+    "ticketmaster_no_onsale",
+    "regional_promoter",
+    "major_music_press",
+    "small_blog",
+    "social_speculation",
+  ]),
+  base: z.number().int().min(0).max(100),
+  boosts: z.array(z.object({ label: z.string(), delta: z.number() })),
+  penalties: z.array(z.object({ label: z.string(), delta: z.number() })),
+  corroboration: z.number(),
+  total: z.number().int().min(0).max(100),
+});
+
+export const signalSchema = z.object({
+  id: z.string().min(1),
+  title: z.string().min(1),
+  sourceName: z.string().min(1),
+  sourceUrl: z.string().url(),
+  publishedAt: z.string().nullable(),
+  credibility: z.number().int().min(0).max(100),
+  breakdown: scoreBreakdownSchema,
+});
+
+export const concertSchema = z.object({
+  id: z.string().min(1),
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  venue: z.string().min(1),
+  city: z.string().min(1),
+  countryCode: countryCodeSchema,
+  ticketUrl: z.string().url().nullable(),
+  sourceName: z.string().min(1),
+  sourceUrl: z.string().url(),
+  onSaleAt: z.string().nullable(),
+  soldOut: z.boolean(),
+});
+
+export const lastPlayedSchema = z.object({
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  venue: z.string().min(1),
+  city: z.string().min(1),
+  countryCode: countryCodeSchema,
+  sourceName: z.string().min(1),
+  sourceUrl: z.string().url(),
+  note: z.string().min(1),
+});
+
+export const bandRecordSchema = z.object({
+  artistId: z.string().min(1),
+  status: statusSchema,
+  verdict: z.string().min(1),
+  credibility: z.number().int().min(0).max(100).nullable(),
+  citations: z.array(citationSchema),
+  upcoming: z.array(concertSchema),
+  lastPlayed: lastPlayedSchema.nullable(),
+  signals: z.array(signalSchema),
+  nextOnSaleAt: z.string().nullable(),
+});
+
+export const bandsFileSchema = z.object({
+  scannedAt: z.string().min(1),
+  ticketmasterUsed: z.boolean(),
+  bands: z.array(bandRecordSchema).length(9),
+});
+
+export type Artist = z.infer<typeof artistSchema>;
+export type WatchType = z.infer<typeof watchTypeSchema>;
+export type BandStatus = z.infer<typeof statusSchema>;
+export type Citation = z.infer<typeof citationSchema>;
+export type Signal = z.infer<typeof signalSchema>;
+export type Concert = z.infer<typeof concertSchema>;
+export type LastPlayed = z.infer<typeof lastPlayedSchema>;
+export type BandRecord = z.infer<typeof bandRecordSchema>;
+export type BandsFile = z.infer<typeof bandsFileSchema>;

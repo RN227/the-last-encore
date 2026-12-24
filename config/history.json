@@ -1,0 +1,94 @@
+{
+  "lastPlayed": [
+    {
+      "artistId": "oasis",
+      "date": "2025-09-28",
+      "venue": "Wembley Stadium",
+      "city": "London",
+      "countryCode": "GB",
+      "sourceName": "Oasis official site",
+      "sourceUrl": "https://www.oasisinet.com/news/oasis-live-25/",
+      "note": "Final European date of the Oasis Live '25 tour."
+    },
+    {
+      "artistId": "mark-knopfler",
+      "date": "2019-07-22",
+      "venue": "Arena di Verona",
+      "city": "Verona",
+      "countryCode": "IT",
+      "sourceName": "Wikipedia — Down the Road Wherever Tour",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Down_the_Road_Wherever_Tour",
+      "note": "Closing European date of the 2019 tour. Knopfler later said he would not tour One Deep River."
+    },
+    {
+      "artistId": "robert-plant",
+      "date": "2026-12-03",
+      "venue": "Royal Albert Hall",
+      "city": "London",
+      "countryCode": "GB",
+      "sourceName": "Worcester News",
+      "sourceUrl": "https://www.worcesternews.co.uk/news/26757387.robert-plant-end-2026-live-schedule-london-shows/",
+      "note": "Second of two sold-out Royal Albert Hall dates closing Plant's 2026 live schedule."
+    },
+    {
+      "artistId": "david-gilmour",
+      "date": "2024-10-15",
+      "venue": "Royal Albert Hall",
+      "city": "London",
+      "countryCode": "GB",
+      "sourceName": "Sony Music Japan",
+      "sourceUrl": "https://www.sonymusic.co.jp/artist/DavidGilmour/info/568015",
+      "note": "Final London date of the Luck and Strange tour, after six nights in Rome."
+    },
+    {
+      "artistId": "roger-waters",
+      "date": "2023-06-10",
+      "venue": "AO Arena",
+      "city": "Manchester",
+      "countryCode": "GB",
+      "sourceName": "Wikipedia — This Is Not a Drill",
+      "sourceUrl": "https://en.wikipedia.org/wiki/This_Is_Not_a_Drill",
+      "note": "Closing European date of This Is Not a Drill. Later 2027 'Legacy' dates are performed by Harry Waters and are not Roger Waters concerts."
+    },
+    {
+      "artistId": "metallica",
+      "date": "2026-07-05",
+      "venue": "London Stadium",
+      "city": "London",
+      "countryCode": "GB",
+      "sourceName": "Metallica official past tour archive",
+      "sourceUrl": "https://www.metallica.com/tour/past/?year=2026",
+      "note": "Second London Stadium date closing the 2026 M72 European leg."
+    },
+    {
+      "artistId": "dire-straits",
+      "date": "1992-10-09",
+      "venue": "Estadio de La Romareda",
+      "city": "Zaragoza",
+      "countryCode": "ES",
+      "sourceName": "Louder",
+      "sourceUrl": "https://www.loudersound.com/bands-artists/dire-straits-tangled-story",
+      "note": "Last Dire Straits concert, closing the On Every Street tour."
+    },
+    {
+      "artistId": "pink-floyd",
+      "date": "2005-07-02",
+      "venue": "Hyde Park",
+      "city": "London",
+      "countryCode": "GB",
+      "sourceName": "Wikipedia — Live 8 concert, London",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Live_8_concert,_London",
+      "note": "Live 8 reunion of the classic lineup. Last time Pink Floyd performed together."
+    },
+    {
+      "artistId": "led-zeppelin",
+      "date": "2007-12-10",
+      "venue": "The O2",
+      "city": "London",
+      "countryCode": "GB",
+      "sourceName": "Gold Radio",
+      "sourceUrl": "https://www.goldradio.com/news/music/led-zeppelin-reunion-robert-plant/",
+      "note": "Ahmet Ertegun Tribute Concert, the last time Plant, Page, Jones and Jason Bonham performed as Led Zeppelin."
+    }
+  ]
+}

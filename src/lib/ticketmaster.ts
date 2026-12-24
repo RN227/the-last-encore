@@ -1,0 +1,82 @@
+import { filterEurope30Events, normalizeCountryCode } from "./europe";
+import type { Artist, Concert } from "./schema";
+
+type TicketmasterEvent = {
+  id?: string;
+  name?: string;
+  url?: string;
+  dates?: {
+    start?: { localDate?: string };
+    status?: { code?: string };
+  };
+  sales?: {
+    public?: { startDateTime?: string };
+  };
+  _embedded?: {
+    venues?: Array<{
+      name?: string;
+      city?: { name?: string };
+      country?: { countryCode?: string };
+    }>;
+    attractions?: Array<{ name?: string }>;
+  };
+};
+
+function attractionMatches(event: TicketmasterEvent, artist: Artist): boolean {
+  const names = [artist.name, ...artist.aliases].map((name) => name.toLowerCase());
+  const attractions = event._embedded?.attractions ?? [];
+  if (attractions.length === 0) {
+    return names.some((name) => (event.name ?? "").toLowerCase().includes(name));
+  }
+  return attractions.some((attraction) =>
+    names.some((name) => (attraction.name ?? "").toLowerCase().includes(name)),
+  );
+}
+
+export function mapTicketmasterEvents(events: TicketmasterEvent[], artist: Artist): Concert[] {
+  const mapped = events
+    .filter((event) => attractionMatches(event, artist))
+    .map((event) => {
+      const venue = event._embedded?.venues?.[0];
+      const countryCode = normalizeCountryCode(venue?.country?.countryCode);
+      const date = event.dates?.start?.localDate;
+      if (!countryCode || !date || !venue?.name || !venue.city?.name || !event.url) return null;
+      const onSaleAt = event.sales?.public?.startDateTime ?? null;
+      const concert: Concert = {
+        id: `${artist.slug}-${date}-${venue.city.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
+        date,
+        venue: venue.name,
+        city: venue.city.name,
+        countryCode,
+        ticketUrl: event.url,
+        sourceName: "Ticketmaster",
+        sourceUrl: event.url,
+        onSaleAt,
+        soldOut: event.dates?.status?.code === "offsale",
+      };
+      return concert;
+    })
+    .filter((event): event is Concert => event !== null);
+
+  return filterEurope30Events(mapped);
+}
+
+export async function fetchTicketmasterEvents(
+  artist: Artist,
+  apiKey: string,
+  fetchImpl: typeof fetch = fetch,
+): Promise<Concert[]> {
+  const params = new URLSearchParams({
+    apikey: apiKey,
+    keyword: artist.ticketmasterKeyword,
+    classificationName: "music",
+    size: "50",
+    sort: "date,asc",
+  });
+  const response = await fetchImpl(`https://app.ticketmaster.com/discovery/v2/events.json?${params.toString()}`);
+  if (!response.ok) {
+    throw new Error(`Ticketmaster failed for ${artist.id}: ${response.status}`);
+  }
+  const payload = (await response.json()) as { _embedded?: { events?: TicketmasterEvent[] } };
+  return mapTicketmasterEvents(payload._embedded?.events ?? [], artist);
+}

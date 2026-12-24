@@ -1,0 +1,103 @@
+{
+  "artists": [
+    {
+      "id": "oasis",
+      "slug": "oasis",
+      "name": "Oasis",
+      "aliases": ["Oasis", "Oasis Live"],
+      "watchType": "active",
+      "relatedIds": [],
+      "newsQuery": "Oasis tour",
+      "officialSite": "https://www.oasisinet.com/",
+      "ticketmasterKeyword": "Oasis"
+    },
+    {
+      "id": "mark-knopfler",
+      "slug": "mark-knopfler",
+      "name": "Mark Knopfler",
+      "aliases": ["Mark Knopfler", "Knopfler"],
+      "watchType": "active",
+      "relatedIds": ["dire-straits"],
+      "newsQuery": "\"Mark Knopfler\" tour",
+      "officialSite": "https://www.markknopfler.com/",
+      "ticketmasterKeyword": "Mark Knopfler"
+    },
+    {
+      "id": "robert-plant",
+      "slug": "robert-plant",
+      "name": "Robert Plant",
+      "aliases": ["Robert Plant", "Saving Grace"],
+      "watchType": "active",
+      "relatedIds": ["led-zeppelin"],
+      "newsQuery": "\"Robert Plant\" tour",
+      "officialSite": "https://www.robertplant.com/",
+      "ticketmasterKeyword": "Robert Plant"
+    },
+    {
+      "id": "david-gilmour",
+      "slug": "david-gilmour",
+      "name": "David Gilmour",
+      "aliases": ["David Gilmour", "Gilmour"],
+      "watchType": "active",
+      "relatedIds": ["pink-floyd", "roger-waters"],
+      "newsQuery": "\"David Gilmour\" tour",
+      "officialSite": "https://www.davidgilmour.com/",
+      "ticketmasterKeyword": "David Gilmour"
+    },
+    {
+      "id": "roger-waters",
+      "slug": "roger-waters",
+      "name": "Roger Waters",
+      "aliases": ["Roger Waters"],
+      "watchType": "active",
+      "relatedIds": ["pink-floyd", "david-gilmour"],
+      "newsQuery": "\"Roger Waters\" tour",
+      "officialSite": "https://rogerwaters.com/",
+      "ticketmasterKeyword": "Roger Waters"
+    },
+    {
+      "id": "metallica",
+      "slug": "metallica",
+      "name": "Metallica",
+      "aliases": ["Metallica", "M72"],
+      "watchType": "active",
+      "relatedIds": [],
+      "newsQuery": "Metallica tour",
+      "officialSite": "https://www.metallica.com/tour/",
+      "ticketmasterKeyword": "Metallica"
+    },
+    {
+      "id": "dire-straits",
+      "slug": "dire-straits",
+      "name": "Dire Straits",
+      "aliases": ["Dire Straits"],
+      "watchType": "reunion",
+      "relatedIds": ["mark-knopfler"],
+      "newsQuery": "\"Dire Straits\" reunion",
+      "officialSite": "https://www.markknopfler.com/",
+      "ticketmasterKeyword": "Dire Straits"
+    },
+    {
+      "id": "pink-floyd",
+      "slug": "pink-floyd",
+      "name": "Pink Floyd",
+      "aliases": ["Pink Floyd"],
+      "watchType": "reunion",
+      "relatedIds": ["david-gilmour", "roger-waters"],
+      "newsQuery": "\"Pink Floyd\" reunion",
+      "officialSite": "https://www.pinkfloyd.com/",
+      "ticketmasterKeyword": "Pink Floyd"
+    },
+    {
+      "id": "led-zeppelin",
+      "slug": "led-zeppelin",
+      "name": "Led Zeppelin",
+      "aliases": ["Led Zeppelin", "Zeppelin"],
+      "watchType": "reunion",
+      "relatedIds": ["robert-plant"],
+      "newsQuery": "\"Led Zeppelin\" reunion",
+      "officialSite": "https://www.ledzeppelin.com/",
+      "ticketmasterKeyword": "Led Zeppelin"
+    }
+  ]
+}
