@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { AlbumArt } from "@/components/AlbumArt";
 import { Countdown } from "@/components/Countdown";
 import { RegionTabs } from "@/components/RegionTabs";
+import { SignalLog } from "@/components/SignalLog";
 import { SiteFooter } from "@/components/SiteFooter";
 import { StatusDot } from "@/components/StatusDot";
 import { ARTISTS, getArtistBySlug, isPubliclyListed, relatedArtists } from "@/lib/artists";
@@ -202,29 +203,7 @@ export default async function BandPage({ params }: { params: Promise<{ slug: str
         </section>
       ) : null}
 
-      <section className="mt-10">
-        <h2 className="font-display text-2xl text-ink">Signal log</h2>
-        {record.signals.length === 0 ? (
-          <p className="mt-3 text-muted">No scored press signals in the latest scan.</p>
-        ) : (
-          <ul className="mt-4 space-y-3">
-            {record.signals.map((signal) => (
-              <li key={signal.id} className="bg-surface p-4">
-                <div className="flex items-start justify-between gap-3">
-                  <a href={signal.sourceUrl} target="_blank" rel="noreferrer" className="text-ink hover:text-amber">
-                    {signal.title}
-                  </a>
-                  <span className="font-mono text-xs text-muted">{signal.credibility}/100</span>
-                </div>
-                <p className="mt-2 font-mono text-xs text-muted">
-                  {signal.sourceName}
-                  {signal.publishedAt ? ` · ${signal.publishedAt.slice(0, 10)}` : ""}
-                </p>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+      <SignalLog signals={record.signals} />
 
       <SiteFooter />
     </main>
