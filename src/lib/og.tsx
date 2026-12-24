@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
-import { statusLabel } from "./board";
+import { formatUpcomingDateCount, statusLabel } from "./board";
 import type { Artist, BandRecord } from "./schema";
 
 export const OG_SIZE = { width: 1200, height: 630 };
@@ -47,7 +47,7 @@ export function boardOgImage(scannedAt: string) {
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 22, letterSpacing: 8, color: "#8E8A82" }}>EUROPE CLASSIC-ROCK GIG BOARD</div>
           <div style={{ fontSize: 108, lineHeight: 1, marginTop: 18 }}>ENCORE</div>
-          <div style={{ fontSize: 32, color: "#8E8A82", marginTop: 18 }}>Ten acts · EU, UK, Switzerland, Norway</div>
+          <div style={{ fontSize: 32, color: "#8E8A82", marginTop: 18 }}>Ten acts · EU and UK</div>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 22, color: "#8E8A82" }}>
           <div>Editorial gig board</div>
@@ -104,7 +104,7 @@ export async function bandOgImage(artist: Artist, record: BandRecord) {
             </div>
           </div>
           <div style={{ fontSize: 22, color: "#8E8A82" }}>
-            {record.upcoming.length > 0 ? `${record.upcoming.length} EU dates` : "Quiet"}
+            {record.upcoming.length > 0 ? formatUpcomingDateCount(record.upcoming) : "Quiet"}
           </div>
         </div>
       </div>

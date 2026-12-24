@@ -42,33 +42,3 @@ body {
 .hairline {
   border-color: var(--hairline);
 }
-
-.ticket-stub {
-  position: relative;
-  background: var(--surface);
-}
-
-.stub-body {
-  position: relative;
-  border-left: 1px dashed rgba(255, 255, 255, 0.18);
-}
-
-.stub-body::before,
-.stub-body::after {
-  content: "";
-  position: absolute;
-  left: -7px;
-  z-index: 1;
-  width: 14px;
-  height: 14px;
-  border-radius: 999px;
-  background: var(--canvas);
-}
-
-.stub-body::before {
-  top: 10px;
-}
-
-.stub-body::after {
-  bottom: 10px;
-}

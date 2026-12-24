@@ -71,6 +71,33 @@ export function formatLastEuropeanCard(isoDate: string, city: string): string {
   return `Last EU · ${monthYear}, ${city}`;
 }
 
+export function upcomingYears(dates: Array<{ date: string }>): string[] {
+  return [...new Set(dates.map((item) => item.date.slice(0, 4)))].sort();
+}
+
+export function formatYearSpan(years: string[]): string {
+  if (years.length === 0) return "";
+  if (years.length === 1) return years[0];
+  return `${years[0]}–${years[years.length - 1]}`;
+}
+
+export function formatUpcomingDateCount(dates: Array<{ date: string }>): string {
+  const noun = dates.length === 1 ? "date" : "dates";
+  const years = formatYearSpan(upcomingYears(dates));
+  return years ? `${dates.length} ${noun} in ${years}` : `${dates.length} ${noun}`;
+}
+
+export function formatMastheadKicker(
+  cards: Array<{ record: Pick<BandRecord, "status" | "upcoming"> }>,
+): string {
+  const touring = cards.filter(({ record }) => record.status === "touring" || record.status === "on_sale");
+  const dates = touring.flatMap(({ record }) => record.upcoming);
+  const years = formatYearSpan(upcomingYears(dates));
+  const dateNoun = dates.length === 1 ? "DATE" : "DATES";
+  const yearBit = years ? ` IN ${years}` : "";
+  return `${touring.length} OF ${cards.length} ON TOUR · ${dates.length} ${dateNoun}${yearBit}`;
+}
+
 export function artistName(id: string): string {
   return getArtistById(id)?.name ?? id;
 }

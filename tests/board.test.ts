@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { formatLastEuropeanCard, loadBoard } from "../src/lib/board";
+import {
+  boardCards,
+  formatLastEuropeanCard,
+  formatMastheadKicker,
+  formatUpcomingDateCount,
+  loadBoard,
+} from "../src/lib/board";
 
 describe("24 Dec 2026 verified board baseline", () => {
   const board = loadBoard();
@@ -90,5 +96,11 @@ describe("24 Dec 2026 verified board baseline", () => {
       city: "London",
       country: "England, UK",
     });
+
+    expect(formatUpcomingDateCount(byId.oasis.upcoming)).toBe("36 dates in 2027");
+    expect(formatUpcomingDateCount(byId["robert-plant"].upcoming)).toBe("14 dates in 2027");
+    expect(formatUpcomingDateCount(byId["eric-clapton"].upcoming)).toBe("9 dates in 2027");
+    expect(formatUpcomingDateCount([{ date: "2027-05-21" }])).toBe("1 date in 2027");
+    expect(formatMastheadKicker(boardCards())).toBe("3 OF 10 ON TOUR · 59 DATES IN 2027");
   });
 });
