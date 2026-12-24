@@ -5,6 +5,7 @@ import {
   formatMastheadKicker,
   formatUpcomingDateCount,
   loadBoard,
+  verifiedTourName,
 } from "../src/lib/board";
 
 describe("24 Dec 2026 verified board baseline", () => {
@@ -102,5 +103,10 @@ describe("24 Dec 2026 verified board baseline", () => {
     expect(formatUpcomingDateCount(byId["eric-clapton"].upcoming)).toBe("9 dates in 2027");
     expect(formatUpcomingDateCount([{ date: "2027-05-21" }])).toBe("1 date in 2027");
     expect(formatMastheadKicker(boardCards())).toBe("3 OF 10 ON TOUR · 59 DATES IN 2027");
+    expect(verifiedTourName("oasis", byId.oasis.status)).toBe("Live '27");
+    expect(verifiedTourName("robert-plant", byId["robert-plant"].status)).toBe("Robert Plant and Saving Grace");
+    expect(verifiedTourName("eric-clapton", byId["eric-clapton"].status)).toBe("European Tour 2027");
+    expect(verifiedTourName("david-gilmour", byId["david-gilmour"].status)).toBeNull();
+    expect(verifiedTourName("pink-floyd", byId["pink-floyd"].status)).toBeNull();
   });
 });

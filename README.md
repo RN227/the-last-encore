@@ -1,6 +1,6 @@
 # Encore
 
-Free Europe classic-rock gig board for ten acts. Editorial status board, cited dossiers, calendar files, and a scan every two days.
+Free Europe classic-rock gig board for ten acts. Editorial status board, cited band pages, and a scan every two days.
 
 ## What Stage 1 does
 
@@ -31,4 +31,4 @@ npm run build
 
 ## Honesty rule
 
-Every date and headline on the board must come from a cited public source. If nothing verified is on the books, the dossier says so.
+Every date and headline on the board must come from a cited public source. If nothing verified is on the books, the band page says so.

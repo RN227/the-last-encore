@@ -98,6 +98,18 @@ export function formatMastheadKicker(
   return `${touring.length} OF ${cards.length} ON TOUR · ${dates.length} ${dateNoun}${yearBit}`;
 }
 
+// Names taken only from verified tour data already stored in this repo.
+const VERIFIED_TOUR_NAMES: Record<string, string> = {
+  oasis: "Live '27",
+  "robert-plant": "Robert Plant and Saving Grace",
+  "eric-clapton": "European Tour 2027",
+};
+
+export function verifiedTourName(artistId: string, status: BandStatus): string | null {
+  if (status !== "touring" && status !== "on_sale") return null;
+  return VERIFIED_TOUR_NAMES[artistId] ?? null;
+}
+
 export function artistName(id: string): string {
   return getArtistById(id)?.name ?? id;
 }
