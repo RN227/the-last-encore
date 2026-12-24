@@ -21,6 +21,16 @@
       "note": "Closing European date of the 2019 tour. Knopfler later said he would not tour One Deep River."
     },
     {
+      "artistId": "eric-clapton",
+      "date": "2026-05-17",
+      "venue": "Olympiahalle",
+      "city": "Munich",
+      "countryCode": "DE",
+      "sourceName": "Olympiapark München",
+      "sourceUrl": "https://www.olympiapark.de/en/events/eric-clapton-n5369",
+      "note": "Olympic Hall date closing the European run of Clapton's 2026 tour. Later 2026 dates were in the United States."
+    },
+    {
       "artistId": "robert-plant",
       "date": "2026-12-03",
       "venue": "Royal Albert Hall",

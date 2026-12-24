@@ -1,8 +1,8 @@
-name: Daily scan
+name: Board scan
 
 on:
   schedule:
-    - cron: "0 6 * * *"
+    - cron: "0 6 */2 * *"
   workflow_dispatch:
 
 permissions:
@@ -22,6 +22,7 @@ jobs:
         run: npm run refresh
         env:
           TICKETMASTER_API_KEY: ${{ secrets.TICKETMASTER_API_KEY }}
+          SETLISTFM_API_KEY: ${{ secrets.SETLISTFM_API_KEY }}
       - name: Commit scan if changed
         run: |
           git config user.name "encore-scan"

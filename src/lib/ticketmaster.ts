@@ -1,3 +1,4 @@
+import { isTributeListing, needsCapacityReview, ticketmasterAttractionPinned } from "./authenticity";
 import { filterEurope30Events, normalizeCountryCode } from "./europe";
 import type { Artist, Concert } from "./schema";
 
@@ -17,25 +18,26 @@ type TicketmasterEvent = {
       name?: string;
       city?: { name?: string };
       country?: { countryCode?: string };
+      capacity?: number;
     }>;
-    attractions?: Array<{ name?: string }>;
+    attractions?: Array<{ id?: string; name?: string }>;
   };
 };
 
 function attractionMatches(event: TicketmasterEvent, artist: Artist): boolean {
-  const names = [artist.name, ...artist.aliases].map((name) => name.toLowerCase());
   const attractions = event._embedded?.attractions ?? [];
-  if (attractions.length === 0) {
-    return names.some((name) => (event.name ?? "").toLowerCase().includes(name));
+  const attractionIds = attractions.map((attraction) => attraction.id).filter((id): id is string => Boolean(id));
+  if (artist.ticketmasterAttractionIds.length > 0) {
+    return ticketmasterAttractionPinned(attractionIds, artist);
   }
-  return attractions.some((attraction) =>
-    names.some((name) => (attraction.name ?? "").toLowerCase().includes(name)),
-  );
+  return false;
 }
 
 export function mapTicketmasterEvents(events: TicketmasterEvent[], artist: Artist): Concert[] {
   const mapped = events
     .filter((event) => attractionMatches(event, artist))
+    .filter((event) => !isTributeListing(`${event.name ?? ""} ${event._embedded?.attractions?.[0]?.name ?? ""}`, artist))
+    .filter((event) => !needsCapacityReview(event._embedded?.venues?.[0]?.capacity))
     .map((event) => {
       const venue = event._embedded?.venues?.[0];
       const countryCode = normalizeCountryCode(venue?.country?.countryCode);

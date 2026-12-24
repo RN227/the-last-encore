@@ -2,11 +2,12 @@ import { describe, expect, it } from "vitest";
 import { ARTISTS, assertArtistRegistryIntegrity, getArtistById, relatedArtists } from "../src/lib/artists";
 
 describe("artist config and cross-link integrity", () => {
-  it("registers the exact nine-act v1 roster", () => {
+  it("registers the exact ten-act Stage 1 roster", () => {
     expect(ARTISTS.map((artist) => artist.slug)).toEqual([
       "oasis",
-      "mark-knopfler",
       "robert-plant",
+      "eric-clapton",
+      "mark-knopfler",
       "david-gilmour",
       "roger-waters",
       "metallica",
@@ -14,8 +15,11 @@ describe("artist config and cross-link integrity", () => {
       "pink-floyd",
       "led-zeppelin",
     ]);
-    expect(ARTISTS.filter((artist) => artist.watchType === "active")).toHaveLength(6);
+    expect(ARTISTS.filter((artist) => artist.watchType === "active")).toHaveLength(7);
     expect(ARTISTS.filter((artist) => artist.watchType === "reunion")).toHaveLength(3);
+    expect(ARTISTS.every((artist) => artist.onboardingStatus === "pending_signoff")).toBe(true);
+    expect(ARTISTS.every((artist) => !("musicBrainzId" in artist))).toBe(true);
+    expect(getArtistById("robert-plant")?.sideProjectAllowlist).toEqual(["saving grace"]);
   });
 
   it("keeps stable ids, slugs and bidirectional relatedIds", () => {

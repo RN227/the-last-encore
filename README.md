@@ -1,19 +1,21 @@
 # Encore
 
-Free European tour and reunion radar for nine classic-rock legends. Dark-vinyl status board, cited dossiers, calendar files, and a daily scan.
+Free Europe classic-rock gig board for ten acts. Editorial status board, cited dossiers, calendar files, and a scan every two days.
 
-## What v1 does
+## What Stage 1 does
 
-- Tracks Oasis, Mark Knopfler, Robert Plant, David Gilmour, Roger Waters, Metallica, Dire Straits, Pink Floyd, and Led Zeppelin.
+- Tracks Oasis, Robert Plant, Eric Clapton, Mark Knopfler, David Gilmour, Roger Waters, Metallica, Dire Straits, Pink Floyd, and Led Zeppelin.
 - Watches 30 European countries: EU27 plus the UK, Switzerland, and Norway.
-- Seeds `data/bands.json` from Google News RSS, official date pages, and Ticketmaster when `TICKETMASTER_API_KEY` is set.
-- Scores press signals from 0–100. Tribute and cover-band noise is filtered out.
+- Seeds `data/bands.json` from official date pages, Google News RSS, Ticketmaster when `TICKETMASTER_API_KEY` is set, and Setlist.fm when `SETLISTFM_API_KEY` is set.
+- Publishes dates only from verified official or ticketing sources.
+- Shows Rumour Heating Up only when corroborated major press reaches 70/100.
 - Has no accounts, ads, paywall, tip jar, or tracking.
 
 ## Registry vs scan
 
-- `config/artists.json` is the stable artist registry (`id`, `slug`, `name`, `aliases`, `watchType`, `relatedIds`).
-- `data/bands.json` is the scanned board. v2 watchlists can layer on the registry without rewriting the scan.
+- `config/artists.json` is the stable artist registry, including onboarding status, official URLs, artwork, and tribute rules.
+- `data/bands.json` is the scanned board. Later watchlists can layer on the registry without rewriting the scan.
+- All ten acts are `pending_signoff`. Preview builds set `NEXT_PUBLIC_SHOW_PENDING_PREVIEW=true` so the full roster can be inspected. Public production lists an act only when `onboardingStatus` is `live` and `ownerSignOff.verifiedOfficialPage` is true.
 
 ## Scripts
 
@@ -25,7 +27,7 @@ npm run dev
 npm run build
 ```
 
-`npm run refresh` writes `data/bands.json`. If Ticketmaster is unset, the scan still runs Google News RSS and official date pages.
+`npm run refresh` writes `data/bands.json`. If Ticketmaster or Setlist.fm keys are unset, the scan still runs official pages and Google News RSS.
 
 ## Honesty rule
 

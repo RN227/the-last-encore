@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { Fraunces, IBM_Plex_Mono, Source_Sans_3 } from "next/font/google";
+import { JetBrains_Mono, Newsreader, Source_Sans_3 } from "next/font/google";
 import "./globals.css";
 
-const fraunces = Fraunces({
+const newsreader = Newsreader({
   subsets: ["latin"],
-  variable: "--font-fraunces",
+  variable: "--font-newsreader",
   display: "swap",
 });
 
@@ -14,17 +14,22 @@ const sourceSans = Source_Sans_3({
   display: "swap",
 });
 
-const plexMono = IBM_Plex_Mono({
+const jetbrains = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-plex-mono",
+  variable: "--font-jetbrains",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Encore · European Tour & Reunion Radar",
+  title: "Encore · Europe classic-rock gig board",
   description:
-    "European tour status, ticket on-sale countdowns, and reunion watch for nine classic-rock legends. Free, cited, no accounts.",
+    "European tour status and reunion watch for ten classic-rock acts. Free, cited, no accounts.",
+  openGraph: {
+    title: "Encore · Europe classic-rock gig board",
+    description:
+      "European tour status and reunion watch for ten classic-rock acts. Free, cited, no accounts.",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
@@ -34,8 +39,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${fraunces.variable} ${sourceSans.variable} ${plexMono.variable} antialiased`}>
-        <div className="grain" aria-hidden="true" />
+      <body className={`${newsreader.variable} ${sourceSans.variable} ${jetbrains.variable} antialiased`}>
         {children}
       </body>
     </html>

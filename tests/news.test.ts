@@ -90,6 +90,6 @@ describe("news noise filter", () => {
         straits,
       ),
     ).toHaveLength(1);
-    expect(ARTISTS).toHaveLength(9);
+    expect(ARTISTS).toHaveLength(10);
   });
 });

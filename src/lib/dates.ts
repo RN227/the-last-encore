@@ -1,3 +1,4 @@
+import { dedupeConcertsByCanonicalKey } from "./authenticity";
 import { normalizeCountryCode } from "./europe";
 import type { Concert } from "./schema";
 
@@ -213,6 +214,51 @@ export function parsePlantPollstarDates(text: string): Concert[] {
   return concerts;
 }
 
+const CLAPTON_COUNTRY: Record<string, string> = {
+  croatia: "HR",
+  bulgaria: "BG",
+  hungary: "HU",
+  poland: "PL",
+  "united kingdom": "GB",
+  uk: "GB",
+};
+
+export type BandsintownEvent = {
+  datetime?: string;
+  venue?: {
+    name?: string;
+    city?: string;
+    country?: string;
+  };
+  offers?: Array<{ url?: string }>;
+  url?: string;
+};
+
+export function parseClaptonTourEvents(events: BandsintownEvent[]): Concert[] {
+  const concerts: Concert[] = [];
+  for (const event of events) {
+    const date = event.datetime?.slice(0, 10);
+    const venue = event.venue?.name?.trim();
+    const city = event.venue?.city?.trim();
+    const country = event.venue?.country?.trim().toLowerCase() ?? "";
+    const countryCode = normalizeCountryCode(CLAPTON_COUNTRY[country] ?? event.venue?.country);
+    if (!date || !venue || !city || !countryCode) continue;
+    concerts.push({
+      id: concertId("eric-clapton", date, city),
+      date,
+      venue,
+      city,
+      countryCode,
+      ticketUrl: "https://ericclapton.com/pages/tour",
+      sourceName: "Eric Clapton official tour page",
+      sourceUrl: "https://ericclapton.com/pages/tour",
+      onSaleAt: null,
+      soldOut: false,
+    });
+  }
+  return concerts;
+}
+
 export function upcomingOnly(concerts: Concert[], today = new Date()): Concert[] {
   const stamp = today.toISOString().slice(0, 10);
   return concerts
@@ -220,14 +266,6 @@ export function upcomingOnly(concerts: Concert[], today = new Date()): Concert[]
     .sort((a, b) => a.date.localeCompare(b.date) || a.city.localeCompare(b.city));
 }
 
-export function dedupeConcerts(concerts: Concert[]): Concert[] {
-  const seen = new Set<string>();
-  const result: Concert[] = [];
-  for (const concert of concerts) {
-    const key = `${concert.date}|${concert.city}|${concert.venue}`;
-    if (seen.has(key)) continue;
-    seen.add(key);
-    result.push(concert);
-  }
-  return result;
+export function dedupeConcerts(concerts: Concert[], artistId = "unknown"): Concert[] {
+  return dedupeConcertsByCanonicalKey(artistId, concerts);
 }

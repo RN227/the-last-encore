@@ -43,6 +43,7 @@ const OFFICIAL_HOSTS = [
   "ledzeppelin.com",
   "pinkfloyd.com",
   "direstraits.com",
+  "ericclapton.com",
 ];
 
 const PROMOTER_HOSTS = [
@@ -116,7 +117,7 @@ export function classifySource(input: {
 }
 
 export function isTributeOrCover(title: string): boolean {
-  return /\btribute\b|cover band|\bkaraoke\b|made famous by|the music of|brit floyd|australian pink floyd|think floyd|dire straits legacy|dire straits experience|roger waters presents legacy|harry waters band|legacy.?a pink floyd show/i.test(
+  return /\btribute\b|candlelight|orchestra plays|symphonic|\bexperience\b|music of|celebration of|cover band|\bkaraoke\b|made famous by|the music of|brit floyd|australian pink floyd|think floyd|dire straits legacy|dire straits experience|roger waters presents legacy|harry waters band|legacy.?a pink floyd show/i.test(
     title,
   );
 }

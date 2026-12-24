@@ -1,6 +1,5 @@
+import { corroboratedRumour, RUMOUR_THRESHOLD } from "./authenticity";
 import type { Artist, BandRecord, BandStatus, Concert, Signal } from "./schema";
-
-const RUMOUR_THRESHOLD = 55;
 
 export function deriveStatus(input: {
   artist: Artist;
@@ -19,19 +18,8 @@ export function deriveStatus(input: {
   if (futureOnSale) return "on_sale";
   if (input.upcoming.length > 0) return "touring";
 
-  const nowMs = now.getTime();
-  const recent = input.signals.filter((signal) => {
-    if (!signal.publishedAt) return false;
-    return nowMs - Date.parse(signal.publishedAt) <= 60 * 86_400_000;
-  });
-  const denial = /\b(nil|ruled out|rules out|no reunion|not interested|always (his|my) plan|one-off|one off)\b/i;
-  const heating = recent.filter(
-    (signal) =>
-      /reunion|reuni(te|ted)|reform|re-form/i.test(signal.title) &&
-      !denial.test(signal.title) &&
-      signal.credibility >= RUMOUR_THRESHOLD,
-  );
-  if (input.artist.watchType === "reunion" && heating.length >= 2) {
+  const heating = corroboratedRumour(input.signals, now);
+  if (heating && heating.credibility >= RUMOUR_THRESHOLD) {
     return "rumour";
   }
   return "quiet";
@@ -73,8 +61,14 @@ export function buildVerdict(input: {
     };
   }
 
-  if (input.status === "rumour" && input.signals[0]) {
-    const signal = input.signals[0];
+  if (input.status === "rumour") {
+    const signal = corroboratedRumour(input.signals) ?? input.signals[0];
+    if (!signal) {
+      return {
+        verdict: "Quiet. No corroborated rumour has reached the 70/100 threshold.",
+        citations: [],
+      };
+    }
     return {
       verdict: signal.title,
       citations: [

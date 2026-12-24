@@ -4,6 +4,8 @@ import { EUROPE_30 } from "./europe";
 export const watchTypeSchema = z.enum(["active", "reunion"]);
 export const statusSchema = z.enum(["touring", "on_sale", "rumour", "quiet"]);
 export const countryCodeSchema = z.enum(EUROPE_30);
+export const onboardingStatusSchema = z.enum(["pending_signoff", "live", "archived"]);
+export const artworkSourceSchema = z.enum(["cover_art_archive", "itunes", "verified_album_art"]);
 
 export const artistSchema = z.object({
   id: z.string().min(1),
@@ -15,10 +17,31 @@ export const artistSchema = z.object({
   newsQuery: z.string().min(1),
   officialSite: z.string().url(),
   ticketmasterKeyword: z.string().min(1),
+  onboardingStatus: onboardingStatusSchema,
+  officialUrls: z.object({
+    site: z.string().url(),
+    tourPage: z.string().url(),
+  }),
+  ticketmasterAttractionIds: z.array(z.string().min(1)),
+  artwork: z.object({
+    squareUrl: z.string().min(1),
+    album: z.string().min(1).optional(),
+    dominantColor: z.string().regex(/^#[0-9A-Fa-f]{6}$/),
+    source: artworkSourceSchema,
+  }),
+  tributeBlocklist: z.array(z.string().min(1)),
+  sideProjectAllowlist: z.array(z.string().min(1)),
+  ownerSignOff: z
+    .object({
+      signedOffBy: z.string().min(1),
+      signedOffAt: z.string().min(1),
+      verifiedOfficialPage: z.boolean(),
+    })
+    .optional(),
 });
 
 export const artistsFileSchema = z.object({
-  artists: z.array(artistSchema).length(9),
+  artists: z.array(artistSchema).length(10),
 });
 
 export const citationSchema = z.object({
@@ -92,7 +115,7 @@ export const bandRecordSchema = z.object({
 export const bandsFileSchema = z.object({
   scannedAt: z.string().min(1),
   ticketmasterUsed: z.boolean(),
-  bands: z.array(bandRecordSchema).length(9),
+  bands: z.array(bandRecordSchema).length(10),
 });
 
 export type Artist = z.infer<typeof artistSchema>;
@@ -104,3 +127,4 @@ export type Concert = z.infer<typeof concertSchema>;
 export type LastPlayed = z.infer<typeof lastPlayedSchema>;
 export type BandRecord = z.infer<typeof bandRecordSchema>;
 export type BandsFile = z.infer<typeof bandsFileSchema>;
+export type OnboardingStatus = z.infer<typeof onboardingStatusSchema>;

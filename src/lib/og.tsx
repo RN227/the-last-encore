@@ -1,8 +1,20 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { ImageResponse } from "next/og";
 import { statusLabel } from "./board";
 import type { Artist, BandRecord } from "./schema";
 
 export const OG_SIZE = { width: 1200, height: 630 };
+
+async function artworkDataUrl(squareUrl: string): Promise<string | null> {
+  if (!squareUrl.startsWith("/art/")) return null;
+  try {
+    const file = await readFile(path.join(process.cwd(), "public", squareUrl));
+    return `data:image/jpeg;base64,${file.toString("base64")}`;
+  } catch {
+    return null;
+  }
+}
 
 export function boardOgImage(scannedAt: string) {
   return new ImageResponse(
@@ -14,19 +26,19 @@ export function boardOgImage(scannedAt: string) {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#0C0C0B",
-          color: "#F2EDE4",
+          background: "#0B0B0C",
+          color: "#F2EEE6",
           padding: "64px",
           fontFamily: "Georgia, serif",
         }}
       >
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 22, letterSpacing: 8, color: "#9B9488" }}>EUROPEAN TOUR & REUNION RADAR</div>
+          <div style={{ fontSize: 22, letterSpacing: 8, color: "#8E8A82" }}>EUROPE CLASSIC-ROCK GIG BOARD</div>
           <div style={{ fontSize: 108, lineHeight: 1, marginTop: 18 }}>ENCORE</div>
-          <div style={{ fontSize: 32, color: "#9B9488", marginTop: 18 }}>9 Classic-Rock Legends</div>
+          <div style={{ fontSize: 32, color: "#8E8A82", marginTop: 18 }}>Ten acts · EU, UK, Switzerland, Norway</div>
         </div>
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 22, color: "#9B9488" }}>
-          <div>Dark vinyl status board</div>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 22, color: "#8E8A82" }}>
+          <div>Editorial gig board</div>
           <div>{scannedAt.slice(0, 10)}</div>
         </div>
       </div>
@@ -35,8 +47,9 @@ export function boardOgImage(scannedAt: string) {
   );
 }
 
-export function bandOgImage(artist: Artist, record: BandRecord) {
+export async function bandOgImage(artist: Artist, record: BandRecord) {
   const next = record.upcoming[0];
+  const art = await artworkDataUrl(artist.artwork.squareUrl);
   return new ImageResponse(
     (
       <div
@@ -44,28 +57,43 @@ export function bandOgImage(artist: Artist, record: BandRecord) {
           width: "100%",
           height: "100%",
           display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          background: "#0C0C0B",
-          color: "#F2EDE4",
-          padding: "64px",
+          background: "#0B0B0C",
+          color: "#F2EEE6",
+          padding: "56px",
           fontFamily: "Georgia, serif",
         }}
       >
-        <div style={{ display: "flex", justifyContent: "space-between", color: "#9B9488", fontSize: 22 }}>
-          <div>ENCORE</div>
-          <div>{artist.watchType === "reunion" ? "REUNION WATCH" : "ACTIVE WATCH"}</div>
-        </div>
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 84, lineHeight: 1 }}>{artist.name}</div>
-          <div style={{ marginTop: 20, fontSize: 28, color: "#E5A93C" }}>{statusLabel(record.status)}</div>
-          <div style={{ marginTop: 16, fontSize: 26, color: "#9B9488", maxWidth: 980 }}>{record.verdict}</div>
-        </div>
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 22, color: "#9B9488" }}>
-          <div>
-            {next ? `${next.date} · ${next.city} · ${next.countryCode}` : "No verified European dates announced"}
+        {art ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={art} alt="" width={280} height={280} style={{ objectFit: "cover" }} />
+        ) : (
+          <div style={{ width: 280, height: 280, background: artist.artwork.dominantColor }} />
+        )}
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "space-between",
+            marginLeft: 40,
+            flex: 1,
+          }}
+        >
+          <div style={{ display: "flex", justifyContent: "space-between", color: "#8E8A82", fontSize: 22 }}>
+            <div>ENCORE</div>
+            <div>{artist.watchType === "reunion" ? "REUNION WATCH" : "ACTIVE WATCH"}</div>
           </div>
-          <div>{record.credibility !== null ? `${record.credibility}/100` : "Quiet"}</div>
+          <div style={{ display: "flex", flexDirection: "column" }}>
+            <div style={{ fontSize: 72, lineHeight: 1 }}>{artist.name}</div>
+            <div style={{ marginTop: 18, fontSize: 28, color: record.status === "quiet" ? "#8E8A82" : "#E0483E" }}>
+              {statusLabel(record.status)}
+            </div>
+            <div style={{ marginTop: 14, fontSize: 24, color: "#8E8A82" }}>
+              {next ? `${next.date} · ${next.city} · ${next.venue}` : "No verified European dates announced"}
+            </div>
+          </div>
+          <div style={{ fontSize: 22, color: "#8E8A82" }}>
+            {record.upcoming.length > 0 ? `${record.upcoming.length} EU dates` : "Quiet"}
+          </div>
         </div>
       </div>
     ),

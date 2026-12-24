@@ -2,15 +2,24 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import historyFile from "../../config/history.json";
 import { ARTISTS, assertArtistRegistryIntegrity } from "./artists";
+import { dedupeConcertsByCanonicalKey, isTributeListing } from "./authenticity";
 import {
   applyCorroboration,
   classifySource,
   isIrrelevantNoise,
   scoreTitle,
 } from "./credibility";
-import { dedupeConcerts, parseMetallicaTourDates, parseOasisDates, parsePlantPollstarDates, upcomingOnly } from "./dates";
+import {
+  parseClaptonTourEvents,
+  parseMetallicaTourDates,
+  parseOasisDates,
+  parsePlantPollstarDates,
+  upcomingOnly,
+  type BandsintownEvent,
+} from "./dates";
 import { fetchArtistNews } from "./news";
 import { bandsFileSchema, lastPlayedSchema, type BandRecord, type Concert, type LastPlayed, type Signal } from "./schema";
+import { fetchLastEuropeanSetlist } from "./setlistfm";
 import { buildVerdict, deriveStatus } from "./status";
 import { fetchTicketmasterEvents } from "./ticketmaster";
 
@@ -61,6 +70,19 @@ async function officialDatesFor(artistId: string): Promise<Concert[]> {
     );
     return html ? parsePlantPollstarDates(html.replace(/<[^>]+>/g, "\n")) : [];
   }
+  if (artistId === "eric-clapton") {
+    try {
+      const response = await fetch(
+        "https://rest.bandsintown.com/artists/Eric%20Clapton/events?app_id=js_ericclapton.com&date=upcoming",
+        { headers: { "User-Agent": "Mozilla/5.0 EncoreBoard/1.0 (portfolio radar)" } },
+      );
+      if (!response.ok) return [];
+      const events = (await response.json()) as BandsintownEvent[];
+      return parseClaptonTourEvents(Array.isArray(events) ? events : []);
+    } catch {
+      return [];
+    }
+  }
   return [];
 }
 
@@ -103,9 +125,24 @@ function scoreArtistSignals(
     .slice(0, 8);
 }
 
-export async function refreshBoard(options?: { ticketmasterKey?: string | null }): Promise<void> {
+async function readPreviousBoard(): Promise<BandRecord[]> {
+  try {
+    const raw = await readFile(path.join(process.cwd(), "data", "bands.json"), "utf8");
+    const parsed = JSON.parse(raw) as { bands?: BandRecord[] };
+    return Array.isArray(parsed.bands) ? parsed.bands : [];
+  } catch {
+    return [];
+  }
+}
+
+export async function refreshBoard(options?: {
+  ticketmasterKey?: string | null;
+  setlistKey?: string | null;
+}): Promise<void> {
   assertArtistRegistryIntegrity();
   const ticketmasterKey = options?.ticketmasterKey ?? process.env.TICKETMASTER_API_KEY ?? null;
+  const setlistKey = options?.setlistKey ?? process.env.SETLISTFM_API_KEY ?? null;
+  const previous = await readPreviousBoard();
   const bands: BandRecord[] = [];
 
   for (const [index, artist] of ARTISTS.entries()) {
@@ -115,21 +152,43 @@ export async function refreshBoard(options?: { ticketmasterKey?: string | null }
     const news = await fetchArtistNews(artist);
     const signals = scoreArtistSignals(
       artist.id,
-      news.filter((item) => !isIrrelevantNoise(item.title, artist.name)),
+      news.filter((item) => !isIrrelevantNoise(item.title, artist.name) && !isTributeListing(item.title, artist)),
     );
 
     let ticketmasterDates: Concert[] = [];
     if (ticketmasterKey) {
-      try {
-        ticketmasterDates = await fetchTicketmasterEvents(artist, ticketmasterKey);
-      } catch (error) {
-        console.warn(`Ticketmaster skipped for ${artist.id}:`, error);
+      if (artist.ticketmasterAttractionIds.length === 0) {
+        console.warn(`Ticketmaster skipped for ${artist.id}: no pinned attractionId yet.`);
+      } else {
+        try {
+          ticketmasterDates = await fetchTicketmasterEvents(artist, ticketmasterKey);
+        } catch (error) {
+          console.warn(`Ticketmaster skipped for ${artist.id}:`, error);
+        }
       }
     }
 
     const officialDates = await officialDatesFor(artist.id);
-    const upcoming = upcomingOnly(dedupeConcerts([...ticketmasterDates, ...officialDates]));
-    const lastPlayed = lastPlayedFor(artist.id);
+    const previousDates = previous.find((band) => band.artistId === artist.id)?.upcoming ?? [];
+    const verifiedDates = officialDates.length > 0 ? officialDates : previousDates;
+    const upcoming = upcomingOnly(
+      dedupeConcertsByCanonicalKey(
+        artist.id,
+        [...ticketmasterDates, ...verifiedDates].filter(
+          (concert) => !isTributeListing(`${concert.venue} ${artist.name}`, artist),
+        ),
+      ),
+    );
+
+    let lastPlayed = lastPlayedFor(artist.id);
+    if (!lastPlayed && setlistKey) {
+      try {
+        lastPlayed = await fetchLastEuropeanSetlist(artist, setlistKey);
+      } catch (error) {
+        console.warn(`Setlist.fm skipped for ${artist.id}:`, error);
+      }
+    }
+
     const status = deriveStatus({ artist, upcoming, signals });
     const { verdict, citations } = buildVerdict({ artist, status, upcoming, signals, lastPlayed });
     const nextOnSaleAt =

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getArtistBySlug } from "@/lib/artists";
+import { getArtistBySlug, isPubliclyListed } from "@/lib/artists";
 import { getBandRecord } from "@/lib/board";
 import { buildIcs, icsFilename } from "@/lib/ics";
 
@@ -11,7 +11,7 @@ export async function GET(request: NextRequest) {
   }
 
   const artist = getArtistBySlug(slug);
-  if (!artist) {
+  if (!artist || !isPubliclyListed(artist)) {
     return NextResponse.json({ error: "Unknown artist" }, { status: 404 });
   }
   const record = getBandRecord(artist.id);

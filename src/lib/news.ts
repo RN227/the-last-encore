@@ -1,3 +1,4 @@
+import { isTributeListing } from "./authenticity";
 import { mentionsArtist, isIrrelevantNoise } from "./credibility";
 import type { Artist } from "./schema";
 
@@ -68,6 +69,7 @@ export function filterNewsForArtist(items: RawNewsItem[], artist: Artist): RawNe
   return items.filter((item) => {
     if (!mentionsArtist(item.title, names)) return false;
     if (isIrrelevantNoise(item.title, artist.name)) return false;
+    if (isTributeListing(item.title, artist)) return false;
     if (NOISE_SIGNAL.test(item.title)) return false;
     if (
       artist.id === "roger-waters" &&

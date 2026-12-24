@@ -23,15 +23,11 @@ export function Countdown({ iso, label }: { iso: string; label: string }) {
 
   if (Number.isNaN(target)) return null;
   if (target <= now) {
-    return (
-      <p className="font-mono text-xs text-onsale">
-        {label}: on sale now
-      </p>
-    );
+    return <p className="font-mono text-xs text-amber">{label}: today</p>;
   }
 
   return (
-    <p className="font-mono text-xs text-onsale">
+    <p className="font-mono text-xs text-amber">
       {label}: {formatRemaining(target, now)}
     </p>
   );

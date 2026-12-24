@@ -1,5 +1,5 @@
 {
-  "scannedAt": "2026-12-24T14:36:50.369Z",
+  "scannedAt": "2026-12-24T19:51:54.258Z",
   "ticketmasterUsed": false,
   "bands": [
     {
@@ -590,31 +590,6 @@
       "nextOnSaleAt": null
     },
     {
-      "artistId": "mark-knopfler",
-      "status": "quiet",
-      "verdict": "No verified European dates announced.",
-      "credibility": null,
-      "citations": [
-        {
-          "sourceName": "Wikipedia — Down the Road Wherever Tour",
-          "sourceUrl": "https://en.wikipedia.org/wiki/Down_the_Road_Wherever_Tour",
-          "publishedAt": "2019-07-22"
-        }
-      ],
-      "upcoming": [],
-      "lastPlayed": {
-        "date": "2019-07-22",
-        "venue": "Arena di Verona",
-        "city": "Verona",
-        "countryCode": "IT",
-        "sourceName": "Wikipedia — Down the Road Wherever Tour",
-        "sourceUrl": "https://en.wikipedia.org/wiki/Down_the_Road_Wherever_Tour",
-        "note": "Closing European date of the 2019 tour. Knopfler later said he would not tour One Deep River."
-      },
-      "signals": [],
-      "nextOnSaleAt": null
-    },
-    {
       "artistId": "robert-plant",
       "status": "touring",
       "verdict": "Verified European dates are on the books. Next: 2027-06-19 · Hampton Court Palace, London (GB).",
@@ -953,6 +928,299 @@
       "nextOnSaleAt": null
     },
     {
+      "artistId": "eric-clapton",
+      "status": "touring",
+      "verdict": "Verified European dates are on the books. Next: 2027-05-05 · Arena Zagreb, Zagreb (HR).",
+      "credibility": 88,
+      "citations": [
+        {
+          "sourceName": "Eric Clapton official tour page",
+          "sourceUrl": "https://ericclapton.com/pages/tour",
+          "publishedAt": null
+        }
+      ],
+      "upcoming": [
+        {
+          "id": "eric-clapton-2027-05-05-zagreb",
+          "date": "2027-05-05",
+          "venue": "Arena Zagreb",
+          "city": "Zagreb",
+          "countryCode": "HR",
+          "ticketUrl": "https://ericclapton.com/pages/tour",
+          "sourceName": "Eric Clapton official tour page",
+          "sourceUrl": "https://ericclapton.com/pages/tour",
+          "onSaleAt": null,
+          "soldOut": false
+        },
+        {
+          "id": "eric-clapton-2027-05-07-sofia",
+          "date": "2027-05-07",
+          "venue": "Arena 8888 Sofia",
+          "city": "Sofia",
+          "countryCode": "BG",
+          "ticketUrl": "https://ericclapton.com/pages/tour",
+          "sourceName": "Eric Clapton official tour page",
+          "sourceUrl": "https://ericclapton.com/pages/tour",
+          "onSaleAt": null,
+          "soldOut": false
+        },
+        {
+          "id": "eric-clapton-2027-05-10-budapest",
+          "date": "2027-05-10",
+          "venue": "MVM Dome",
+          "city": "Budapest",
+          "countryCode": "HU",
+          "ticketUrl": "https://ericclapton.com/pages/tour",
+          "sourceName": "Eric Clapton official tour page",
+          "sourceUrl": "https://ericclapton.com/pages/tour",
+          "onSaleAt": null,
+          "soldOut": false
+        },
+        {
+          "id": "eric-clapton-2027-05-12--d-",
+          "date": "2027-05-12",
+          "venue": "Atlas Arena",
+          "city": "Łódź",
+          "countryCode": "PL",
+          "ticketUrl": "https://ericclapton.com/pages/tour",
+          "sourceName": "Eric Clapton official tour page",
+          "sourceUrl": "https://ericclapton.com/pages/tour",
+          "onSaleAt": null,
+          "soldOut": false
+        },
+        {
+          "id": "eric-clapton-2027-05-17-birmingham",
+          "date": "2027-05-17",
+          "venue": "bp pulse LIVE",
+          "city": "Birmingham",
+          "countryCode": "GB",
+          "ticketUrl": "https://ericclapton.com/pages/tour",
+          "sourceName": "Eric Clapton official tour page",
+          "sourceUrl": "https://ericclapton.com/pages/tour",
+          "onSaleAt": null,
+          "soldOut": false
+        },
+        {
+          "id": "eric-clapton-2027-05-20-london",
+          "date": "2027-05-20",
+          "venue": "Royal Albert Hall",
+          "city": "London",
+          "countryCode": "GB",
+          "ticketUrl": "https://ericclapton.com/pages/tour",
+          "sourceName": "Eric Clapton official tour page",
+          "sourceUrl": "https://ericclapton.com/pages/tour",
+          "onSaleAt": null,
+          "soldOut": false
+        },
+        {
+          "id": "eric-clapton-2027-05-21-london",
+          "date": "2027-05-21",
+          "venue": "Royal Albert Hall",
+          "city": "London",
+          "countryCode": "GB",
+          "ticketUrl": "https://ericclapton.com/pages/tour",
+          "sourceName": "Eric Clapton official tour page",
+          "sourceUrl": "https://ericclapton.com/pages/tour",
+          "onSaleAt": null,
+          "soldOut": false
+        },
+        {
+          "id": "eric-clapton-2027-05-23-london",
+          "date": "2027-05-23",
+          "venue": "Royal Albert Hall",
+          "city": "London",
+          "countryCode": "GB",
+          "ticketUrl": "https://ericclapton.com/pages/tour",
+          "sourceName": "Eric Clapton official tour page",
+          "sourceUrl": "https://ericclapton.com/pages/tour",
+          "onSaleAt": null,
+          "soldOut": false
+        },
+        {
+          "id": "eric-clapton-2027-05-24-london",
+          "date": "2027-05-24",
+          "venue": "Royal Albert Hall",
+          "city": "London",
+          "countryCode": "GB",
+          "ticketUrl": "https://ericclapton.com/pages/tour",
+          "sourceName": "Eric Clapton official tour page",
+          "sourceUrl": "https://ericclapton.com/pages/tour",
+          "onSaleAt": null,
+          "soldOut": false
+        }
+      ],
+      "lastPlayed": {
+        "date": "2026-05-17",
+        "venue": "Olympiahalle",
+        "city": "Munich",
+        "countryCode": "DE",
+        "sourceName": "Olympiapark München",
+        "sourceUrl": "https://www.olympiapark.de/en/events/eric-clapton-n5369",
+        "note": "Olympic Hall date closing the European run of Clapton's 2026 tour. Later 2026 dates were in the United States."
+      },
+      "signals": [
+        {
+          "id": "eric-clapton-36a2b005",
+          "title": "Eric Clapton confirms new European tour dates for 2027",
+          "sourceName": "Far Out Magazine",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPUHNES3M3TV83WkxFVWlZcUNJNHl6cjNFalhWUW1qWEpleWVpUEJpTE9ZekxqZE1Xa1llaS1RLWxOblR3SVE3cHltME9sRHpNbzM5TFNjbXF6SFZxWEtCNDFLUGJMSzhKWkZ5NkphWG50UDVnZ1BZaWF1WHpPc282T0JuMHlBbjg?oc=5",
+          "publishedAt": "2026-11-17T08:00:00.000Z",
+          "credibility": 88,
+          "breakdown": {
+            "sourceKind": "major_music_press",
+            "base": 70,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 88
+          }
+        },
+        {
+          "id": "eric-clapton-c1433f84",
+          "title": "Eric Clapton Announces Expanded 2027 Tour Dates",
+          "sourceName": "Ultimate Classic Rock",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4wMXlnZm1SYUxvTk5QUHB5bWwzNWFBTlNmaF91cURpX0tpSVJMMHZqVGRJeXBBdHdzTXB4VWhSdW1RWlFBcFJXeXlPeFR0eFFIWWtNMlQzSmVOd3BGSFB2ZUpULW8tZ0pIVkZ2QXBn?oc=5",
+          "publishedAt": "2026-11-16T08:00:00.000Z",
+          "credibility": 88,
+          "breakdown": {
+            "sourceKind": "major_music_press",
+            "base": 70,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 88
+          }
+        },
+        {
+          "id": "eric-clapton-cff52373",
+          "title": "Eric Clapton confirms new UK tour for 2027",
+          "sourceName": "Far Out Magazine",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1EQ2RFMV9XUGFCYVVJN0N5RHNCX2I1eGI3LXp5d18wVnpzNUd3Y1dKMXY3Q1VBUW5WeW5ONHd6VWM2N09jZkdrYUk5dS1rQlBueV9Hbk5ibllWeHE0U3dQdkNlRXFjRW02TWY1SzJPLVpWNUtXSFlkOVBJVXZaZw?oc=5",
+          "publishedAt": "2026-10-13T07:00:00.000Z",
+          "credibility": 88,
+          "breakdown": {
+            "sourceKind": "major_music_press",
+            "base": 70,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 88
+          }
+        },
+        {
+          "id": "eric-clapton-954df889",
+          "title": "All Heritage Live festivals – with shows from Eric Clapton, Richard Ashcroft, Christina Aguilera – cancelled due to low ticket sales",
+          "sourceName": "NME",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxObDdtRnZ4bFRrNVNwdERJVUxlUkhsZ0ktbmdZT2NpMjkxN0p3MS1ITmlvTm5NYjYwam5iaUxoS1BvOE5tem9QS1U0RlZvdjBrZkxDTjhLODJGV09sOFRXLXV3SkNLbHhiR2ZyR1MwMXNUTXBZZS1sTVUwSzkxVXktbzViSzB0X1JLeGMzcFBUcEw3NVQxSVlERWZnMVhJSmVaenBXdEpEU3NEeDlzUy1hUmlTRFpuZ1p3U00zV3ZOZ19hLWUzZTY1WWNRVVJISkxUY3J4V3FQWlh5cnpiZTh1YkNDMlFQZjFZNVhucVJkdlJXYUNzZS1LOA?oc=5",
+          "publishedAt": "2026-07-14T07:00:00.000Z",
+          "credibility": 88,
+          "breakdown": {
+            "sourceKind": "major_music_press",
+            "base": 70,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 88
+          }
+        },
+        {
+          "id": "eric-clapton-592b761b",
+          "title": "Eric Clapton announces US tour dates",
+          "sourceName": "Louder",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9jYXVEV1RzUWg4Qkt1WUxZS3E0OFc0U2R2ZlJuNTkwMG8wd0NHNE81U2xRNnpURnUzWHh4cko4VmRUSU90Z1Q1S0hfc0tQbXNib2FnbHBuTVVRVkhjT3haNG9GVU5xVVBKdHQxdS1oZUVINFNqTnpPU2dB?oc=5",
+          "publishedAt": "2026-03-02T08:00:00.000Z",
+          "credibility": 88,
+          "breakdown": {
+            "sourceKind": "major_music_press",
+            "base": 70,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 88
+          }
+        },
+        {
+          "id": "eric-clapton-24dc1c7f",
+          "title": "Eric Clapton Tickets For Spring Shows In Birmingham And London On Sale 10am Today",
+          "sourceName": "Stereoboard.com",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9QOXBmNmNlenQ2bTJqVDcyUnlqOUhPUlR2dUVUWFJsZ3Y4bjM5N3hGejVVejhxSWpEZ3pyQk1wa1g4NEpBQkJIYXVQdnpYMHNKQ083RGR1eXA0ZzBLZGc?oc=5",
+          "publishedAt": "2026-10-16T07:00:00.000Z",
+          "credibility": 56,
+          "breakdown": {
+            "sourceKind": "small_blog",
+            "base": 30,
+            "boosts": [
+              {
+                "label": "tickets on sale",
+                "delta": 8
+              }
+            ],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 56
+          }
+        },
+        {
+          "id": "eric-clapton-f9d69909",
+          "title": "Eric Clapton to return to Birmingham for 2027 UK tour 50 years - https://www.birmingham-now.co.uk/",
+          "sourceName": "https://www.birmingham-now.co.uk/",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNWE94RnY3YTM2SnJnSk9GRG5wdHlyRTUteEc2TWV0RnlDbzBzMnRRTDd3Z3o4LTNMbGhLaThTdUVsNWUzN0tvbVRua0U5dzNJNzAyNnVoYzhoRnpvX3ZuNU5KQndxNkphS2hBQ3Y3b2lmd3AxUVhOMEdfcGtaUE9nSTdHTnZOVVRZOEdjeFNsRkRFLTNhMVZaVQ?oc=5",
+          "publishedAt": "2026-12-08T08:00:00.000Z",
+          "credibility": 48,
+          "breakdown": {
+            "sourceKind": "small_blog",
+            "base": 30,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 48
+          }
+        },
+        {
+          "id": "eric-clapton-d4c98e6c",
+          "title": "Eric Clapton European Tour 2027: New Dates & Tickets",
+          "sourceName": "https://www.thebluesmagazine.com/",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBSSDFvcDBXUUdqRzNTZEZmeWo1aDdVNHlJNUpyaUhDYk54ODFGRU13dFdiSWhWWGFIT2JidG5iZ19YZUdwdHU3MmlrNDZSNVJCelVQd1JoaFdDUlhrNTBhZ0E5NG5mUUpHRTRzX2FESktrSFNjWGc?oc=5",
+          "publishedAt": "2026-11-17T08:00:00.000Z",
+          "credibility": 48,
+          "breakdown": {
+            "sourceKind": "small_blog",
+            "base": 30,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 48
+          }
+        }
+      ],
+      "nextOnSaleAt": null
+    },
+    {
+      "artistId": "mark-knopfler",
+      "status": "quiet",
+      "verdict": "No verified European dates announced.",
+      "credibility": null,
+      "citations": [
+        {
+          "sourceName": "Wikipedia — Down the Road Wherever Tour",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Down_the_Road_Wherever_Tour",
+          "publishedAt": "2019-07-22"
+        }
+      ],
+      "upcoming": [],
+      "lastPlayed": {
+        "date": "2019-07-22",
+        "venue": "Arena di Verona",
+        "city": "Verona",
+        "countryCode": "IT",
+        "sourceName": "Wikipedia — Down the Road Wherever Tour",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Down_the_Road_Wherever_Tour",
+        "note": "Closing European date of the 2019 tour. Knopfler later said he would not tour One Deep River."
+      },
+      "signals": [],
+      "nextOnSaleAt": null
+    },
+    {
       "artistId": "david-gilmour",
       "status": "quiet",
       "verdict": "No verified European dates announced.",
@@ -1127,7 +1395,7 @@
           "title": "Metallica Announces 12-Show North American Stadium Tour for 2027",
           "sourceName": "TicketNews",
           "sourceUrl": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNWmswQVUtemxGLXJuV25YbXB3c1pDdm93Nk5XX0JVRVN2LWFuN0EwQ01CRC1Rc1g4UHFTUGRKaTBrUC1ZSnB0ZFN6M3VEUmlDaDF3RW9FY2pudDNienBNRnJIa0sxUEhNcjJLcWtQWXpqV2NnakhwRFhvUFdaS054ME5DVnpvcDJWb2dsZExvTG9FTzVIVmR6MENLcWc5WGNKVHc?oc=5",
-          "publishedAt": "2026-12-23T12:42:35.000Z",
+          "publishedAt": "2026-12-23T15:43:48.000Z",
           "credibility": 48,
           "breakdown": {
             "sourceKind": "small_blog",

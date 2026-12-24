@@ -9,18 +9,21 @@
       "relatedIds": [],
       "newsQuery": "Oasis tour",
       "officialSite": "https://www.oasisinet.com/",
-      "ticketmasterKeyword": "Oasis"
-    },
-    {
-      "id": "mark-knopfler",
-      "slug": "mark-knopfler",
-      "name": "Mark Knopfler",
-      "aliases": ["Mark Knopfler", "Knopfler"],
-      "watchType": "active",
-      "relatedIds": ["dire-straits"],
-      "newsQuery": "\"Mark Knopfler\" tour",
-      "officialSite": "https://www.markknopfler.com/",
-      "ticketmasterKeyword": "Mark Knopfler"
+      "ticketmasterKeyword": "Oasis",
+      "onboardingStatus": "pending_signoff",
+      "officialUrls": {
+        "site": "https://www.oasisinet.com/",
+        "tourPage": "https://www.oasisinet.com/"
+      },
+      "ticketmasterAttractionIds": [],
+      "artwork": {
+        "squareUrl": "/art/oasis.jpg",
+        "album": "(What's the Story) Morning Glory?",
+        "dominantColor": "#8C8B87",
+        "source": "itunes"
+      },
+      "tributeBlocklist": ["oasis tribute", "definitely mightbe", "noasis"],
+      "sideProjectAllowlist": []
     },
     {
       "id": "robert-plant",
@@ -31,7 +34,71 @@
       "relatedIds": ["led-zeppelin"],
       "newsQuery": "\"Robert Plant\" tour",
       "officialSite": "https://www.robertplant.com/",
-      "ticketmasterKeyword": "Robert Plant"
+      "ticketmasterKeyword": "Robert Plant",
+      "onboardingStatus": "pending_signoff",
+      "officialUrls": {
+        "site": "https://www.robertplant.com/",
+        "tourPage": "https://www.robertplant.com/"
+      },
+      "ticketmasterAttractionIds": [],
+      "artwork": {
+        "squareUrl": "/art/robert-plant.jpg",
+        "album": "Mighty ReArranger",
+        "dominantColor": "#604E3F",
+        "source": "itunes"
+      },
+      "tributeBlocklist": ["plant tribute", "led zeppelin experience"],
+      "sideProjectAllowlist": ["saving grace"]
+    },
+    {
+      "id": "eric-clapton",
+      "slug": "eric-clapton",
+      "name": "Eric Clapton",
+      "aliases": ["Eric Clapton", "Clapton"],
+      "watchType": "active",
+      "relatedIds": [],
+      "newsQuery": "\"Eric Clapton\" tour",
+      "officialSite": "https://ericclapton.com/",
+      "ticketmasterKeyword": "Eric Clapton",
+      "onboardingStatus": "pending_signoff",
+      "officialUrls": {
+        "site": "https://ericclapton.com/",
+        "tourPage": "https://ericclapton.com/pages/tour"
+      },
+      "ticketmasterAttractionIds": [],
+      "artwork": {
+        "squareUrl": "/art/eric-clapton.jpg",
+        "album": "Unplugged",
+        "dominantColor": "#353033",
+        "source": "itunes"
+      },
+      "tributeBlocklist": ["clapton tribute", "music of eric clapton", "layla tribute"],
+      "sideProjectAllowlist": []
+    },
+    {
+      "id": "mark-knopfler",
+      "slug": "mark-knopfler",
+      "name": "Mark Knopfler",
+      "aliases": ["Mark Knopfler", "Knopfler"],
+      "watchType": "active",
+      "relatedIds": ["dire-straits"],
+      "newsQuery": "\"Mark Knopfler\" tour",
+      "officialSite": "https://www.markknopfler.com/",
+      "ticketmasterKeyword": "Mark Knopfler",
+      "onboardingStatus": "pending_signoff",
+      "officialUrls": {
+        "site": "https://www.markknopfler.com/",
+        "tourPage": "https://www.markknopfler.com/"
+      },
+      "ticketmasterAttractionIds": [],
+      "artwork": {
+        "squareUrl": "/art/mark-knopfler.jpg",
+        "album": "Golden Heart",
+        "dominantColor": "#452623",
+        "source": "itunes"
+      },
+      "tributeBlocklist": ["knopfler tribute", "dire straits legacy"],
+      "sideProjectAllowlist": []
     },
     {
       "id": "david-gilmour",
@@ -42,7 +109,21 @@
       "relatedIds": ["pink-floyd", "roger-waters"],
       "newsQuery": "\"David Gilmour\" tour",
       "officialSite": "https://www.davidgilmour.com/",
-      "ticketmasterKeyword": "David Gilmour"
+      "ticketmasterKeyword": "David Gilmour",
+      "onboardingStatus": "pending_signoff",
+      "officialUrls": {
+        "site": "https://www.davidgilmour.com/",
+        "tourPage": "https://www.davidgilmour.com/"
+      },
+      "ticketmasterAttractionIds": [],
+      "artwork": {
+        "squareUrl": "/art/david-gilmour.jpg",
+        "album": "On an Island",
+        "dominantColor": "#2A6E9B",
+        "source": "itunes"
+      },
+      "tributeBlocklist": ["gilmour tribute", "brit floyd"],
+      "sideProjectAllowlist": []
     },
     {
       "id": "roger-waters",
@@ -53,7 +134,21 @@
       "relatedIds": ["pink-floyd", "david-gilmour"],
       "newsQuery": "\"Roger Waters\" tour",
       "officialSite": "https://rogerwaters.com/",
-      "ticketmasterKeyword": "Roger Waters"
+      "ticketmasterKeyword": "Roger Waters",
+      "onboardingStatus": "pending_signoff",
+      "officialUrls": {
+        "site": "https://rogerwaters.com/",
+        "tourPage": "https://rogerwaters.com/"
+      },
+      "ticketmasterAttractionIds": [],
+      "artwork": {
+        "squareUrl": "/art/roger-waters.jpg",
+        "album": "Amused to Death",
+        "dominantColor": "#3A3832",
+        "source": "cover_art_archive"
+      },
+      "tributeBlocklist": ["roger waters presents legacy", "harry waters", "legacy a pink floyd show"],
+      "sideProjectAllowlist": []
     },
     {
       "id": "metallica",
@@ -63,8 +158,22 @@
       "watchType": "active",
       "relatedIds": [],
       "newsQuery": "Metallica tour",
-      "officialSite": "https://www.metallica.com/tour/",
-      "ticketmasterKeyword": "Metallica"
+      "officialSite": "https://www.metallica.com/",
+      "ticketmasterKeyword": "Metallica",
+      "onboardingStatus": "pending_signoff",
+      "officialUrls": {
+        "site": "https://www.metallica.com/",
+        "tourPage": "https://www.metallica.com/tour/"
+      },
+      "ticketmasterAttractionIds": [],
+      "artwork": {
+        "squareUrl": "/art/metallica.jpg",
+        "album": "Master of Puppets",
+        "dominantColor": "#7F6255",
+        "source": "itunes"
+      },
+      "tributeBlocklist": ["metallic assault", "metallica tribute", "apocalyptica plays metallica"],
+      "sideProjectAllowlist": []
     },
     {
       "id": "dire-straits",
@@ -75,7 +184,21 @@
       "relatedIds": ["mark-knopfler"],
       "newsQuery": "\"Dire Straits\" reunion",
       "officialSite": "https://www.markknopfler.com/",
-      "ticketmasterKeyword": "Dire Straits"
+      "ticketmasterKeyword": "Dire Straits",
+      "onboardingStatus": "pending_signoff",
+      "officialUrls": {
+        "site": "https://www.markknopfler.com/",
+        "tourPage": "https://www.markknopfler.com/"
+      },
+      "ticketmasterAttractionIds": [],
+      "artwork": {
+        "squareUrl": "/art/dire-straits.jpg",
+        "album": "Brothers in Arms",
+        "dominantColor": "#94A4BE",
+        "source": "itunes"
+      },
+      "tributeBlocklist": ["dire straits legacy", "dire straits experience", "music of dire straits"],
+      "sideProjectAllowlist": []
     },
     {
       "id": "pink-floyd",
@@ -86,7 +209,21 @@
       "relatedIds": ["david-gilmour", "roger-waters"],
       "newsQuery": "\"Pink Floyd\" reunion",
       "officialSite": "https://www.pinkfloyd.com/",
-      "ticketmasterKeyword": "Pink Floyd"
+      "ticketmasterKeyword": "Pink Floyd",
+      "onboardingStatus": "pending_signoff",
+      "officialUrls": {
+        "site": "https://www.pinkfloyd.com/",
+        "tourPage": "https://www.pinkfloyd.com/"
+      },
+      "ticketmasterAttractionIds": [],
+      "artwork": {
+        "squareUrl": "/art/pink-floyd.jpg",
+        "album": "The Dark Side of the Moon",
+        "dominantColor": "#070704",
+        "source": "cover_art_archive"
+      },
+      "tributeBlocklist": ["brit floyd", "australian pink floyd", "think floyd", "pink floyd experience"],
+      "sideProjectAllowlist": []
     },
     {
       "id": "led-zeppelin",
@@ -97,7 +234,21 @@
       "relatedIds": ["robert-plant"],
       "newsQuery": "\"Led Zeppelin\" reunion",
       "officialSite": "https://www.ledzeppelin.com/",
-      "ticketmasterKeyword": "Led Zeppelin"
+      "ticketmasterKeyword": "Led Zeppelin",
+      "onboardingStatus": "pending_signoff",
+      "officialUrls": {
+        "site": "https://www.ledzeppelin.com/",
+        "tourPage": "https://www.ledzeppelin.com/"
+      },
+      "ticketmasterAttractionIds": [],
+      "artwork": {
+        "squareUrl": "/art/led-zeppelin.jpg",
+        "album": "Led Zeppelin IV",
+        "dominantColor": "#9D968F",
+        "source": "itunes"
+      },
+      "tributeBlocklist": ["led zeppelin experience", "jason bonham's led zeppelin", "zeppelin tribute"],
+      "sideProjectAllowlist": []
     }
   ]
 }

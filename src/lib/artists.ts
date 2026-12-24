@@ -5,6 +5,20 @@ const parsed = artistsFileSchema.parse(artistsFile);
 
 export const ARTISTS: Artist[] = parsed.artists;
 
+export function showPendingPreview(): boolean {
+  return process.env.NEXT_PUBLIC_SHOW_PENDING_PREVIEW === "true";
+}
+
+export function isPubliclyListed(artist: Artist): boolean {
+  if (artist.onboardingStatus === "archived") return false;
+  if (showPendingPreview()) return true;
+  return artist.onboardingStatus === "live" && artist.ownerSignOff?.verifiedOfficialPage === true;
+}
+
+export function visibleArtists(): Artist[] {
+  return ARTISTS.filter(isPubliclyListed);
+}
+
 export function getArtistBySlug(slug: string): Artist | undefined {
   return ARTISTS.find((artist) => artist.slug === slug);
 }
@@ -31,6 +45,9 @@ export function assertArtistRegistryIntegrity(artists: Artist[] = ARTISTS): void
   for (const artist of artists) {
     if (artist.id !== artist.slug) {
       throw new Error(`Artist ${artist.id} must use a matching stable slug`);
+    }
+    if ("musicBrainzId" in artist) {
+      throw new Error(`Artist ${artist.id} must not carry a MusicBrainz id`);
     }
     for (const relatedId of artist.relatedIds) {
       if (!ids.has(relatedId)) {

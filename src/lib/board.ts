@@ -1,5 +1,5 @@
 import bandsFile from "../../data/bands.json";
-import { ARTISTS, getArtistById } from "./artists";
+import { getArtistById, visibleArtists } from "./artists";
 import { bandsFileSchema, type BandRecord, type BandStatus } from "./schema";
 
 export function loadBoard() {
@@ -13,7 +13,7 @@ export function getBandRecord(artistId: string): BandRecord | undefined {
 
 export function boardCards() {
   const board = loadBoard();
-  return ARTISTS.map((artist) => {
+  return visibleArtists().map((artist) => {
     const record = board.bands.find((band) => band.artistId === artist.id);
     if (!record) {
       throw new Error(`Missing scanned data for ${artist.id}`);
@@ -25,9 +25,8 @@ export function boardCards() {
 export function statusLabel(status: BandStatus): string {
   switch (status) {
     case "touring":
-      return "Touring Now";
     case "on_sale":
-      return "On Sale Soon";
+      return "On Tour in Europe";
     case "rumour":
       return "Rumour Heating Up";
     case "quiet":
