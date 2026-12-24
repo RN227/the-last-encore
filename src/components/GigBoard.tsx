@@ -45,7 +45,7 @@ export function GigBoard({ cards }: { cards: Card[] }) {
                       color={artist.artwork.dominantColor}
                     />
                     <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-black/65 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-ink backdrop-blur-sm">
-                      <span className="h-1.5 w-1.5 rounded-full bg-crimson" aria-hidden="true" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#39C07C]" aria-hidden="true" />
                       On tour
                     </span>
                   </div>
