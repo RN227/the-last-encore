@@ -95,7 +95,7 @@ export function formatMastheadKicker(
   const years = formatYearSpan(upcomingYears(dates));
   const dateNoun = dates.length === 1 ? "DATE" : "DATES";
   const yearBit = years ? ` IN ${years}` : "";
-  return `${touring.length} OF ${cards.length} ON TOUR · ${dates.length} ${dateNoun}${yearBit}`;
+  return `${touring.length} ON TOUR · ${dates.length} ${dateNoun}${yearBit}`;
 }
 
 // Names taken only from verified tour data already stored in this repo.

@@ -8,8 +8,6 @@ const REGIONS = [
   { id: "asia", label: "Asia" },
 ] as const;
 
-type RegionId = (typeof REGIONS)[number]["id"];
-
 export function RegionBoard({
   kicker,
   pendingBanner,
@@ -19,15 +17,14 @@ export function RegionBoard({
   pendingBanner?: ReactNode;
   children: ReactNode;
 }) {
-  const [region, setRegion] = useState<RegionId>("europe");
   const tablistRef = useRef<HTMLDivElement>(null);
-  const tabRefs = useRef<Partial<Record<RegionId, HTMLButtonElement | null>>>({});
+  const europeTabRef = useRef<HTMLButtonElement>(null);
   const [pill, setPill] = useState({ left: 0, width: 0, ready: false });
 
   useLayoutEffect(() => {
     const updatePill = () => {
       const list = tablistRef.current;
-      const tab = tabRefs.current[region];
+      const tab = europeTabRef.current;
       if (!list || !tab) return;
       const listBox = list.getBoundingClientRect();
       const tabBox = tab.getBoundingClientRect();
@@ -41,7 +38,7 @@ export function RegionBoard({
     updatePill();
     window.addEventListener("resize", updatePill);
     return () => window.removeEventListener("resize", updatePill);
-  }, [region]);
+  }, []);
 
   return (
     <>
@@ -78,26 +75,23 @@ export function RegionBoard({
                 }}
               />
               {REGIONS.map((item) => {
-                const active = region === item.id;
+                const active = item.id === "europe";
                 return (
                   <button
                     key={item.id}
-                    ref={(node) => {
-                      tabRefs.current[item.id] = node;
-                    }}
+                    ref={active ? europeTabRef : undefined}
                     type="button"
                     role="tab"
                     aria-selected={active}
-                    onClick={() => setRegion(item.id)}
+                    disabled={!active}
+                    aria-disabled={!active}
                     className={`region-tab inline-flex items-baseline gap-2 font-mono text-[11px] uppercase tracking-[0.18em] ${
-                      active ? "text-[#0B0B0C]" : "text-muted hover:text-ink"
+                      active ? "text-[#0B0B0C]" : "cursor-default text-muted"
                     }`}
                   >
                     {item.label}
                     {item.id !== "europe" ? (
-                      <span className={`text-[10px] tracking-[0.16em] ${active ? "text-[#8A5A28]" : "text-copper"}`}>
-                        Upcoming
-                      </span>
+                      <span className="text-[10px] tracking-[0.16em] text-copper">Upcoming</span>
                     ) : null}
                   </button>
                 );
@@ -109,22 +103,7 @@ export function RegionBoard({
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-8 sm:px-6 lg:px-8">
-        <div key={region} className="tab-panel">
-          {region === "europe" ? (
-            children
-          ) : (
-            <section className="rounded-xl border border-[#242429] bg-[#141417] px-5 py-8">
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-copper">Milestone 1.1</p>
-              <h2 className="mt-3 font-display text-3xl text-ink">
-                {region === "us" ? "US" : "Asia"} tour tracking is next
-              </h2>
-              <p className="mt-3 max-w-xl text-sm leading-6 text-muted">
-                Encore currently watches verified European dates across the EU and UK. Upcoming{" "}
-                {region === "us" ? "US" : "Asia"} tour tracking arrives in Milestone 1.1.
-              </p>
-            </section>
-          )}
-        </div>
+        <div className="tab-panel">{children}</div>
       </div>
     </>
   );
