@@ -1,12 +1,15 @@
 import type { ReactNode } from "react";
 import { RegionTabs } from "@/components/RegionTabs";
+import type { BoardRegion } from "@/lib/board";
 
 export function RegionBoard({
   kicker,
+  region,
   pendingBanner,
   children,
 }: {
   kicker: string;
+  region: BoardRegion;
   pendingBanner?: ReactNode;
   children: ReactNode;
 }) {
@@ -34,7 +37,7 @@ export function RegionBoard({
               <span className="alive-pulse h-2 w-2 rounded-full bg-[#39C07C]" aria-hidden="true" />
               {kicker}
             </p>
-            <RegionTabs />
+            <RegionTabs region={region} />
           </div>
           {pendingBanner}
         </header>

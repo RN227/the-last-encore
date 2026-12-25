@@ -5,7 +5,7 @@ Free Europe classic-rock gig board for eleven acts. Editorial status board, cite
 ## What Stage 1 does
 
 - Tracks Oasis, Robert Plant, Eric Clapton, Mark Knopfler, David Gilmour, Roger Waters, Metallica, Guns N' Roses, Dire Straits, Pink Floyd, and Led Zeppelin.
-- Watches 30 European countries: EU27 plus the UK, Switzerland, and Norway.
+- Watches 30 European countries: EU27 plus the UK, Switzerland, and Norway, with a live US region tab for verified 2027 dates.
 - Seeds `data/bands.json` from official date pages, Google News RSS, Ticketmaster when `TICKETMASTER_API_KEY` is set, and Setlist.fm when `SETLISTFM_API_KEY` is set.
 - Publishes dates only from verified official or ticketing sources.
 - Shows Rumour Heating Up only when corroborated major press reaches 70/100.

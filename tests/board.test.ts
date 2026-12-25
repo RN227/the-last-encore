@@ -130,5 +130,7 @@ describe("24 Dec 2026 verified board baseline", () => {
     expect(datesSectionTitle("david-gilmour", byId["david-gilmour"].status)).toBe("Tour dates");
     expect(datesSectionTitle("oasis", "touring")).toBe("Live '27");
     expect(datesSectionTitle("unknown-act", "touring")).toBe("Tour dates");
+    expect(byId.oasis.upcomingUs).toHaveLength(6);
+    expect(byId.metallica.upcomingUs).toHaveLength(23);
   });
 });

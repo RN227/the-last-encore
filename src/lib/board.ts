@@ -1,6 +1,16 @@
 import bandsFile from "../../data/bands.json";
 import { getArtistById, visibleArtists } from "./artists";
-import { bandsFileSchema, type BandRecord, type BandStatus } from "./schema";
+import { bandsFileSchema, type Artist, type BandRecord, type BandStatus, type Concert } from "./schema";
+import { deriveStatus } from "./status";
+
+export type BoardRegion = "europe" | "us";
+
+export type RegionCard = {
+  artist: Artist;
+  record: BandRecord;
+  status: BandStatus;
+  dates: Concert[];
+};
 
 export function loadBoard() {
   const parsed = bandsFileSchema.parse(bandsFile);
@@ -11,22 +21,64 @@ export function getBandRecord(artistId: string): BandRecord | undefined {
   return loadBoard().bands.find((band) => band.artistId === artistId);
 }
 
-export function boardCards() {
+export function parseBoardRegion(value: string | string[] | undefined): BoardRegion {
+  const raw = Array.isArray(value) ? value[0] : value;
+  return raw === "us" ? "us" : "europe";
+}
+
+export function regionHref(pathname: string, region: BoardRegion): string {
+  return region === "us" ? `${pathname}?region=us` : pathname;
+}
+
+export function datesForRegion(record: BandRecord, region: BoardRegion): Concert[] {
+  return region === "us" ? record.upcomingUs : record.upcoming;
+}
+
+export function statusForRegion(artist: Artist, record: BandRecord, region: BoardRegion): BandStatus {
+  const dates = datesForRegion(record, region);
+  if (dates.length > 0) {
+    return deriveStatus({ artist, upcoming: dates, signals: [] });
+  }
+  if (region === "europe" && record.status === "rumour") return "rumour";
+  return "quiet";
+}
+
+export function boardCards(region: BoardRegion = "europe"): RegionCard[] {
   const board = loadBoard();
   return visibleArtists().map((artist) => {
     const record = board.bands.find((band) => band.artistId === artist.id);
     if (!record) {
       throw new Error(`Missing scanned data for ${artist.id}`);
     }
-    return { artist, record };
+    return {
+      artist,
+      record,
+      status: statusForRegion(artist, record, region),
+      dates: datesForRegion(record, region),
+    };
   });
 }
 
-export function statusLabel(status: BandStatus): string {
+export function otherRegionJump(
+  record: BandRecord,
+  region: BoardRegion,
+): { region: BoardRegion; label: string } | null {
+  const other: BoardRegion = region === "us" ? "europe" : "us";
+  const count = datesForRegion(record, other).length;
+  if (count === 0) return null;
+  const noun = count === 1 ? "date" : "dates";
+  const place = other === "us" ? "US" : "EU + UK";
+  return {
+    region: other,
+    label: `${count} verified ${noun} in ${place} →`,
+  };
+}
+
+export function statusLabel(status: BandStatus, region: BoardRegion = "europe"): string {
   switch (status) {
     case "touring":
     case "on_sale":
-      return "On Tour in Europe";
+      return region === "us" ? "On Tour in US" : "On Tour in Europe";
     case "rumour":
       return "Rumour Heating Up";
     case "quiet":
@@ -87,31 +139,38 @@ export function formatUpcomingDateCount(dates: Array<{ date: string }>): string 
   return years ? `${dates.length} ${noun} in ${years}` : `${dates.length} ${noun}`;
 }
 
-export function formatMastheadKicker(
-  cards: Array<{ record: Pick<BandRecord, "status" | "upcoming"> }>,
-): string {
-  const touring = cards.filter(({ record }) => record.status === "touring" || record.status === "on_sale");
-  const dates = touring.flatMap(({ record }) => record.upcoming);
+export function formatMastheadKicker(cards: Array<{ status: BandStatus; dates: Array<{ date: string }> }>): string {
+  const touring = cards.filter((card) => card.status === "touring" || card.status === "on_sale");
+  const dates = touring.flatMap((card) => card.dates);
   const years = formatYearSpan(upcomingYears(dates));
   const dateNoun = dates.length === 1 ? "DATE" : "DATES";
   const yearBit = years ? ` IN ${years}` : "";
   return `${touring.length} ON TOUR · ${dates.length} ${dateNoun}${yearBit}`;
 }
 
-// Names taken only from verified tour data already stored in this repo.
-const VERIFIED_TOUR_NAMES: Record<string, string> = {
-  oasis: "Live '27",
-  "robert-plant": "Robert Plant and Saving Grace",
-  "eric-clapton": "European Tour 2027",
-};
-
-export function verifiedTourName(artistId: string, status: BandStatus): string | null {
-  if (status !== "touring" && status !== "on_sale") return null;
-  return VERIFIED_TOUR_NAMES[artistId] ?? null;
+export function quietDatesCopy(region: BoardRegion): string {
+  return region === "us" ? "No verified US dates announced." : "No verified European dates announced.";
 }
 
-export function datesSectionTitle(artistId: string, status: BandStatus): string {
-  return verifiedTourName(artistId, status) ?? "Tour dates";
+export function nextDateLabel(region: BoardRegion): string {
+  return region === "us" ? "Next US date" : "Next EU date";
+}
+
+// Names taken only from verified tour data already stored in this repo.
+const VERIFIED_TOUR_NAMES: Record<string, Partial<Record<BoardRegion, string>>> = {
+  oasis: { europe: "Live '27", us: "Live '27" },
+  "robert-plant": { europe: "Robert Plant and Saving Grace" },
+  "eric-clapton": { europe: "European Tour 2027" },
+  metallica: { us: "Life Burns Faster (Sphere) & M72 World Tour" },
+};
+
+export function verifiedTourName(artistId: string, status: BandStatus, region: BoardRegion = "europe"): string | null {
+  if (status !== "touring" && status !== "on_sale") return null;
+  return VERIFIED_TOUR_NAMES[artistId]?.[region] ?? null;
+}
+
+export function datesSectionTitle(artistId: string, status: BandStatus, region: BoardRegion = "europe"): string {
+  return verifiedTourName(artistId, status, region) ?? "Tour dates";
 }
 
 export function artistName(id: string): string {

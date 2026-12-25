@@ -1,4 +1,4 @@
-import { statusLabel } from "@/lib/board";
+import { statusLabel, type BoardRegion } from "@/lib/board";
 import type { BandStatus } from "@/lib/schema";
 
 const DOT: Record<BandStatus, string> = {
@@ -8,12 +8,12 @@ const DOT: Record<BandStatus, string> = {
   quiet: "bg-quiet",
 };
 
-export function StatusDot({ status }: { status: BandStatus }) {
+export function StatusDot({ status, region = "europe" }: { status: BandStatus; region?: BoardRegion }) {
   const live = status === "touring" || status === "on_sale";
   return (
     <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
       <span className={`h-2 w-2 rounded-full ${DOT[status]} ${live ? "alive-pulse" : ""}`} aria-hidden="true" />
-      {statusLabel(status)}
+      {statusLabel(status, region)}
     </span>
   );
 }

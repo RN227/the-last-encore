@@ -1,9 +1,10 @@
 import { z } from "zod";
-import { EUROPE_30 } from "./europe";
+import { BOARD_COUNTRY_CODES, EUROPE_30 } from "./europe";
 
 export const watchTypeSchema = z.enum(["active", "reunion"]);
 export const statusSchema = z.enum(["touring", "on_sale", "rumour", "quiet"]);
 export const countryCodeSchema = z.enum(EUROPE_30);
+export const concertCountryCodeSchema = z.enum(BOARD_COUNTRY_CODES);
 export const onboardingStatusSchema = z.enum(["pending_signoff", "live", "archived"]);
 export const artworkSourceSchema = z.enum(["ticketmaster", "wikimedia"]);
 
@@ -83,12 +84,14 @@ export const concertSchema = z.object({
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   venue: z.string().min(1),
   city: z.string().min(1),
-  countryCode: countryCodeSchema,
+  countryCode: concertCountryCodeSchema,
   ticketUrl: z.string().url().nullable(),
   sourceName: z.string().min(1),
   sourceUrl: z.string().url(),
   onSaleAt: z.string().nullable(),
   soldOut: z.boolean(),
+  onSale: z.boolean().optional(),
+  tourName: z.string().min(1).optional(),
 });
 
 export const lastPlayedSchema = z.object({
@@ -109,6 +112,7 @@ export const bandRecordSchema = z.object({
   credibility: z.number().int().min(0).max(100).nullable(),
   citations: z.array(citationSchema),
   upcoming: z.array(concertSchema),
+  upcomingUs: z.array(concertSchema),
   lastPlayed: lastPlayedSchema.nullable(),
   signals: z.array(signalSchema),
   nextOnSaleAt: z.string().nullable(),

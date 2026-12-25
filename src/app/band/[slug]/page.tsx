@@ -8,7 +8,18 @@ import { SignalLog } from "@/components/SignalLog";
 import { SiteFooter } from "@/components/SiteFooter";
 import { StatusDot } from "@/components/StatusDot";
 import { ARTISTS, getArtistBySlug, isPubliclyListed, relatedArtists } from "@/lib/artists";
-import { datesSectionTitle, formatDisplayDate, getBandRecord } from "@/lib/board";
+import {
+  datesForRegion,
+  datesSectionTitle,
+  formatDisplayDate,
+  getBandRecord,
+  nextDateLabel,
+  otherRegionJump,
+  parseBoardRegion,
+  quietDatesCopy,
+  regionHref,
+  statusForRegion,
+} from "@/lib/board";
 import type { LastPlayed } from "@/lib/schema";
 
 export function generateStaticParams() {
@@ -23,13 +34,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   }
   return {
     title: `${artist.name} · The Last Encore`,
-    description: `European tour dates for ${artist.name}.`,
+    description: `Tour dates for ${artist.name}.`,
   };
 }
 
-function dateStatus(concert: { onSaleAt: string | null; soldOut: boolean }): string {
+function dateStatus(concert: { onSaleAt: string | null; soldOut: boolean; onSale?: boolean }): string {
   if (concert.soldOut) return "Verified · Sold out";
-  if (concert.onSaleAt) return "Verified · On Sale";
+  if (concert.onSale || concert.onSaleAt) return "Verified · On Sale";
   return "Verified";
 }
 
@@ -55,20 +66,30 @@ function LastEuropeanShow({ lastPlayed }: { lastPlayed: LastPlayed }) {
   );
 }
 
-export default async function BandPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function BandPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<{ region?: string | string[] }>;
+}) {
   const { slug } = await params;
+  const region = parseBoardRegion((await searchParams).region);
   const artist = getArtistBySlug(slug);
   if (!artist || !isPubliclyListed(artist)) notFound();
   const record = getBandRecord(artist.id);
   if (!record) notFound();
   const related = relatedArtists(artist).filter(isPubliclyListed);
-  const next = record.upcoming[0];
-  const datesTitle = datesSectionTitle(artist.id, record.status);
+  const dates = datesForRegion(record, region);
+  const status = statusForRegion(artist, record, region);
+  const next = dates[0];
+  const datesTitle = datesSectionTitle(artist.id, status, region);
+  const jump = dates.length === 0 ? otherRegionJump(record, region) : null;
 
   return (
     <main className="mx-auto min-h-screen w-full max-w-4xl px-4 py-8 sm:px-6">
       <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
-        <Link href="/" className="hover:text-ink">
+        <Link href={regionHref("/", region)} className="hover:text-ink">
           The Last Encore
         </Link>
         <span className="mx-2">/</span>
@@ -85,11 +106,11 @@ export default async function BandPage({ params }: { params: Promise<{ slug: str
           />
         </div>
         <div>
-          <StatusDot status={record.status} />
+          <StatusDot status={status} region={region} />
           <h1 className="mt-3 font-display text-5xl leading-none text-ink sm:text-6xl">{artist.name}</h1>
           {next ? (
             <div className="mt-3">
-              <Countdown iso={`${next.date}T00:00:00Z`} label="Next EU date" />
+              <Countdown iso={`${next.date}T00:00:00Z`} label={nextDateLabel(region)} />
             </div>
           ) : null}
           <div className="mt-5 flex flex-wrap gap-3">
@@ -115,7 +136,7 @@ export default async function BandPage({ params }: { params: Promise<{ slug: str
               {related.map((item) => (
                 <Link
                   key={item.id}
-                  href={`/band/${item.slug}`}
+                  href={regionHref(`/band/${item.slug}`, region)}
                   className="bg-surface px-3 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-muted hover:text-ink"
                 >
                   {item.name}
@@ -129,11 +150,19 @@ export default async function BandPage({ params }: { params: Promise<{ slug: str
       <section className="mt-10">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <h2 className="font-display text-2xl text-ink">{datesTitle}</h2>
-          <RegionTabs />
+          <RegionTabs region={region} />
         </div>
-        {record.upcoming.length === 0 ? (
+        {dates.length === 0 ? (
           <div className="mt-4 bg-surface p-5">
-            <p className="text-muted">No verified European dates announced.</p>
+            <p className="text-muted">{quietDatesCopy(region)}</p>
+            {jump ? (
+              <Link
+                href={regionHref(`/band/${artist.slug}`, jump.region)}
+                className="mt-3 inline-block text-sm text-amber underline decoration-[rgba(232,155,79,0.35)] underline-offset-4"
+              >
+                {jump.label}
+              </Link>
+            ) : null}
             {record.lastPlayed ? (
               <LastEuropeanShow lastPlayed={record.lastPlayed} />
             ) : (
@@ -161,7 +190,7 @@ export default async function BandPage({ params }: { params: Promise<{ slug: str
             <span className="text-right">Link</span>
           </div>
           <ul className="divide-y divide-[rgba(255,255,255,0.07)]">
-            {record.upcoming.map((concert) => (
+            {dates.map((concert) => (
               <li
                 key={concert.id}
                 className="grid gap-2 py-4 sm:grid-cols-[120px_minmax(0,1fr)_minmax(0,1.3fr)_minmax(12.5rem,auto)_4.5rem] sm:items-center sm:gap-3"
@@ -174,6 +203,9 @@ export default async function BandPage({ params }: { params: Promise<{ slug: str
                 <p className="text-sm text-ink">
                   <span className="mr-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted sm:hidden">Venue</span>
                   {concert.venue}
+                  {concert.tourName ? (
+                    <span className="mt-0.5 block text-xs text-muted">{concert.tourName}</span>
+                  ) : null}
                 </p>
                 <p className="whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
                   {dateStatus(concert)}
@@ -193,7 +225,7 @@ export default async function BandPage({ params }: { params: Promise<{ slug: str
         )}
       </section>
 
-      {record.upcoming.length > 0 ? (
+      {dates.length > 0 ? (
         <section className="mt-10">
           <h2 className="font-display text-2xl text-ink">Last played in Europe</h2>
           {record.lastPlayed ? (

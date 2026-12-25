@@ -588,7 +588,93 @@
           }
         }
       ],
-      "nextOnSaleAt": null
+      "nextOnSaleAt": null,
+      "upcomingUs": [
+        {
+          "id": "oasis-2027-08-10-foxborough-ma",
+          "date": "2027-08-10",
+          "venue": "Gillette Stadium",
+          "city": "Foxborough, MA",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/oasis-live-27-foxborough-massachusetts-08-10-2027/event/01006529BCAA6867",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/oasis-live-27-foxborough-massachusetts-08-10-2027/event/01006529BCAA6867",
+          "onSaleAt": null,
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Oasis Live '27"
+        },
+        {
+          "id": "oasis-2027-08-13-foxborough-ma",
+          "date": "2027-08-13",
+          "venue": "Gillette Stadium",
+          "city": "Foxborough, MA",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/oasis-live-27-foxborough-massachusetts-08-13-2027/event/01006535A431B940",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/oasis-live-27-foxborough-massachusetts-08-13-2027/event/01006535A431B940",
+          "onSaleAt": null,
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Oasis Live '27"
+        },
+        {
+          "id": "oasis-2027-08-14-foxborough-ma",
+          "date": "2027-08-14",
+          "venue": "Gillette Stadium",
+          "city": "Foxborough, MA",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/oasis-live-27-foxborough-massachusetts-08-14-2027/event/01006535A441B96C",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/oasis-live-27-foxborough-massachusetts-08-14-2027/event/01006535A441B96C",
+          "onSaleAt": null,
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Oasis Live '27"
+        },
+        {
+          "id": "oasis-2027-08-20-las-vegas-nv",
+          "date": "2027-08-20",
+          "venue": "Allegiant Stadium",
+          "city": "Las Vegas, NV",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/oasis-live-27-las-vegas-nevada-08-20-2027/event/170065119F2C9700",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/oasis-live-27-las-vegas-nevada-08-20-2027/event/170065119F2C9700",
+          "onSaleAt": null,
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Oasis Live '27"
+        },
+        {
+          "id": "oasis-2027-08-21-las-vegas-nv",
+          "date": "2027-08-21",
+          "venue": "Allegiant Stadium",
+          "city": "Las Vegas, NV",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/oasis-live-27-las-vegas-nevada-08-21-2027/event/170065119F309702",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/oasis-live-27-las-vegas-nevada-08-21-2027/event/170065119F309702",
+          "onSaleAt": null,
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Oasis Live '27"
+        },
+        {
+          "id": "oasis-2027-08-24-las-vegas-nv",
+          "date": "2027-08-24",
+          "venue": "Allegiant Stadium",
+          "city": "Las Vegas, NV",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/oasis-live-27-las-vegas-nevada-08-24-2027/event/170065119F359706",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/oasis-live-27-las-vegas-nevada-08-24-2027/event/170065119F359706",
+          "onSaleAt": null,
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Oasis Live '27"
+        }
+      ]
     },
     {
       "artistId": "robert-plant",
@@ -927,7 +1013,8 @@
           }
         }
       ],
-      "nextOnSaleAt": null
+      "nextOnSaleAt": null,
+      "upcomingUs": []
     },
     {
       "artistId": "eric-clapton",
@@ -1196,7 +1283,8 @@
           }
         }
       ],
-      "nextOnSaleAt": null
+      "nextOnSaleAt": null,
+      "upcomingUs": []
     },
     {
       "artistId": "mark-knopfler",
@@ -1222,7 +1310,8 @@
         "note": "Last European date of the Down the Road Wherever Tour; the tour ended 25 Sep 2019 at Madison Square Garden, New York. He has since said he stopped touring. Setlist.fm also lists two minor later entries (17 Nov 2019, a filmed appearance with Brian Johnson at a Northumberland university; 17 Oct 2020, one song at an unknown Chichester venue), which are not counted as concerts."
       },
       "signals": [],
-      "nextOnSaleAt": null
+      "nextOnSaleAt": null,
+      "upcomingUs": []
     },
     {
       "artistId": "david-gilmour",
@@ -1248,7 +1337,8 @@
         "note": "Last of six Royal Albert Hall nights (9–15 Oct 2024) on the Luck and Strange tour; the tour ended 10 Nov 2024 at Madison Square Garden, New York. He also sang at a memorial for Alan Yentob in a BBC studio in London on 5 Nov 2026, which was not a concert."
       },
       "signals": [],
-      "nextOnSaleAt": null
+      "nextOnSaleAt": null,
+      "upcomingUs": []
     },
     {
       "artistId": "roger-waters",
@@ -1291,7 +1381,8 @@
           }
         }
       ],
-      "nextOnSaleAt": null
+      "nextOnSaleAt": null,
+      "upcomingUs": []
     },
     {
       "artistId": "metallica",
@@ -1446,7 +1537,331 @@
           }
         }
       ],
-      "nextOnSaleAt": null
+      "nextOnSaleAt": null,
+      "upcomingUs": [
+        {
+          "id": "metallica-2027-01-28-las-vegas-nv",
+          "date": "2027-01-28",
+          "venue": "Sphere",
+          "city": "Las Vegas, NV",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-01-28-2027/event/170064619015BB05",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-01-28-2027/event/170064619015BB05",
+          "onSaleAt": null,
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Life Burns Faster"
+        },
+        {
+          "id": "metallica-2027-01-30-las-vegas-nv",
+          "date": "2027-01-30",
+          "venue": "Sphere",
+          "city": "Las Vegas, NV",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-01-30-2027/event/1700646192ABBF9E",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-01-30-2027/event/1700646192ABBF9E",
+          "onSaleAt": null,
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Life Burns Faster"
+        },
+        {
+          "id": "metallica-2027-02-04-las-vegas-nv",
+          "date": "2027-02-04",
+          "venue": "Sphere",
+          "city": "Las Vegas, NV",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-02-04-2027/event/17006461A4E6DFE4",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-02-04-2027/event/17006461A4E6DFE4",
+          "onSaleAt": null,
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Life Burns Faster"
+        },
+        {
+          "id": "metallica-2027-02-06-las-vegas-nv",
+          "date": "2027-02-06",
+          "venue": "Sphere",
+          "city": "Las Vegas, NV",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-02-06-2027/event/17006461A5E1E1F1",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-02-06-2027/event/17006461A5E1E1F1",
+          "onSaleAt": null,
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Life Burns Faster"
+        },
+        {
+          "id": "metallica-2027-02-18-las-vegas-nv",
+          "date": "2027-02-18",
+          "venue": "Sphere",
+          "city": "Las Vegas, NV",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-02-18-2027/event/17006461A4E7DFEA",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-02-18-2027/event/17006461A4E7DFEA",
+          "onSaleAt": null,
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Life Burns Faster"
+        },
+        {
+          "id": "metallica-2027-02-20-las-vegas-nv",
+          "date": "2027-02-20",
+          "venue": "Sphere",
+          "city": "Las Vegas, NV",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-02-20-2027/event/17006461A5E1E1F5",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-02-20-2027/event/17006461A5E1E1F5",
+          "onSaleAt": null,
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Life Burns Faster"
+        },
+        {
+          "id": "metallica-2027-02-25-las-vegas-nv",
+          "date": "2027-02-25",
+          "venue": "Sphere",
+          "city": "Las Vegas, NV",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-02-25-2027/event/17006461A4E8DFEC",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-02-25-2027/event/17006461A4E8DFEC",
+          "onSaleAt": null,
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Life Burns Faster"
+        },
+        {
+          "id": "metallica-2027-02-27-las-vegas-nv",
+          "date": "2027-02-27",
+          "venue": "Sphere",
+          "city": "Las Vegas, NV",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-02-27-2027/event/17006461A5E2E1F9",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-02-27-2027/event/17006461A5E2E1F9",
+          "onSaleAt": null,
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Life Burns Faster"
+        },
+        {
+          "id": "metallica-2027-03-04-las-vegas-nv",
+          "date": "2027-03-04",
+          "venue": "Sphere",
+          "city": "Las Vegas, NV",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-03-04-2027/event/17006461A4E8DFF6",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-03-04-2027/event/17006461A4E8DFF6",
+          "onSaleAt": null,
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Life Burns Faster"
+        },
+        {
+          "id": "metallica-2027-03-06-las-vegas-nv",
+          "date": "2027-03-06",
+          "venue": "Sphere",
+          "city": "Las Vegas, NV",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-03-06-2027/event/17006461A5E2E1FD",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-03-06-2027/event/17006461A5E2E1FD",
+          "onSaleAt": null,
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Life Burns Faster"
+        },
+        {
+          "id": "metallica-2027-03-11-las-vegas-nv",
+          "date": "2027-03-11",
+          "venue": "Sphere",
+          "city": "Las Vegas, NV",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-03-11-2027/event/17006461A4E9DFF8",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-03-11-2027/event/17006461A4E9DFF8",
+          "onSaleAt": null,
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Life Burns Faster"
+        },
+        {
+          "id": "metallica-2027-03-13-las-vegas-nv",
+          "date": "2027-03-13",
+          "venue": "Sphere",
+          "city": "Las Vegas, NV",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-03-13-2027/event/17006461A5E3E208",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-03-13-2027/event/17006461A5E3E208",
+          "onSaleAt": null,
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Life Burns Faster"
+        },
+        {
+          "id": "metallica-2027-05-13-san-diego-ca",
+          "date": "2027-05-13",
+          "venue": "Snapdragon Stadium",
+          "city": "San Diego, CA",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/metallica-m72-world-tour-san-diego-california-05-13-2027/event/0A00652BF38BFCBB",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/metallica-m72-world-tour-san-diego-california-05-13-2027/event/0A00652BF38BFCBB",
+          "onSaleAt": null,
+          "soldOut": false,
+          "onSale": true,
+          "tourName": "M72 World Tour"
+        },
+        {
+          "id": "metallica-2027-05-18-el-paso-tx",
+          "date": "2027-05-18",
+          "venue": "Sun Bowl Stadium",
+          "city": "El Paso, TX",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/metallica-m72-world-tour-el-paso-texas-05-18-2027/event/0C00652E1C7A357B",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/metallica-m72-world-tour-el-paso-texas-05-18-2027/event/0C00652E1C7A357B",
+          "onSaleAt": null,
+          "soldOut": false,
+          "onSale": true,
+          "tourName": "M72 World Tour"
+        },
+        {
+          "id": "metallica-2027-05-22-san-antonio-tx",
+          "date": "2027-05-22",
+          "venue": "Alamodome",
+          "city": "San Antonio, TX",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/metallica-m72-world-tour-san-antonio-texas-05-22-2027/event/3A00652DE5A33846",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/metallica-m72-world-tour-san-antonio-texas-05-22-2027/event/3A00652DE5A33846",
+          "onSaleAt": null,
+          "soldOut": false,
+          "onSale": true,
+          "tourName": "M72 World Tour"
+        },
+        {
+          "id": "metallica-2027-05-26-fayetteville-ar",
+          "date": "2027-05-26",
+          "venue": "Donald W. Reynolds Razorback Stadium",
+          "city": "Fayetteville, AR",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/metallica-m72-world-tour-fayetteville-arkansas-05-26-2027/event/1B00651B92909FDF",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/metallica-m72-world-tour-fayetteville-arkansas-05-26-2027/event/1B00651B92909FDF",
+          "onSaleAt": null,
+          "soldOut": false,
+          "onSale": true,
+          "tourName": "M72 World Tour"
+        },
+        {
+          "id": "metallica-2027-05-29-kansas-city-mo",
+          "date": "2027-05-29",
+          "venue": "Arrowhead Stadium",
+          "city": "Kansas City, MO",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/metallica-m72-world-tour-kansas-city-missouri-05-29-2027/event/0600652CA7DC8453",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/metallica-m72-world-tour-kansas-city-missouri-05-29-2027/event/0600652CA7DC8453",
+          "onSaleAt": null,
+          "soldOut": false,
+          "onSale": true,
+          "tourName": "M72 World Tour"
+        },
+        {
+          "id": "metallica-2027-06-02-raleigh-nc",
+          "date": "2027-06-02",
+          "venue": "Carter-Finley Stadium",
+          "city": "Raleigh, NC",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/event/Z7r9jZ1AAvwAJ",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/event/Z7r9jZ1AAvwAJ",
+          "onSaleAt": null,
+          "soldOut": false,
+          "onSale": true,
+          "tourName": "M72 World Tour"
+        },
+        {
+          "id": "metallica-2027-06-05-indianapolis-in",
+          "date": "2027-06-05",
+          "venue": "Lucas Oil Stadium",
+          "city": "Indianapolis, IN",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/metallica-m72-world-tour-indianapolis-indiana-06-05-2027/event/0500652FDE41F8EC",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/metallica-m72-world-tour-indianapolis-indiana-06-05-2027/event/0500652FDE41F8EC",
+          "onSaleAt": null,
+          "soldOut": false,
+          "onSale": true,
+          "tourName": "M72 World Tour"
+        },
+        {
+          "id": "metallica-2027-06-08-orchard-park-ny",
+          "date": "2027-06-08",
+          "venue": "Highmark Stadium",
+          "city": "Orchard Park, NY",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/metallica-m72-world-tour-orchard-park-new-york-06-08-2027/event/0300652FEEBC2D96",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/metallica-m72-world-tour-orchard-park-new-york-06-08-2027/event/0300652FEEBC2D96",
+          "onSaleAt": null,
+          "soldOut": false,
+          "onSale": true,
+          "tourName": "M72 World Tour"
+        },
+        {
+          "id": "metallica-2027-06-12-madison-wi",
+          "date": "2027-06-12",
+          "venue": "Camp Randall Stadium",
+          "city": "Madison, WI",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/event/Z7r9jZ1AAvw0o",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/event/Z7r9jZ1AAvw0o",
+          "onSaleAt": null,
+          "soldOut": false,
+          "onSale": true,
+          "tourName": "M72 World Tour"
+        },
+        {
+          "id": "metallica-2027-06-15-cleveland-oh",
+          "date": "2027-06-15",
+          "venue": "Huntington Bank Field",
+          "city": "Cleveland, OH",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/metallica-m72-world-tour-cleveland-ohio-06-15-2027/event/0500652EF0CA330C",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/metallica-m72-world-tour-cleveland-ohio-06-15-2027/event/0500652EF0CA330C",
+          "onSaleAt": null,
+          "soldOut": false,
+          "onSale": true,
+          "tourName": "M72 World Tour"
+        },
+        {
+          "id": "metallica-2027-06-19-salt-lake-city-ut",
+          "date": "2027-06-19",
+          "venue": "Rice-Eccles Stadium",
+          "city": "Salt Lake City, UT",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/metallica-m72-world-tour-salt-lake-city-utah-06-19-2027/event/1E00652F0259E857",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/metallica-m72-world-tour-salt-lake-city-utah-06-19-2027/event/1E00652F0259E857",
+          "onSaleAt": null,
+          "soldOut": false,
+          "onSale": true,
+          "tourName": "M72 World Tour"
+        }
+      ]
     },
     {
       "artistId": "guns-n-roses",
@@ -1489,7 +1904,8 @@
           }
         }
       ],
-      "nextOnSaleAt": null
+      "nextOnSaleAt": null,
+      "upcomingUs": []
     },
     {
       "artistId": "dire-straits",
@@ -1537,7 +1953,8 @@
           }
         }
       ],
-      "nextOnSaleAt": null
+      "nextOnSaleAt": null,
+      "upcomingUs": []
     },
     {
       "artistId": "pink-floyd",
@@ -1557,7 +1974,8 @@
         "note": "Live 8 London: the classic line-up (Gilmour, Waters, Wright, Mason) reunited, and the last time all four played together. Last tour show: 29 Oct 1994, Earls Court, London. Later partial reunion: 10 May 2007, Barbican Centre, London ('The Madcap's Last Laugh' Syd Barrett tribute), where Gilmour, Wright and Mason played 'Arnold Layne' with Andy Bell; Waters played separately that night, so it was not the full band."
       },
       "signals": [],
-      "nextOnSaleAt": null
+      "nextOnSaleAt": null,
+      "upcomingUs": []
     },
     {
       "artistId": "led-zeppelin",
@@ -1600,7 +2018,8 @@
           }
         }
       ],
-      "nextOnSaleAt": null
+      "nextOnSaleAt": null,
+      "upcomingUs": []
     }
   ]
 }

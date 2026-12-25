@@ -8,6 +8,9 @@ export const SMALL_VENUE_CAP = 1000;
 const TRIBUTE_KEYWORDS =
   /\b(tribute|candlelight|orchestra plays|symphonic|experience|music of|celebration of|cover band|karaoke)\b/i;
 
+const AUXILIARY_LISTING =
+  /\b(suite reservations?|2-day tickets?|2 day tickets?|parking|vip|packages?)\b/i;
+
 const CITY_ALIASES: Record<string, string> = {
   munchen: "munich",
   muenchen: "munich",
@@ -67,6 +70,36 @@ export function isTributeListing(title: string, artist: Artist): boolean {
   if (isAllowlistedSideProject(title, artist)) return false;
   const haystack = title.toLowerCase();
   return artist.tributeBlocklist.some((entry) => haystack.includes(entry.toLowerCase()));
+}
+
+export function isAuxiliaryListing(title: string): boolean {
+  return AUXILIARY_LISTING.test(title);
+}
+
+function ticketmasterComRank(url: string | null | undefined): number {
+  if (!url) return 0;
+  try {
+    const host = new URL(url).hostname.replace(/^www\./, "").toLowerCase();
+    return host === "ticketmaster.com" ? 2 : 0;
+  } catch {
+    return 0;
+  }
+}
+
+export function dedupeConcertsByDateCity(concerts: Concert[]): Concert[] {
+  const chosen = new Map<string, Concert>();
+  for (const concert of concerts) {
+    const key = `${concert.date}|${normalizeCity(concert.city)}`;
+    const current = chosen.get(key);
+    if (!current) {
+      chosen.set(key, concert);
+      continue;
+    }
+    if (ticketmasterComRank(concert.ticketUrl ?? concert.sourceUrl) > ticketmasterComRank(current.ticketUrl ?? current.sourceUrl)) {
+      chosen.set(key, concert);
+    }
+  }
+  return [...chosen.values()].sort((a, b) => a.date.localeCompare(b.date) || a.city.localeCompare(b.city));
 }
 
 export function officialDomains(artist: Artist): string[] {

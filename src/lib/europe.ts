@@ -29,8 +29,10 @@ export const EU27 = [
 ] as const;
 
 export const EUROPE_30 = [...EU27, "GB", "CH", "NO"] as const;
+export const BOARD_COUNTRY_CODES = [...EUROPE_30, "US"] as const;
 
 export type EuropeCountryCode = (typeof EUROPE_30)[number];
+export type BoardCountryCode = (typeof BOARD_COUNTRY_CODES)[number];
 
 const EUROPE_SET = new Set<string>(EUROPE_30);
 
@@ -142,6 +144,15 @@ export function normalizeCountryCode(input: string | null | undefined): EuropeCo
   if (!input) return null;
   const key = input.trim().toUpperCase();
   return COUNTRY_ALIASES[key] ?? null;
+}
+
+export function normalizeBoardCountryCode(input: string | null | undefined): BoardCountryCode | null {
+  if (!input) return null;
+  const key = input.trim().toUpperCase();
+  if (key === "US" || key === "USA" || key === "UNITED STATES" || key === "UNITED STATES OF AMERICA") {
+    return "US";
+  }
+  return normalizeCountryCode(input);
 }
 
 export function isEurope30(country: string | null | undefined): boolean {

@@ -157,12 +157,17 @@ export async function refreshBoard(options?: {
     );
 
     let ticketmasterDates: Concert[] = [];
+    let ticketmasterUsDates: Concert[] = [];
+    let ticketmasterUsScanned = false;
     if (ticketmasterKey) {
       if (!artist.ticketmasterAttractionId) {
         console.warn(`Ticketmaster skipped for ${artist.id}: no pinned attractionId.`);
       } else {
         try {
-          ticketmasterDates = await fetchTicketmasterEvents(artist, ticketmasterKey);
+          const scanned = await fetchTicketmasterEvents(artist, ticketmasterKey);
+          ticketmasterDates = scanned.europe;
+          ticketmasterUsDates = scanned.us;
+          ticketmasterUsScanned = true;
         } catch (error) {
           console.warn(`Ticketmaster skipped for ${artist.id}:`, error);
         }
@@ -170,7 +175,9 @@ export async function refreshBoard(options?: {
     }
 
     const officialDates = await officialDatesFor(artist.id);
-    const previousDates = previous.find((band) => band.artistId === artist.id)?.upcoming ?? [];
+    const previousRecord = previous.find((band) => band.artistId === artist.id);
+    const previousDates = previousRecord?.upcoming ?? [];
+    const previousUsDates = previousRecord?.upcomingUs ?? [];
     const verifiedDates = officialDates.length > 0 ? officialDates : previousDates;
     const upcoming = upcomingOnly(
       dedupeConcertsByCanonicalKey(
@@ -178,6 +185,11 @@ export async function refreshBoard(options?: {
         [...ticketmasterDates, ...verifiedDates].filter(
           (concert) => !isTributeListing(`${concert.venue} ${artist.name}`, artist),
         ),
+      ),
+    );
+    const upcomingUs = upcomingOnly(
+      (ticketmasterUsScanned ? ticketmasterUsDates : previousUsDates).filter(
+        (concert) => !isTributeListing(`${concert.venue} ${concert.tourName ?? ""} ${artist.name}`, artist),
       ),
     );
 
@@ -205,13 +217,14 @@ export async function refreshBoard(options?: {
       credibility: signals[0]?.credibility ?? null,
       citations,
       upcoming,
+      upcomingUs,
       lastPlayed,
       signals,
       nextOnSaleAt,
     });
 
     console.log(
-      `${artist.name}: ${status} · ${upcoming.length} EU dates · ${signals.length} signals · TM ${ticketmasterDates.length}`,
+      `${artist.name}: ${status} · ${upcoming.length} EU dates · ${upcomingUs.length} US dates · ${signals.length} signals · TM ${ticketmasterDates.length + ticketmasterUsDates.length}`,
     );
   }
 
