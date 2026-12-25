@@ -1,6 +1,6 @@
 # The Last Encore
 
-Free classic-rock gig board for eleven acts across the EU, UK, and US. Editorial status board, cited band pages, and a scan every two days. Live at [thelastencore.com](https://thelastencore.com).
+Free classic-rock gig board for legends across the EU, UK, and US. Editorial status board, cited band pages, and a scan every two days. Live at [thelastencore.com](https://thelastencore.com).
 
 ## What Stage 1 does
 
@@ -15,7 +15,7 @@ Free classic-rock gig board for eleven acts across the EU, UK, and US. Editorial
 
 - `config/artists.json` is the stable artist registry, including onboarding status, official URLs, artwork, and tribute rules.
 - `data/bands.json` is the scanned board. Later watchlists can layer on the registry without rewriting the scan.
-- All eleven acts are `live` after owner sign-off. Public production lists an act only when `onboardingStatus` is `live` and `ownerSignOff.verifiedOfficialPage` is true. Preview builds can still set `NEXT_PUBLIC_SHOW_PENDING_PREVIEW=true` so any future `pending_signoff` act remains inspectable.
+- Every listed act is `live` after owner sign-off. Public production lists an act only when `onboardingStatus` is `live` and `ownerSignOff.verifiedOfficialPage` is true. Preview builds can still set `NEXT_PUBLIC_SHOW_PENDING_PREVIEW=true` so any future `pending_signoff` act remains inspectable.
 
 ## Scripts
 

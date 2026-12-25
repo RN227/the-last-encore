@@ -25,7 +25,7 @@ const jetbrains = JetBrains_Mono({
 const SITE_URL = "https://thelastencore.com";
 const SITE_TITLE = "The Last Encore · Before the amps go quiet.";
 const SITE_DESCRIPTION =
-  "Live 2027 tour dates & reunion whispers for 11 classic-rock legends across the EU, UK, and US.";
+  "Live 2027 tour dates & reunion whispers for classic-rock legends across the EU, UK, and US.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
