@@ -15,8 +15,8 @@ export function RegionBoard({
       <div className="stage-marquee">
         <header className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-0 pt-10 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-            <h1 className="ds-rise font-display text-[3rem] italic leading-none tracking-tight text-[#F6F2EA] sm:text-[4.5rem]">
-              Encore<span className="text-[#E89B4F]">.</span>
+            <h1 className="ds-rise max-w-full font-display text-[2.35rem] italic leading-[0.95] tracking-tight text-[#F6F2EA] sm:text-[3.35rem] lg:whitespace-nowrap lg:text-[4.15rem]">
+              The Last Encore<span className="text-[#E89B4F]">.</span>
             </h1>
             <div className="ds-rise lg:max-w-sm lg:text-right" style={{ animationDelay: "70ms" }}>
               <p className="text-base text-[#F2EEE6]">Classic rock tour & reunion board</p>

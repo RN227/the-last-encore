@@ -1,4 +1,4 @@
-# Encore
+# The Last Encore
 
 Free Europe classic-rock gig board for ten acts. Editorial status board, cited band pages, and a scan every two days.
 

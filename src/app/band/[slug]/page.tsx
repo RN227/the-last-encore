@@ -19,10 +19,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const artist = getArtistBySlug(slug);
   if (!artist || !isPubliclyListed(artist)) {
-    return { title: "Band not found · Encore" };
+    return { title: "Band not found · The Last Encore" };
   }
   return {
-    title: `${artist.name} · Encore`,
+    title: `${artist.name} · The Last Encore`,
     description: `European tour dates for ${artist.name}.`,
   };
 }
@@ -69,7 +69,7 @@ export default async function BandPage({ params }: { params: Promise<{ slug: str
     <main className="mx-auto min-h-screen w-full max-w-4xl px-4 py-8 sm:px-6">
       <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
         <Link href="/" className="hover:text-ink">
-          ENCORE
+          The Last Encore
         </Link>
         <span className="mx-2">/</span>
         {artist.name}

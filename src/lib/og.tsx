@@ -46,7 +46,7 @@ export function boardOgImage(scannedAt: string) {
       >
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 22, letterSpacing: 8, color: "#8E8A82" }}>EUROPE CLASSIC-ROCK GIG BOARD</div>
-          <div style={{ fontSize: 108, lineHeight: 1, marginTop: 18 }}>ENCORE</div>
+          <div style={{ fontSize: 72, lineHeight: 1, marginTop: 18 }}>THE LAST ENCORE</div>
           <div style={{ fontSize: 32, color: "#8E8A82", marginTop: 18 }}>Ten acts · EU and UK</div>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 22, color: "#8E8A82" }}>
@@ -91,7 +91,7 @@ export async function bandOgImage(artist: Artist, record: BandRecord) {
           }}
         >
           <div style={{ display: "flex", justifyContent: "space-between", color: "#8E8A82", fontSize: 22 }}>
-            <div>ENCORE</div>
+            <div>THE LAST ENCORE</div>
             <div>{artist.watchType === "reunion" ? "REUNION WATCH" : "ACTIVE WATCH"}</div>
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
