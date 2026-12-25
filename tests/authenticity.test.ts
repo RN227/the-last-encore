@@ -49,12 +49,12 @@ function signal(partial: Partial<Signal> & Pick<Signal, "title" | "sourceName" |
 describe("4-stage authenticity engine", () => {
   it("pins Ticketmaster listings to configured attraction ids", () => {
     const oasis = getArtistById("oasis")!;
-    expect(ticketmasterAttractionPinned(["K8vZ917"], oasis)).toBe(false);
+    expect(ticketmasterAttractionPinned(["K8vZ917"], { ...oasis, ticketmasterAttractionId: null })).toBe(false);
     expect(
-      ticketmasterAttractionPinned(["K8vZ917"], { ...oasis, ticketmasterAttractionIds: ["K8vZ917"] }),
+      ticketmasterAttractionPinned(["K8vZ917"], { ...oasis, ticketmasterAttractionId: "K8vZ917" }),
     ).toBe(true);
 
-    const pinned = { ...oasis, ticketmasterAttractionIds: ["K8vZ917"] };
+    const pinned = { ...oasis, ticketmasterAttractionId: "K8vZ917" };
     const mapped = mapTicketmasterEvents(
       [
         {

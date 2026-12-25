@@ -76,11 +76,12 @@ export default async function BandPage({ params }: { params: Promise<{ slug: str
       </p>
 
       <header className="mt-6 grid gap-6 sm:grid-cols-[180px_1fr] sm:items-end">
-        <div className="aspect-square w-40 overflow-hidden sm:w-full">
+        <div className="aspect-[16/10] w-full max-w-xs overflow-hidden sm:max-w-none">
           <AlbumArt
             src={artist.artwork.squareUrl}
-            alt={`${artist.name} album cover`}
+            alt={`${artist.name} artist photo`}
             color={artist.artwork.dominantColor}
+            loading="eager"
           />
         </div>
         <div>
@@ -204,6 +205,17 @@ export default async function BandPage({ params }: { params: Promise<{ slug: str
       ) : null}
 
       <SignalLog signals={record.signals} />
+
+      <p className="mt-10 text-xs text-[#9A968E]">
+        <a
+          href={artist.artwork.imageCreditUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="underline decoration-[rgba(255,255,255,0.16)] underline-offset-4 hover:text-ink"
+        >
+          {artist.artwork.imageCredit}
+        </a>
+      </p>
 
       <SiteFooter />
     </main>

@@ -7,11 +7,13 @@ export function AlbumArt({
   alt,
   color,
   className = "",
+  loading = "lazy",
 }: {
   src: string;
   alt: string;
   color: string;
   className?: string;
+  loading?: "eager" | "lazy";
 }) {
   const [failed, setFailed] = useState(false);
 
@@ -33,7 +35,9 @@ export function AlbumArt({
     <img
       src={src}
       alt={alt}
-      className={`block h-full w-full object-cover object-center ${className}`}
+      loading={loading}
+      referrerPolicy="no-referrer"
+      className={`block h-full w-full object-cover object-[50%_20%] ${className}`}
       onError={() => setFailed(true)}
     />
   );

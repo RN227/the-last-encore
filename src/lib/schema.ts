@@ -5,7 +5,7 @@ export const watchTypeSchema = z.enum(["active", "reunion"]);
 export const statusSchema = z.enum(["touring", "on_sale", "rumour", "quiet"]);
 export const countryCodeSchema = z.enum(EUROPE_30);
 export const onboardingStatusSchema = z.enum(["pending_signoff", "live", "archived"]);
-export const artworkSourceSchema = z.enum(["cover_art_archive", "itunes", "verified_album_art"]);
+export const artworkSourceSchema = z.enum(["ticketmaster", "wikimedia"]);
 
 export const artistSchema = z.object({
   id: z.string().min(1),
@@ -22,12 +22,13 @@ export const artistSchema = z.object({
     site: z.string().url(),
     tourPage: z.string().url(),
   }),
-  ticketmasterAttractionIds: z.array(z.string().min(1)),
+  ticketmasterAttractionId: z.string().min(1).nullable(),
   artwork: z.object({
-    squareUrl: z.string().min(1),
-    album: z.string().min(1).optional(),
+    squareUrl: z.string().url(),
     dominantColor: z.string().regex(/^#[0-9A-Fa-f]{6}$/),
     source: artworkSourceSchema,
+    imageCredit: z.string().min(1),
+    imageCreditUrl: z.string().url(),
   }),
   tributeBlocklist: z.array(z.string().min(1)),
   sideProjectAllowlist: z.array(z.string().min(1)),

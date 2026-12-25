@@ -27,10 +27,7 @@ type TicketmasterEvent = {
 function attractionMatches(event: TicketmasterEvent, artist: Artist): boolean {
   const attractions = event._embedded?.attractions ?? [];
   const attractionIds = attractions.map((attraction) => attraction.id).filter((id): id is string => Boolean(id));
-  if (artist.ticketmasterAttractionIds.length > 0) {
-    return ticketmasterAttractionPinned(attractionIds, artist);
-  }
-  return false;
+  return ticketmasterAttractionPinned(attractionIds, artist);
 }
 
 export function mapTicketmasterEvents(events: TicketmasterEvent[], artist: Artist): Concert[] {
@@ -68,9 +65,10 @@ export async function fetchTicketmasterEvents(
   apiKey: string,
   fetchImpl: typeof fetch = fetch,
 ): Promise<Concert[]> {
+  if (!artist.ticketmasterAttractionId) return [];
   const params = new URLSearchParams({
     apikey: apiKey,
-    keyword: artist.ticketmasterKeyword,
+    attractionId: artist.ticketmasterAttractionId,
     classificationName: "music",
     size: "50",
     sort: "date,asc",

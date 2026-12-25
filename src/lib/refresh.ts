@@ -158,8 +158,8 @@ export async function refreshBoard(options?: {
 
     let ticketmasterDates: Concert[] = [];
     if (ticketmasterKey) {
-      if (artist.ticketmasterAttractionIds.length === 0) {
-        console.warn(`Ticketmaster skipped for ${artist.id}: no pinned attractionId yet.`);
+      if (!artist.ticketmasterAttractionId) {
+        console.warn(`Ticketmaster skipped for ${artist.id}: no pinned attractionId.`);
       } else {
         try {
           ticketmasterDates = await fetchTicketmasterEvents(artist, ticketmasterKey);

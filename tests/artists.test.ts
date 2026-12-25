@@ -37,6 +37,24 @@ describe("artist config and cross-link integrity", () => {
     expect(getArtistById("roger-waters")?.tributeBlocklist).toContain("roger waters presents legacy");
     expect(getArtistById("pink-floyd")?.tributeBlocklist).toContain("roger waters presents legacy");
     expect(getArtistById("dire-straits")?.officialUrls.site).toBe("https://www.direstraits.com/");
+    expect(getArtistById("oasis")?.ticketmasterAttractionId).toBe("K8vZ9171fw7");
+    expect(getArtistById("robert-plant")?.ticketmasterAttractionId).toBe("K8vZ91712lf");
+    expect(getArtistById("eric-clapton")?.ticketmasterAttractionId).toBe("K8vZ9171CFf");
+    expect(getArtistById("mark-knopfler")?.ticketmasterAttractionId).toBe("K8vZ9171mSf");
+    expect(getArtistById("david-gilmour")?.ticketmasterAttractionId).toBe("K8vZ9175Uz0");
+    expect(getArtistById("roger-waters")?.ticketmasterAttractionId).toBe("K8vZ91712nV");
+    expect(getArtistById("metallica")?.ticketmasterAttractionId).toBe("K8vZ9171G9V");
+    expect(getArtistById("dire-straits")?.ticketmasterAttractionId).toBe("K8vZ9171CvV");
+    expect(getArtistById("pink-floyd")?.ticketmasterAttractionId).toBeNull();
+    expect(getArtistById("led-zeppelin")?.ticketmasterAttractionId).toBeNull();
+    expect(ARTISTS.every((artist) => artist.artwork.squareUrl.startsWith("https://"))).toBe(true);
+    expect(ARTISTS.every((artist) => !artist.artwork.squareUrl.includes("/art/"))).toBe(true);
+    expect(getArtistById("pink-floyd")?.artwork.imageCredit).toBe(
+      "Photo: TimDuncan (CC BY 3.0) · Wikimedia Commons",
+    );
+    expect(getArtistById("led-zeppelin")?.artwork.imageCredit).toBe(
+      "Photo: Jim Summaria (CC BY-SA 3.0) · Wikimedia Commons",
+    );
   });
 
   it("keeps stable ids, slugs and bidirectional relatedIds", () => {

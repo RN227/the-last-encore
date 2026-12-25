@@ -1,28 +1,18 @@
-import { readFile } from "node:fs/promises";
-import path from "node:path";
 import { ImageResponse } from "next/og";
 import { formatUpcomingDateCount, statusLabel } from "./board";
 import type { Artist, BandRecord } from "./schema";
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
-async function artworkDataUrl(squareUrl: string, slug: string): Promise<string | null> {
-  if (squareUrl.startsWith("https://")) {
-    try {
-      const response = await fetch(squareUrl);
-      if (response.ok) {
-        const bytes = Buffer.from(await response.arrayBuffer());
-        return `data:image/jpeg;base64,${bytes.toString("base64")}`;
-      }
-    } catch {
-      // Fall through to the local verified cover.
-    }
-  }
-
-  const localPath = squareUrl.startsWith("/art/") ? squareUrl : `/art/${slug}.jpg`;
+async function artworkDataUrl(squareUrl: string): Promise<string | null> {
   try {
-    const file = await readFile(path.join(process.cwd(), "public", localPath));
-    return `data:image/jpeg;base64,${file.toString("base64")}`;
+    const response = await fetch(squareUrl, {
+      headers: { "User-Agent": "TheLastEncore/1.0 (artist photo)" },
+    });
+    if (!response.ok) return null;
+    const bytes = Buffer.from(await response.arrayBuffer());
+    const contentType = response.headers.get("content-type") ?? "image/jpeg";
+    return `data:${contentType};base64,${bytes.toString("base64")}`;
   } catch {
     return null;
   }
@@ -61,7 +51,7 @@ export function boardOgImage(scannedAt: string) {
 
 export async function bandOgImage(artist: Artist, record: BandRecord) {
   const next = record.upcoming[0];
-  const art = await artworkDataUrl(artist.artwork.squareUrl, artist.slug);
+  const art = await artworkDataUrl(artist.artwork.squareUrl);
   return new ImageResponse(
     (
       <div

@@ -39,11 +39,12 @@ export function GigBoard({ cards }: { cards: Card[] }) {
                   className="board-card ds-rise group block overflow-hidden rounded-xl border border-[#242429] bg-[#141417]"
                   style={{ animationDelay: `${280 + index * 70}ms` }}
                 >
-                  <div className="relative aspect-square w-full overflow-hidden">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden">
                     <AlbumArt
                       src={artist.artwork.squareUrl}
-                      alt={`${artist.name} album cover`}
+                      alt={`${artist.name} artist photo`}
                       color={artist.artwork.dominantColor}
+                      loading="eager"
                     />
                     <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-black/65 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-ink backdrop-blur-sm">
                       <span className="alive-pulse h-1.5 w-1.5 rounded-full bg-[#39C07C]" aria-hidden="true" />
@@ -119,7 +120,7 @@ function WatchSection({
             <div className="h-14 w-14 shrink-0 overflow-hidden rounded-md">
               <AlbumArt
                 src={artist.artwork.squareUrl}
-                alt={`${artist.name} album cover`}
+                alt={`${artist.name} artist photo`}
                 color={artist.artwork.dominantColor}
               />
             </div>

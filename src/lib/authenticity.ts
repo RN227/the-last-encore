@@ -94,8 +94,8 @@ export function ticketmasterAttractionPinned(
   attractionIds: string[],
   artist: Artist,
 ): boolean {
-  if (artist.ticketmasterAttractionIds.length === 0) return false;
-  return attractionIds.some((id) => artist.ticketmasterAttractionIds.includes(id));
+  if (!artist.ticketmasterAttractionId) return false;
+  return attractionIds.includes(artist.ticketmasterAttractionId);
 }
 
 export function needsCapacityReview(capacity: number | null | undefined): boolean {

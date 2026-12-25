@@ -18,12 +18,12 @@
         "site": "https://www.oasisinet.com/",
         "tourPage": "https://www.oasisinet.com/live/"
       },
-      "ticketmasterAttractionIds": [],
       "artwork": {
-        "squareUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/04/92/e0/0492e08b-cbcc-9969-9ad6-8f5a0888068c/5051961007107.jpg/1200x1200bb.jpg",
-        "album": "(What's the Story) Morning Glory?",
+        "squareUrl": "https://s1.ticketm.net/dam/a/f3b/4e5c700e-50bb-4b8c-9673-9e4f9f2bef3b_SOURCE",
         "dominantColor": "#312624",
-        "source": "itunes"
+        "source": "ticketmaster",
+        "imageCredit": "Photo via Ticketmaster",
+        "imageCreditUrl": "https://www.ticketmaster.com"
       },
       "tributeBlocklist": [
         "noasis",
@@ -38,7 +38,8 @@
         "signedOffBy": "Raghav Nair",
         "signedOffAt": "2026-12-24T20:19:00Z",
         "verifiedOfficialPage": true
-      }
+      },
+      "ticketmasterAttractionId": "K8vZ9171fw7"
     },
     {
       "id": "robert-plant",
@@ -60,12 +61,12 @@
         "site": "https://www.robertplant.com/",
         "tourPage": "https://www.robertplant.com/"
       },
-      "ticketmasterAttractionIds": [],
       "artwork": {
-        "squareUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/7a/8b/f3/7a8bf32d-eca2-9cf0-d82f-9eaf6dbcc8dd/mzi.axeyyxdf.jpg/1200x1200bb.jpg",
-        "album": "Pictures at Eleven",
+        "squareUrl": "https://s1.ticketm.net/dam/a/68a/ccfdd1a1-51ca-451c-9ab2-ff3865e1168a_SOURCE",
         "dominantColor": "#682024",
-        "source": "itunes"
+        "source": "ticketmaster",
+        "imageCredit": "Photo via Ticketmaster",
+        "imageCreditUrl": "https://www.ticketmaster.com"
       },
       "tributeBlocklist": [
         "letz zep",
@@ -85,7 +86,8 @@
         "signedOffBy": "Raghav Nair",
         "signedOffAt": "2026-12-24T20:19:00Z",
         "verifiedOfficialPage": true
-      }
+      },
+      "ticketmasterAttractionId": "K8vZ91712lf"
     },
     {
       "id": "eric-clapton",
@@ -105,12 +107,12 @@
         "site": "https://ericclapton.com/",
         "tourPage": "https://ericclapton.com/pages/tour"
       },
-      "ticketmasterAttractionIds": [],
       "artwork": {
-        "squareUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/4c/5b/17/4c5b1760-0131-ee21-94eb-ca4c28e7bbbb/603497907472.jpg/1200x1200bb.jpg",
-        "album": "Unplugged",
+        "squareUrl": "https://s1.ticketm.net/dam/a/3da/e651c5ed-62f9-499c-b245-a67963d583da_SOURCE",
         "dominantColor": "#784437",
-        "source": "itunes"
+        "source": "ticketmaster",
+        "imageCredit": "Photo via Ticketmaster",
+        "imageCreditUrl": "https://www.ticketmaster.com"
       },
       "tributeBlocklist": [
         "forever eric",
@@ -127,7 +129,8 @@
         "signedOffBy": "Raghav Nair",
         "signedOffAt": "2026-12-24T20:19:00Z",
         "verifiedOfficialPage": true
-      }
+      },
+      "ticketmasterAttractionId": "K8vZ9171CFf"
     },
     {
       "id": "mark-knopfler",
@@ -149,12 +152,12 @@
         "site": "https://www.markknopfler.com/",
         "tourPage": "https://www.markknopfler.com/news/"
       },
-      "ticketmasterAttractionIds": [],
       "artwork": {
-        "squareUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2e/ed/5b/2eed5bb0-4444-ca06-ba51-2c74db9baa96/06UMGIM35681.rgb.jpg/1200x1200bb.jpg",
-        "album": "Sailing to Philadelphia",
+        "squareUrl": "https://s1.ticketm.net/dam/a/159/81b66a84-7bf2-4ed8-a322-bbb243504159_SOURCE",
         "dominantColor": "#254133",
-        "source": "itunes"
+        "source": "ticketmaster",
+        "imageCredit": "Photo via Ticketmaster",
+        "imageCreditUrl": "https://www.ticketmaster.com"
       },
       "tributeBlocklist": [
         "dire straits experience",
@@ -168,7 +171,8 @@
         "signedOffBy": "Raghav Nair",
         "signedOffAt": "2026-12-24T20:19:00Z",
         "verifiedOfficialPage": true
-      }
+      },
+      "ticketmasterAttractionId": "K8vZ9171mSf"
     },
     {
       "id": "david-gilmour",
@@ -191,12 +195,12 @@
         "site": "https://www.davidgilmour.com/",
         "tourPage": "https://www.davidgilmour.com/news/"
       },
-      "ticketmasterAttractionIds": [],
       "artwork": {
-        "squareUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/29/bc/bd/29bcbd44-3486-32df-b9e4-9112691061b6/094635569551.jpg/1200x1200bb.jpg",
-        "album": "On an Island",
+        "squareUrl": "https://s1.ticketm.net/dam/a/d6c/64e7643c-8647-4000-8906-c765c4299d6c_SOURCE",
         "dominantColor": "#121D47",
-        "source": "itunes"
+        "source": "ticketmaster",
+        "imageCredit": "Photo via Ticketmaster",
+        "imageCreditUrl": "https://www.ticketmaster.com"
       },
       "tributeBlocklist": [
         "remember that night",
@@ -210,7 +214,8 @@
         "signedOffBy": "Raghav Nair",
         "signedOffAt": "2026-12-24T20:19:00Z",
         "verifiedOfficialPage": true
-      }
+      },
+      "ticketmasterAttractionId": "K8vZ9175Uz0"
     },
     {
       "id": "roger-waters",
@@ -232,12 +237,12 @@
         "site": "https://rogerwaters.com/",
         "tourPage": "https://rogerwaters.com/news/"
       },
-      "ticketmasterAttractionIds": [],
       "artwork": {
-        "squareUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/24/13/65/241365ff-fd2e-6980-4f07-a53e8856d2d3/dj.fyzcwllr.jpg/1200x1200bb.jpg",
-        "album": "Amused to Death",
+        "squareUrl": "https://s1.ticketm.net/dam/a/45c/1916d2b4-6826-4732-91e1-f988d1e4845c_SOURCE",
         "dominantColor": "#3F6263",
-        "source": "itunes"
+        "source": "ticketmaster",
+        "imageCredit": "Photo via Ticketmaster",
+        "imageCreditUrl": "https://www.ticketmaster.com"
       },
       "tributeBlocklist": [
         "roger waters presents legacy",
@@ -252,7 +257,8 @@
         "signedOffBy": "Raghav Nair",
         "signedOffAt": "2026-12-24T20:19:00Z",
         "verifiedOfficialPage": true
-      }
+      },
+      "ticketmasterAttractionId": "K8vZ91712nV"
     },
     {
       "id": "metallica",
@@ -272,12 +278,12 @@
         "site": "https://www.metallica.com/",
         "tourPage": "https://www.metallica.com/tour/"
       },
-      "ticketmasterAttractionIds": [],
       "artwork": {
-        "squareUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/82/9a/c0/829ac046-9ef9-b027-3257-c2ed6a515707/17UM1IM18688.rgb.jpg/1200x1200bb.jpg",
-        "album": "Master of Puppets",
+        "squareUrl": "https://s1.ticketm.net/dam/a/6bf/4d98a9bf-2443-4152-8137-143cfa25a6bf_SOURCE",
         "dominantColor": "#5E281F",
-        "source": "itunes"
+        "source": "ticketmaster",
+        "imageCredit": "Photo via Ticketmaster",
+        "imageCreditUrl": "https://www.ticketmaster.com"
       },
       "tributeBlocklist": [
         "apocalyptica plays metallica",
@@ -291,7 +297,8 @@
         "signedOffBy": "Raghav Nair",
         "signedOffAt": "2026-12-24T20:19:00Z",
         "verifiedOfficialPage": true
-      }
+      },
+      "ticketmasterAttractionId": "K8vZ9171G9V"
     },
     {
       "id": "dire-straits",
@@ -312,12 +319,12 @@
         "site": "https://www.direstraits.com/",
         "tourPage": "https://www.direstraits.com/"
       },
-      "ticketmasterAttractionIds": [],
       "artwork": {
-        "squareUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/e6/5c/4b/e65c4bc3-c707-7502-bff1-550815956bc6/21UMGIM32483.rgb.jpg/1200x1200bb.jpg",
-        "album": "Brothers in Arms",
+        "squareUrl": "https://s1.ticketm.net/dam/c/fbc/b293c0ad-c904-4215-bc59-8d7f2414dfbc_106141_RETINA_LANDSCAPE_16_9.jpg",
         "dominantColor": "#2889C6",
-        "source": "itunes"
+        "source": "ticketmaster",
+        "imageCredit": "Photo via Ticketmaster",
+        "imageCreditUrl": "https://www.ticketmaster.com"
       },
       "tributeBlocklist": [
         "dire straits experience",
@@ -331,7 +338,8 @@
         "signedOffBy": "Raghav Nair",
         "signedOffAt": "2026-12-24T20:19:00Z",
         "verifiedOfficialPage": true
-      }
+      },
+      "ticketmasterAttractionId": "K8vZ9171CvV"
     },
     {
       "id": "pink-floyd",
@@ -353,12 +361,12 @@
         "site": "https://www.pinkfloyd.com/",
         "tourPage": "https://www.pinkfloyd.com/latest/"
       },
-      "ticketmasterAttractionIds": [],
       "artwork": {
-        "squareUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3e/76/b0/3e76b0e3-762b-2286-a019-8afb19cee541/886445635829.jpg/1200x1200bb.jpg",
-        "album": "The Dark Side of the Moon",
+        "squareUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8f/DarkSideOfTheMoon1973.jpg",
         "dominantColor": "#CB1C2C",
-        "source": "itunes"
+        "source": "wikimedia",
+        "imageCredit": "Photo: TimDuncan (CC BY 3.0) · Wikimedia Commons",
+        "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:DarkSideOfTheMoon1973.jpg"
       },
       "tributeBlocklist": [
         "brit floyd",
@@ -372,7 +380,8 @@
         "signedOffBy": "Raghav Nair",
         "signedOffAt": "2026-12-24T20:19:00Z",
         "verifiedOfficialPage": true
-      }
+      },
+      "ticketmasterAttractionId": null
     },
     {
       "id": "led-zeppelin",
@@ -394,12 +403,12 @@
         "site": "https://www.ledzeppelin.com/",
         "tourPage": "https://www.ledzeppelin.com/news"
       },
-      "ticketmasterAttractionIds": [],
       "artwork": {
-        "squareUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/5c/15/9b/5c159b27-95ca-b9a7-84e3-28e795fffd39/dj.kvkrpptq.jpg/1200x1200bb.jpg",
-        "album": "Led Zeppelin IV",
+        "squareUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Jimmy_Page_with_Robert_Plant_2_-_Led_Zeppelin_-_1977.jpg",
         "dominantColor": "#2A2B32",
-        "source": "itunes"
+        "source": "wikimedia",
+        "imageCredit": "Photo: Jim Summaria (CC BY-SA 3.0) · Wikimedia Commons",
+        "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Jimmy_Page_with_Robert_Plant_2_-_Led_Zeppelin_-_1977.jpg"
       },
       "tributeBlocklist": [
         "letz zep",
@@ -413,7 +422,8 @@
         "signedOffBy": "Raghav Nair",
         "signedOffAt": "2026-12-24T20:19:00Z",
         "verifiedOfficialPage": true
-      }
+      },
+      "ticketmasterAttractionId": null
     }
   ]
 }
