@@ -22,15 +22,29 @@ const jetbrains = JetBrains_Mono({
   display: "swap",
 });
 
+const SITE_URL = "https://thelastencore.com";
+const SITE_TITLE = "The Last Encore · Before the amps go quiet.";
+const SITE_DESCRIPTION =
+  "Live 2027 tour dates & reunion whispers for 11 classic-rock legends across the EU, UK, and US.";
+
 export const metadata: Metadata = {
-  title: "The Last Encore · Europe classic-rock gig board",
-  description:
-    "European tour status and reunion watch for eleven classic-rock acts. Free, cited, no accounts.",
+  metadataBase: new URL(SITE_URL),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-    title: "The Last Encore · Europe classic-rock gig board",
-    description:
-      "European tour status and reunion watch for eleven classic-rock acts. Free, cited, no accounts.",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: SITE_URL,
+    siteName: "The Last Encore",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
   },
 };
 

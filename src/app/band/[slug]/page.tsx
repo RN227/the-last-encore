@@ -35,6 +35,18 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: `${artist.name} · The Last Encore`,
     description: `Tour dates for ${artist.name}.`,
+    alternates: {
+      canonical: `/band/${artist.slug}`,
+    },
+    openGraph: {
+      title: `${artist.name} · The Last Encore`,
+      description: `Tour dates for ${artist.name}.`,
+      url: `/band/${artist.slug}`,
+    },
+    twitter: {
+      title: `${artist.name} · The Last Encore`,
+      description: `Tour dates for ${artist.name}.`,
+    },
   };
 }
 

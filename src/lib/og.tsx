@@ -35,9 +35,9 @@ export function boardOgImage(scannedAt: string) {
         }}
       >
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 22, letterSpacing: 8, color: "#8E8A82" }}>EUROPE CLASSIC-ROCK GIG BOARD</div>
+          <div style={{ fontSize: 22, letterSpacing: 8, color: "#8E8A82" }}>CLASSIC-ROCK GIG BOARD</div>
           <div style={{ fontSize: 72, lineHeight: 1, marginTop: 18 }}>THE LAST ENCORE</div>
-          <div style={{ fontSize: 32, color: "#8E8A82", marginTop: 18 }}>Eleven acts · EU and UK</div>
+          <div style={{ fontSize: 32, color: "#8E8A82", marginTop: 18 }}>Eleven acts · EU, UK & US</div>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 22, color: "#8E8A82" }}>
           <div>Editorial gig board</div>
@@ -50,7 +50,11 @@ export function boardOgImage(scannedAt: string) {
 }
 
 export async function bandOgImage(artist: Artist, record: BandRecord) {
-  const next = record.upcoming[0];
+  const europeNext = record.upcoming[0];
+  const usNext = record.upcomingUs[0];
+  const next = europeNext ?? usNext;
+  const touring = Boolean(next);
+  const regionStatus = europeNext ? record.status : usNext ? "touring" : "quiet";
   const art = await artworkDataUrl(artist.artwork.squareUrl);
   return new ImageResponse(
     (
@@ -86,15 +90,15 @@ export async function bandOgImage(artist: Artist, record: BandRecord) {
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ fontSize: 72, lineHeight: 1 }}>{artist.name}</div>
-            <div style={{ marginTop: 18, fontSize: 28, color: record.status === "quiet" ? "#8E8A82" : "#E0483E" }}>
-              {statusLabel(record.status)}
+            <div style={{ marginTop: 18, fontSize: 28, color: touring ? "#E0483E" : "#8E8A82" }}>
+              {statusLabel(regionStatus, europeNext ? "europe" : "us")}
             </div>
             <div style={{ marginTop: 14, fontSize: 24, color: "#8E8A82" }}>
-              {next ? `${next.date} · ${next.city} · ${next.venue}` : "No verified European dates announced"}
+              {next ? `${next.date} · ${next.city} · ${next.venue}` : "No verified EU, UK, or US dates announced"}
             </div>
           </div>
           <div style={{ fontSize: 22, color: "#8E8A82" }}>
-            {record.upcoming.length > 0 ? formatUpcomingDateCount(record.upcoming) : "Quiet"}
+            {next ? formatUpcomingDateCount(europeNext ? record.upcoming : record.upcomingUs) : "Quiet"}
           </div>
         </div>
       </div>
