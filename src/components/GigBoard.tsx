@@ -2,19 +2,16 @@ import Link from "next/link";
 import { AlbumArt } from "@/components/AlbumArt";
 import {
   formatDisplayDate,
-  formatLastEuropeanCard,
   formatUpcomingDateCount,
+  lastShowCardLine,
   regionHref,
   type BoardRegion,
   type RegionCard,
 } from "@/lib/board";
 import type { BandRecord } from "@/lib/schema";
 
-function lastLine(record: BandRecord): string {
-  if (record.lastPlayed) {
-    return formatLastEuropeanCard(record.lastPlayed.date, record.lastPlayed.city);
-  }
-  return "Quiet";
+function lastLine(record: BandRecord, region: BoardRegion): string {
+  return lastShowCardLine(record, region);
 }
 
 function SectionHeading({
@@ -172,7 +169,7 @@ function WatchSection({
                 <h3 className="font-display text-xl leading-none text-ink group-hover:text-amber">{card.artist.name}</h3>
               </div>
               <p className="mt-1.5 text-sm leading-5 text-muted">
-                {card.status === "quiet" ? lastLine(card.record) : card.record.verdict}
+                {card.status === "quiet" ? lastLine(card.record, region) : card.record.verdict}
               </p>
               <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-amber">
                 View band <span className="card-arrow">→</span>

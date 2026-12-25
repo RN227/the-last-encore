@@ -3,6 +3,12 @@ export const SIGNAL_LOG_DESCRIPTION =
 
 export const SIGNAL_LOG_EMPTY = "No corroborated European tour or reunion signals yet.";
 
+export function signalLogEmpty(region: "europe" | "us" = "europe"): string {
+  return region === "us"
+    ? "No corroborated US tour or reunion signals yet."
+    : SIGNAL_LOG_EMPTY;
+}
+
 export function signalLogDefaultOpen(signalCount: number): boolean {
   return signalCount === 0;
 }
