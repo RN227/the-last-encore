@@ -42,7 +42,7 @@ export const artistSchema = z.object({
 });
 
 export const artistsFileSchema = z.object({
-  artists: z.array(artistSchema).length(10),
+  artists: z.array(artistSchema).length(11),
 });
 
 export const citationSchema = z.object({
@@ -117,7 +117,7 @@ export const bandRecordSchema = z.object({
 export const bandsFileSchema = z.object({
   scannedAt: z.string().min(1),
   ticketmasterUsed: z.boolean(),
-  bands: z.array(bandRecordSchema).length(10),
+  bands: z.array(bandRecordSchema).length(11),
 });
 
 export type Artist = z.infer<typeof artistSchema>;

@@ -78,6 +78,17 @@
       "note": "Second of two London Stadium nights (3 and 5 Jul 2026) and the M72 European leg finale. Later 2026 shows were the 'Life Burns Faster' US dates (Sphere Las Vegas, Mohegan Sun in Nov 2026)."
     },
     {
+      "artistId": "guns-n-roses",
+      "date": "2026-07-03",
+      "venue": "Accor Arena",
+      "city": "Paris",
+      "country": "France",
+      "countryCode": "FR",
+      "sourceName": "Guns N' Roses official past dates",
+      "sourceUrl": "https://gunsnroses.com/pages/tour-past-dates",
+      "note": "Wrapped their World Tour 2026 European arena run in Paris on 3 July 2026. In October 2026 on SiriusXM's Trunk Nation (reported by American Songwriter), Slash confirmed Guns N' Roses are taking 2027 off the road to work on new material, while Slash tours Europe solo in summer 2027."
+    },
+    {
       "artistId": "dire-straits",
       "date": "1992-10-09",
       "venue": "Estadio de La Romareda",

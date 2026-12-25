@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { ARTISTS, assertArtistRegistryIntegrity, getArtistById, relatedArtists } from "../src/lib/artists";
 
 describe("artist config and cross-link integrity", () => {
-  it("registers the exact ten-act Stage 1 roster", () => {
+  it("registers the exact eleven-act Stage 1 roster", () => {
     expect(ARTISTS.map((artist) => artist.slug)).toEqual([
       "oasis",
       "robert-plant",
@@ -11,21 +11,26 @@ describe("artist config and cross-link integrity", () => {
       "david-gilmour",
       "roger-waters",
       "metallica",
+      "guns-n-roses",
       "dire-straits",
       "pink-floyd",
       "led-zeppelin",
     ]);
-    expect(ARTISTS.filter((artist) => artist.watchType === "active")).toHaveLength(7);
+    expect(ARTISTS.filter((artist) => artist.watchType === "active")).toHaveLength(8);
     expect(ARTISTS.filter((artist) => artist.watchType === "reunion")).toHaveLength(3);
     expect(ARTISTS.every((artist) => artist.onboardingStatus === "live")).toBe(true);
     expect(
       ARTISTS.every(
         (artist) =>
           artist.ownerSignOff?.signedOffBy === "Raghav Nair" &&
-          artist.ownerSignOff.signedOffAt === "2026-12-24T20:19:00Z" &&
-          artist.ownerSignOff.verifiedOfficialPage === true,
+          artist.ownerSignOff.verifiedOfficialPage === true &&
+          (artist.id === "guns-n-roses"
+            ? artist.ownerSignOff.signedOffAt === "2026-12-25T12:56:00Z"
+            : artist.ownerSignOff.signedOffAt === "2026-12-24T20:19:00Z"),
       ),
     ).toBe(true);
+    expect(getArtistById("guns-n-roses")?.ticketmasterAttractionId).toBe("K8vZ9171C80");
+    expect(getArtistById("guns-n-roses")?.tributeBlocklist).toContain("gansos rosas");
     expect(ARTISTS.every((artist) => !("musicBrainzId" in artist))).toBe(true);
     expect(getArtistById("robert-plant")?.sideProjectAllowlist).toEqual([
       "saving grace",

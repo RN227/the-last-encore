@@ -1,10 +1,10 @@
 # The Last Encore
 
-Free Europe classic-rock gig board for ten acts. Editorial status board, cited band pages, and a scan every two days.
+Free Europe classic-rock gig board for eleven acts. Editorial status board, cited band pages, and a scan every two days.
 
 ## What Stage 1 does
 
-- Tracks Oasis, Robert Plant, Eric Clapton, Mark Knopfler, David Gilmour, Roger Waters, Metallica, Dire Straits, Pink Floyd, and Led Zeppelin.
+- Tracks Oasis, Robert Plant, Eric Clapton, Mark Knopfler, David Gilmour, Roger Waters, Metallica, Guns N' Roses, Dire Straits, Pink Floyd, and Led Zeppelin.
 - Watches 30 European countries: EU27 plus the UK, Switzerland, and Norway.
 - Seeds `data/bands.json` from official date pages, Google News RSS, Ticketmaster when `TICKETMASTER_API_KEY` is set, and Setlist.fm when `SETLISTFM_API_KEY` is set.
 - Publishes dates only from verified official or ticketing sources.
@@ -15,7 +15,7 @@ Free Europe classic-rock gig board for ten acts. Editorial status board, cited b
 
 - `config/artists.json` is the stable artist registry, including onboarding status, official URLs, artwork, and tribute rules.
 - `data/bands.json` is the scanned board. Later watchlists can layer on the registry without rewriting the scan.
-- All ten acts are `live` after owner sign-off. Public production lists an act only when `onboardingStatus` is `live` and `ownerSignOff.verifiedOfficialPage` is true. Preview builds can still set `NEXT_PUBLIC_SHOW_PENDING_PREVIEW=true` so any future `pending_signoff` act remains inspectable.
+- All eleven acts are `live` after owner sign-off. Public production lists an act only when `onboardingStatus` is `live` and `ownerSignOff.verifiedOfficialPage` is true. Preview builds can still set `NEXT_PUBLIC_SHOW_PENDING_PREVIEW=true` so any future `pending_signoff` act remains inspectable.
 
 ## Scripts
 

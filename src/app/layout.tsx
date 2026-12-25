@@ -25,11 +25,11 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "The Last Encore · Europe classic-rock gig board",
   description:
-    "European tour status and reunion watch for ten classic-rock acts. Free, cited, no accounts.",
+    "European tour status and reunion watch for eleven classic-rock acts. Free, cited, no accounts.",
   openGraph: {
     title: "The Last Encore · Europe classic-rock gig board",
     description:
-      "European tour status and reunion watch for ten classic-rock acts. Free, cited, no accounts.",
+      "European tour status and reunion watch for eleven classic-rock acts. Free, cited, no accounts.",
     type: "website",
   },
 };

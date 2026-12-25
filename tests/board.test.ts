@@ -12,7 +12,7 @@ import {
 describe("24 Dec 2026 verified board baseline", () => {
   const board = loadBoard();
 
-  it("stores all ten acts", () => {
+  it("stores all eleven acts", () => {
     expect(board.bands.map((band) => band.artistId)).toEqual([
       "oasis",
       "robert-plant",
@@ -21,6 +21,7 @@ describe("24 Dec 2026 verified board baseline", () => {
       "david-gilmour",
       "roger-waters",
       "metallica",
+      "guns-n-roses",
       "dire-straits",
       "pink-floyd",
       "led-zeppelin",
@@ -63,6 +64,7 @@ describe("24 Dec 2026 verified board baseline", () => {
       "david-gilmour",
       "roger-waters",
       "metallica",
+      "guns-n-roses",
       "dire-straits",
       "pink-floyd",
       "led-zeppelin",
@@ -71,6 +73,19 @@ describe("24 Dec 2026 verified board baseline", () => {
       expect(byId[id].upcoming).toHaveLength(0);
       expect(byId[id].lastPlayed).not.toBeNull();
     }
+
+    expect(byId["guns-n-roses"].lastPlayed).toMatchObject({
+      date: "2026-07-03",
+      venue: "Accor Arena",
+      city: "Paris",
+      country: "France",
+      countryCode: "FR",
+      sourceUrl: "https://gunsnroses.com/pages/tour-past-dates",
+    });
+    expect(byId["guns-n-roses"].signals[0]?.credibility).toBeLessThan(70);
+    expect(formatLastEuropeanCard(byId["guns-n-roses"].lastPlayed!.date, byId["guns-n-roses"].lastPlayed!.city)).toBe(
+      "Last EU · Jul 2026, Paris",
+    );
 
     expect(formatLastEuropeanCard(byId["david-gilmour"].lastPlayed!.date, byId["david-gilmour"].lastPlayed!.city)).toBe(
       "Last EU · Oct 2024, London",

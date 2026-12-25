@@ -301,6 +301,48 @@
       "ticketmasterAttractionId": "K8vZ9171G9V"
     },
     {
+      "id": "guns-n-roses",
+      "slug": "guns-n-roses",
+      "name": "Guns N' Roses",
+      "aliases": [
+        "Guns N' Roses",
+        "Guns N Roses",
+        "Guns 'n' Roses"
+      ],
+      "watchType": "active",
+      "relatedIds": [],
+      "newsQuery": "\"Guns N' Roses\" tour",
+      "officialSite": "https://www.gunsnroses.com/",
+      "ticketmasterKeyword": "Guns N' Roses",
+      "onboardingStatus": "live",
+      "officialUrls": {
+        "site": "https://www.gunsnroses.com/",
+        "tourPage": "https://www.gunsnroses.com/tour"
+      },
+      "artwork": {
+        "squareUrl": "https://s1.ticketm.net/dam/a/ff0/bfc0ce5a-c7ad-4584-a30e-795584aeeff0_SOURCE",
+        "dominantColor": "#56473A",
+        "source": "ticketmaster",
+        "imageCredit": "Photo via Ticketmaster",
+        "imageCreditUrl": "https://www.ticketmaster.com"
+      },
+      "tributeBlocklist": [
+        "the guns n roses experience",
+        "gansos rosas",
+        "roses n' guns",
+        "uk guns 'n' roses",
+        "guns n roses jam",
+        "machine guns n roses"
+      ],
+      "sideProjectAllowlist": [],
+      "ownerSignOff": {
+        "signedOffBy": "Raghav Nair",
+        "signedOffAt": "2026-12-25T12:56:00Z",
+        "verifiedOfficialPage": true
+      },
+      "ticketmasterAttractionId": "K8vZ9171C80"
+    },
+    {
       "id": "dire-straits",
       "slug": "dire-straits",
       "name": "Dire Straits",

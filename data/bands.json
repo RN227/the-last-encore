@@ -1449,6 +1449,49 @@
       "nextOnSaleAt": null
     },
     {
+      "artistId": "guns-n-roses",
+      "status": "quiet",
+      "verdict": "No verified European dates announced.",
+      "credibility": 30,
+      "citations": [
+        {
+          "sourceName": "Guns N' Roses official past dates",
+          "sourceUrl": "https://gunsnroses.com/pages/tour-past-dates",
+          "publishedAt": "2026-07-03"
+        }
+      ],
+      "upcoming": [],
+      "lastPlayed": {
+        "date": "2026-07-03",
+        "venue": "Accor Arena",
+        "city": "Paris",
+        "country": "France",
+        "countryCode": "FR",
+        "sourceName": "Guns N' Roses official past dates",
+        "sourceUrl": "https://gunsnroses.com/pages/tour-past-dates",
+        "note": "Wrapped their World Tour 2026 European arena run in Paris on 3 July 2026. In October 2026 on SiriusXM's Trunk Nation (reported by American Songwriter), Slash confirmed Guns N' Roses are taking 2027 off the road to work on new material, while Slash tours Europe solo in summer 2027."
+      },
+      "signals": [
+        {
+          "id": "guns-n-roses-edba047e",
+          "title": "Slash Reveals Why Guns N' Roses Won't Tour in 2027",
+          "sourceName": "American Songwriter",
+          "sourceUrl": "https://americansongwriter.com/slash-reveals-why-guns-n-roses-wont-tour-in-2027/",
+          "publishedAt": "2026-10-15T10:10:00.000Z",
+          "credibility": 30,
+          "breakdown": {
+            "sourceKind": "small_blog",
+            "base": 30,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 0,
+            "total": 30
+          }
+        }
+      ],
+      "nextOnSaleAt": null
+    },
+    {
       "artistId": "dire-straits",
       "status": "quiet",
       "verdict": "Quiet. No verified reunion announced. Latest cited note: They might be Gen-Z's new favourite band, but the chances of a Dire Straits reunion are \"nil\"",

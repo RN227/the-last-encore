@@ -19,9 +19,9 @@ export function RegionBoard({
               The Last Encore<span className="text-[#E89B4F]">.</span>
             </h1>
             <div className="ds-rise lg:max-w-sm lg:text-right" style={{ animationDelay: "70ms" }}>
-              <p className="text-base text-[#F2EEE6]">Classic rock tour & reunion board</p>
+              <p className="text-base text-[#F2EEE6]">Before the amps go quiet.</p>
               <p className="mt-1 text-sm leading-6 text-[#ABA69E]">
-                Tracking live dates & rumours across the EU and UK.
+                Live dates & reunion whispers for rock&apos;s last legends.
               </p>
             </div>
           </div>
