@@ -9,7 +9,7 @@ Free Europe classic-rock gig board for ten acts. Editorial status board, cited b
 - Seeds `data/bands.json` from official date pages, Google News RSS, Ticketmaster when `TICKETMASTER_API_KEY` is set, and Setlist.fm when `SETLISTFM_API_KEY` is set.
 - Publishes dates only from verified official or ticketing sources.
 - Shows Rumour Heating Up only when corroborated major press reaches 70/100.
-- Has no accounts, ads, paywall, tip jar, or tracking.
+- Has no accounts, ads, paywall, or tip jar.
 
 ## Registry vs scan
 
