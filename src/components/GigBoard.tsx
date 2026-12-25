@@ -60,7 +60,7 @@ export function GigBoard({ cards, region }: { cards: RegionCard[]; region: Board
               const next = card.dates[0];
               return (
                 <Link
-                  key={card.artist.id}
+                  key={`${region}-${card.artist.id}`}
                   href={regionHref(`/band/${card.artist.slug}`, region)}
                   className="board-card ds-rise group block overflow-hidden rounded-xl border border-[#242429] bg-[#141417]"
                   style={{ animationDelay: `${280 + index * 70}ms` }}
@@ -151,7 +151,7 @@ function WatchSection({
       <div className={`grid grid-cols-1 gap-3 sm:grid-cols-2 ${columns}`}>
         {cards.map((card, index) => (
           <Link
-            key={card.artist.id}
+            key={`${region}-${card.artist.id}`}
             href={regionHref(`/band/${card.artist.slug}`, region)}
             className="board-card ds-rise group flex items-center gap-3 overflow-hidden rounded-xl border border-[#242429] bg-[#141417] p-3"
             style={{ animationDelay: `${delayMs + 70 + index * 70}ms` }}

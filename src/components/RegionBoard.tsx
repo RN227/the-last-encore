@@ -44,7 +44,9 @@ export function RegionBoard({
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-8 sm:px-6 lg:px-8">
-        <div className="tab-panel">{children}</div>
+        <div key={region} className="tab-panel">
+          {children}
+        </div>
       </div>
     </>
   );
