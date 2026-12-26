@@ -24,13 +24,19 @@ jobs:
           TICKETMASTER_API_KEY: ${{ secrets.TICKETMASTER_API_KEY }}
           SETLISTFM_API_KEY: ${{ secrets.SETLISTFM_API_KEY }}
       - name: Commit scan if changed
+        id: commit
         run: |
           git config user.name "encore-scan"
           git config user.email "encore-scan@users.noreply.github.com"
           git add data/bands.json
           if git diff --cached --quiet; then
             echo "No board changes"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             git commit -m "chore: refresh European tour board"
             git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
+      - name: Ping IndexNow
+        if: steps.commit.outputs.changed == 'true'
+        run: node scripts/ping-indexnow.mjs || true

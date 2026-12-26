@@ -114,7 +114,16 @@ describe("SEO and AEO package", () => {
   it("emits homepage and band JSON-LD for MusicGroup, MusicEvent, and FAQPage", () => {
     const home = homepageJsonLd();
     const homeGraph = home["@graph"] as Array<Record<string, unknown>>;
-    expect(homeGraph[0]).toMatchObject({ "@type": "WebSite", name: "The Last Encore", url: SITE_URL });
+    expect(homeGraph[0]).toMatchObject({
+      "@type": "WebSite",
+      name: "The Last Encore",
+      url: SITE_URL,
+      dateModified: loadBoard().scannedAt,
+    });
+    expect(homeGraph[1]).toMatchObject({
+      "@type": "ItemList",
+      dateModified: loadBoard().scannedAt,
+    });
     const itemList = homeGraph[1] as { "@type": string; itemListElement: Array<{ item: { name: string; url: string } }> };
     expect(itemList["@type"]).toBe("ItemList");
     expect(itemList.itemListElement.map((entry) => entry.item.url)).toEqual(
@@ -125,7 +134,8 @@ describe("SEO and AEO package", () => {
     const oasisRecord = getBandRecord("oasis")!;
     const oasisLd = bandPageJsonLd(oasis, oasisRecord);
     const oasisGraph = oasisLd["@graph"] as Array<Record<string, unknown>>;
-    expect(oasisGraph[0]).toMatchObject({
+    const oasisGroup = oasisGraph.find((node) => node["@type"] === "MusicGroup") as Record<string, unknown>;
+    expect(oasisGroup).toMatchObject({
       "@type": "MusicGroup",
       name: "Oasis",
       url: bandUrl("oasis"),
@@ -170,6 +180,18 @@ describe("SEO and AEO package", () => {
 
   it("serializes JSON-LD without raw script-breaking characters", () => {
     expect(serializeJsonLd({ text: "</script><b>" })).toBe('{"text":"\\u003c/script>\\u003cb>"}');
+  });
+
+  it("capitalizes every llms.txt status sentence", () => {
+    const llmsBody = buildLlmsTxt();
+    expect(llmsBody).toContain("On tour. No verified EU + UK dates and 23 verified US dates in 2027.");
+    expect(llmsBody).toContain("On tour. 14 verified EU + UK dates and no verified US dates in 2027.");
+    expect(llmsBody).not.toMatch(/On tour\. no /);
+    for (const line of llmsBody.split("\n")) {
+      const status = line.split("): ")[1];
+      if (!status) continue;
+      expect(status[0]).toBe(status[0]?.toUpperCase());
+    }
   });
 
   it("keeps roster-count copy out of metadata, llms files, JSON-LD, and source", () => {
