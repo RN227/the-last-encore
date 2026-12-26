@@ -2,8 +2,8 @@ import type { FaqItem } from "@/lib/seo";
 
 export function QuickAnswers({ items }: { items: FaqItem[] }) {
   return (
-    <section className="mt-10 border-t border-[rgba(255,255,255,0.07)] pt-8">
-      <h2 className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">Quick answers</h2>
+    <section className="mt-10 border-t border-hairline pt-8">
+      <h2 className="label-mono label-mono-wide text-muted">Quick answers</h2>
       <dl className="mt-4 space-y-4">
         {items.map((item) => (
           <div key={item.question}>

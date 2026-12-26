@@ -27,9 +27,9 @@ function SectionHeading({
     <div className="mb-5 flex items-end justify-between gap-4">
       <div>
         <h2 className="font-display text-3xl text-ink">{title}</h2>
-        <p className="mt-1 font-display text-lg italic leading-none text-[#ABA69E]">{subtitle}</p>
+        <p className="mt-1 font-display text-lg italic leading-none text-muted">{subtitle}</p>
       </div>
-      <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">{count} acts</p>
+      <p className="label-mono label-mono-wide text-muted">{count} acts</p>
     </div>
   );
 }
@@ -59,7 +59,7 @@ export function GigBoard({ cards, region }: { cards: RegionCard[]; region: Board
                 <Link
                   key={`${region}-${card.artist.id}`}
                   href={regionHref(`/band/${card.artist.slug}`, region)}
-                  className="board-card ds-rise group block overflow-hidden rounded-xl border border-[#242429] bg-[#141417]"
+                  className="board-card ds-rise group block overflow-hidden rounded-xl border border-border bg-surface"
                   style={{ animationDelay: `${280 + index * 70}ms` }}
                 >
                   <div className="relative aspect-[16/10] w-full overflow-hidden">
@@ -69,8 +69,8 @@ export function GigBoard({ cards, region }: { cards: RegionCard[]; region: Board
                       color={card.artist.artwork.dominantColor}
                       loading="eager"
                     />
-                    <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-black/65 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-ink backdrop-blur-sm">
-                      <span className="alive-pulse h-1.5 w-1.5 rounded-full bg-[#39C07C]" aria-hidden="true" />
+                    <span className="label-mono absolute left-3 top-3 inline-flex items-center gap-2 rounded-full bg-black/65 px-3 py-1 text-ink backdrop-blur-sm">
+                      <span className="alive-pulse h-1.5 w-1.5 rounded-full bg-live" aria-hidden="true" />
                       On tour
                     </span>
                   </div>
@@ -78,18 +78,18 @@ export function GigBoard({ cards, region }: { cards: RegionCard[]; region: Board
                     <h3 className="font-display text-[1.7rem] leading-none text-ink group-hover:text-amber">
                       {card.artist.name}
                     </h3>
-                    <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.18em] text-[#E89B4F]">Up next</p>
+                    <p className="label-mono label-mono-wide mt-3 text-amber">Up next</p>
                     {next ? (
-                      <p className="mt-1.5 font-mono text-sm leading-5 text-ink">
+                      <p className="mt-2 font-mono text-sm leading-5 text-ink">
                         {formatDisplayDate(next.date)} · {next.city}
                         <span className="mt-0.5 block text-muted">
                           {next.venue} · {next.countryCode}
                         </span>
                       </p>
                     ) : null}
-                    <div className="mt-4 flex items-center justify-between gap-3 border-t border-[#242429] pt-3">
-                      <p className="font-mono text-[11px] text-muted">{formatUpcomingDateCount(card.dates)}</p>
-                      <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-amber">
+                    <div className="mt-4 flex items-center justify-between gap-3 border-t border-border pt-3">
+                      <p className="font-mono text-xs text-muted">{formatUpcomingDateCount(card.dates)}</p>
+                      <span className="label-mono text-amber">
                         View tour <span className="card-arrow">→</span>
                       </span>
                     </div>
@@ -142,7 +142,7 @@ function WatchSection({
 }) {
   return (
     <section className="ds-rise" style={{ animationDelay: `${delayMs}ms` }}>
-      <div className="border-t border-[#26262B] pt-8">
+      <div className="border-t border-border pt-8">
         <SectionHeading title={title} subtitle={subtitle} count={cards.length} />
       </div>
       <div className={`grid grid-cols-1 gap-3 sm:grid-cols-2 ${columns}`}>
@@ -150,7 +150,7 @@ function WatchSection({
           <Link
             key={`${region}-${card.artist.id}`}
             href={regionHref(`/band/${card.artist.slug}`, region)}
-            className="board-card ds-rise group flex items-center gap-3 overflow-hidden rounded-xl border border-[#242429] bg-[#141417] p-3"
+            className="board-card ds-rise group flex items-center gap-3 overflow-hidden rounded-xl border border-border bg-surface p-3"
             style={{ animationDelay: `${delayMs + 70 + index * 70}ms` }}
           >
             <div className="h-14 w-14 shrink-0 overflow-hidden rounded-md">
@@ -168,10 +168,10 @@ function WatchSection({
                 />
                 <h3 className="font-display text-xl leading-none text-ink group-hover:text-amber">{card.artist.name}</h3>
               </div>
-              <p className="mt-1.5 text-sm leading-5 text-muted">
+              <p className="mt-2 text-sm leading-5 text-muted">
                 {card.status === "quiet" ? lastLine(card.record, region) : card.record.verdict}
               </p>
-              <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-amber">
+              <p className="label-mono mt-1 text-amber">
                 View band <span className="card-arrow">→</span>
               </p>
             </div>
