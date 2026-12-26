@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AlbumArt } from "@/components/AlbumArt";
 import { Countdown } from "@/components/Countdown";
+import { JsonLd } from "@/components/JsonLd";
+import { QuickAnswers } from "@/components/QuickAnswers";
 import { RegionTabs } from "@/components/RegionTabs";
 import { SignalLog } from "@/components/SignalLog";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -23,6 +25,7 @@ import {
   regionHref,
   statusForRegion,
 } from "@/lib/board";
+import { bandFaqItems, bandPageJsonLd, bandPageMetadata } from "@/lib/seo";
 import type { LastPlayed, LastUsShow } from "@/lib/schema";
 
 export function generateStaticParams() {
@@ -35,22 +38,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!artist || !isPubliclyListed(artist)) {
     return { title: "Band not found · The Last Encore" };
   }
-  return {
-    title: `${artist.name} · The Last Encore`,
-    description: `Tour dates for ${artist.name}.`,
-    alternates: {
-      canonical: `/band/${artist.slug}`,
-    },
-    openGraph: {
-      title: `${artist.name} · The Last Encore`,
-      description: `Tour dates for ${artist.name}.`,
-      url: `/band/${artist.slug}`,
-    },
-    twitter: {
-      title: `${artist.name} · The Last Encore`,
-      description: `Tour dates for ${artist.name}.`,
-    },
-  };
+  const record = getBandRecord(artist.id);
+  if (!record) {
+    return { title: "Band not found · The Last Encore" };
+  }
+  return bandPageMetadata(artist, record);
 }
 
 function dateStatus(concert: { onSaleAt: string | null; soldOut: boolean; onSale?: boolean }): string {
@@ -101,9 +93,11 @@ export default async function BandPage({
   const datesTitle = datesSectionTitle(artist.id, status, region);
   const jump = dates.length === 0 ? otherRegionJump(record, region) : null;
   const lastShow = lastShowForRegion(record, region);
+  const faqItems = bandFaqItems(artist, record);
 
   return (
     <main className="mx-auto min-h-screen w-full max-w-4xl px-4 py-8 sm:px-6">
+      <JsonLd data={bandPageJsonLd(artist, record)} />
       <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
         <Link href={regionHref("/", region)} className="hover:text-ink">
           The Last Encore
@@ -253,6 +247,8 @@ export default async function BandPage({
       ) : null}
 
       <SignalLog signals={record.signals} region={region} />
+
+      <QuickAnswers items={faqItems} />
 
       <p className="mt-10 text-xs text-[#9A968E]">
         <a

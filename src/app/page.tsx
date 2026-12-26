@@ -1,8 +1,10 @@
 import { GigBoard } from "@/components/GigBoard";
+import { JsonLd } from "@/components/JsonLd";
 import { RegionBoard } from "@/components/RegionBoard";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ARTISTS, showPendingPreview } from "@/lib/artists";
 import { boardCards, formatMastheadKicker, parseBoardRegion } from "@/lib/board";
+import { homepageJsonLd } from "@/lib/seo";
 
 export default async function HomePage({
   searchParams,
@@ -15,6 +17,7 @@ export default async function HomePage({
 
   return (
     <main className="min-h-screen w-full overflow-x-hidden pb-8">
+      <JsonLd data={homepageJsonLd()} />
       <RegionBoard
         kicker={formatMastheadKicker(cards)}
         region={region}
