@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { JetBrains_Mono, Newsreader, Source_Sans_3 } from "next/font/google";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const newsreader = Newsreader({
@@ -22,11 +23,6 @@ const jetbrains = JetBrains_Mono({
   display: "swap",
 });
 
-const SITE_URL = "https://thelastencore.com";
-const SITE_TITLE = "The Last Encore · Before the amps go quiet.";
-const SITE_DESCRIPTION =
-  "Live 2027 tour dates & reunion whispers for classic-rock legends across the EU, UK, and US.";
-
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: SITE_TITLE,
@@ -38,7 +34,7 @@ export const metadata: Metadata = {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     url: SITE_URL,
-    siteName: "The Last Encore",
+    siteName: SITE_NAME,
     type: "website",
   },
   twitter: {
