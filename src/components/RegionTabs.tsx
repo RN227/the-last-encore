@@ -57,10 +57,10 @@ export function RegionTabs({ region }: { region: BoardRegion }) {
               aria-selected={false}
               disabled
               aria-disabled
-              className="region-tab inline-flex items-baseline gap-2 font-mono text-[11px] uppercase tracking-[0.18em] cursor-default text-muted"
+              className="region-tab label-mono label-mono-wide cursor-default gap-2 text-muted"
             >
               {item.label}
-              <span className="text-[10px] tracking-[0.16em] text-copper">Upcoming</span>
+              <span className="label-mono text-copper">Upcoming</span>
             </button>
           );
         }
@@ -73,8 +73,8 @@ export function RegionTabs({ region }: { region: BoardRegion }) {
             href={regionHref(pathname, item.id)}
             role="tab"
             aria-selected={active}
-            className={`region-tab inline-flex items-baseline gap-2 font-mono text-[11px] uppercase tracking-[0.18em] ${
-              active ? "text-[#0B0B0C]" : "text-muted hover:text-ink"
+            className={`region-tab label-mono label-mono-wide gap-2 ${
+              active ? "text-canvas" : "text-muted hover:text-ink"
             }`}
           >
             {item.label}

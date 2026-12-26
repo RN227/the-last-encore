@@ -10,10 +10,10 @@ import type { Artist, BandRecord } from "./schema";
 export const OG_SIZE = { width: 1200, height: 630 };
 
 const CANVAS = "#09090b";
-const INK = "#F6F2EA";
-const MUTED = "#ABA69E";
-const AMBER = "#E89B4F";
-const LIVE = "#39C07C";
+const INK = "#f2eee6";
+const MUTED = "#8e8a82";
+const AMBER = "#e89b4f";
+const LIVE = "#39c07c";
 const FEATURED_ARTIST_IDS = ["oasis", "metallica", "robert-plant", "guns-n-roses"] as const;
 
 type OgFont = {

@@ -23,7 +23,7 @@ export default async function HomePage({
         region={region}
         pendingBanner={
           showPendingPreview() && pending > 0 ? (
-            <p className="mt-4 bg-surface px-3 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-copper">
+            <p className="label-mono mt-4 bg-surface px-3 py-2 text-copper">
               Preview · {pending} acts awaiting owner sign-off
             </p>
           ) : null
