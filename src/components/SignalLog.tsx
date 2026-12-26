@@ -3,13 +3,13 @@
 import { useId, useState } from "react";
 import {
   SIGNAL_LOG_DESCRIPTION,
-  SIGNAL_LOG_EMPTY,
   signalCountLabel,
   signalLogDefaultOpen,
+  signalLogEmpty,
 } from "@/lib/signal-log";
 import type { Signal } from "@/lib/schema";
 
-export function SignalLog({ signals }: { signals: Signal[] }) {
+export function SignalLog({ signals, region = "europe" }: { signals: Signal[]; region?: "europe" | "us" }) {
   const panelId = useId();
   const [open, setOpen] = useState(() => signalLogDefaultOpen(signals.length));
 
@@ -38,7 +38,7 @@ export function SignalLog({ signals }: { signals: Signal[] }) {
           <div className="border-t border-[#242429] px-5 pb-5 pt-4">
             <p className="text-sm leading-6 text-[#9A968E]">{SIGNAL_LOG_DESCRIPTION}</p>
             {signals.length === 0 ? (
-              <p className="mt-4 text-sm leading-6 text-[#9A968E]">{SIGNAL_LOG_EMPTY}</p>
+              <p className="mt-4 text-sm leading-6 text-[#9A968E]">{signalLogEmpty(region)}</p>
             ) : (
               <ul className="mt-4 space-y-3">
                 {signals.map((signal) => (

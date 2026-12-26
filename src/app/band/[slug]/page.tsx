@@ -13,6 +13,9 @@ import {
   datesSectionTitle,
   formatDisplayDate,
   getBandRecord,
+  lastPlayedHeading,
+  lastShowForRegion,
+  missingLastShowCopy,
   nextDateLabel,
   otherRegionJump,
   parseBoardRegion,
@@ -20,7 +23,7 @@ import {
   regionHref,
   statusForRegion,
 } from "@/lib/board";
-import type { LastPlayed } from "@/lib/schema";
+import type { LastPlayed, LastUsShow } from "@/lib/schema";
 
 export function generateStaticParams() {
   return ARTISTS.filter(isPubliclyListed).map((artist) => ({ slug: artist.slug }));
@@ -56,23 +59,23 @@ function dateStatus(concert: { onSaleAt: string | null; soldOut: boolean; onSale
   return "Verified";
 }
 
-function LastEuropeanShow({ lastPlayed }: { lastPlayed: LastPlayed }) {
+function LastShow({ show }: { show: LastPlayed | LastUsShow }) {
   return (
     <div className="mt-4 text-sm leading-6 text-muted">
       <p className="font-mono text-ink">
-        {formatDisplayDate(lastPlayed.date)} · {lastPlayed.venue}
+        {formatDisplayDate(show.date)} · {show.venue}
       </p>
       <p>
-        {lastPlayed.city}, {lastPlayed.country}
+        {show.city}, {show.country}
       </p>
-      <p className="mt-2">{lastPlayed.note}</p>
+      <p className="mt-2">{show.note}</p>
       <a
-        href={lastPlayed.sourceUrl}
+        href={show.sourceUrl}
         target="_blank"
         rel="noreferrer"
         className="mt-2 inline-block text-ink underline decoration-[rgba(255,255,255,0.2)] underline-offset-4"
       >
-        {lastPlayed.sourceName}
+        {show.sourceName}
       </a>
     </div>
   );
@@ -97,6 +100,7 @@ export default async function BandPage({
   const next = dates[0];
   const datesTitle = datesSectionTitle(artist.id, status, region);
   const jump = dates.length === 0 ? otherRegionJump(record, region) : null;
+  const lastShow = lastShowForRegion(record, region);
 
   return (
     <main className="mx-auto min-h-screen w-full max-w-4xl px-4 py-8 sm:px-6">
@@ -175,10 +179,10 @@ export default async function BandPage({
                 {jump.label}
               </Link>
             ) : null}
-            {record.lastPlayed ? (
-              <LastEuropeanShow lastPlayed={record.lastPlayed} />
+            {lastShow ? (
+              <LastShow show={lastShow} />
             ) : (
-              <p className="mt-3 text-sm text-muted">No verified European appearance is on file.</p>
+              <p className="mt-3 text-sm text-muted">{missingLastShowCopy(region)}</p>
             )}
             <div className="mt-4 flex flex-wrap gap-3">
               <a href={artist.officialUrls.site} className="font-mono text-[11px] uppercase tracking-[0.14em] text-amber">
@@ -239,16 +243,16 @@ export default async function BandPage({
 
       {dates.length > 0 ? (
         <section className="mt-10">
-          <h2 className="font-display text-2xl text-ink">Last played in Europe</h2>
-          {record.lastPlayed ? (
-            <LastEuropeanShow lastPlayed={record.lastPlayed} />
+          <h2 className="font-display text-2xl text-ink">{lastPlayedHeading(region)}</h2>
+          {lastShow ? (
+            <LastShow show={lastShow} />
           ) : (
-            <p className="mt-3 text-muted">No verified European appearance is on file.</p>
+            <p className="mt-3 text-muted">{missingLastShowCopy(region)}</p>
           )}
         </section>
       ) : null}
 
-      <SignalLog signals={record.signals} />
+      <SignalLog signals={record.signals} region={region} />
 
       <p className="mt-10 text-xs text-[#9A968E]">
         <a

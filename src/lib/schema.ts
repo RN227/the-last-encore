@@ -105,6 +105,17 @@ export const lastPlayedSchema = z.object({
   note: z.string().min(1),
 });
 
+export const lastUsShowSchema = z.object({
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  venue: z.string().min(1),
+  city: z.string().min(1),
+  country: z.string().min(1),
+  countryCode: z.literal("US"),
+  sourceName: z.string().min(1),
+  sourceUrl: z.string().url(),
+  note: z.string().min(1),
+});
+
 export const bandRecordSchema = z.object({
   artistId: z.string().min(1),
   status: statusSchema,
@@ -114,6 +125,7 @@ export const bandRecordSchema = z.object({
   upcoming: z.array(concertSchema),
   upcomingUs: z.array(concertSchema),
   lastPlayed: lastPlayedSchema.nullable(),
+  lastUsShow: lastUsShowSchema,
   signals: z.array(signalSchema),
   nextOnSaleAt: z.string().nullable(),
 });
@@ -131,6 +143,7 @@ export type Citation = z.infer<typeof citationSchema>;
 export type Signal = z.infer<typeof signalSchema>;
 export type Concert = z.infer<typeof concertSchema>;
 export type LastPlayed = z.infer<typeof lastPlayedSchema>;
+export type LastUsShow = z.infer<typeof lastUsShowSchema>;
 export type BandRecord = z.infer<typeof bandRecordSchema>;
 export type BandsFile = z.infer<typeof bandsFileSchema>;
 export type OnboardingStatus = z.infer<typeof onboardingStatusSchema>;

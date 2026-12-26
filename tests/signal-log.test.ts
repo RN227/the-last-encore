@@ -5,6 +5,7 @@ import {
   SIGNAL_LOG_EMPTY,
   signalCountLabel,
   signalLogDefaultOpen,
+  signalLogEmpty,
 } from "../src/lib/signal-log";
 
 describe("signal log disclosure defaults", () => {
@@ -21,6 +22,7 @@ describe("signal log disclosure defaults", () => {
     expect(signalLogDefaultOpen(byId["mark-knopfler"].signals.length)).toBe(true);
     expect(signalCountLabel(0)).toBe("0 signals");
     expect(SIGNAL_LOG_EMPTY).toBe("No corroborated European tour or reunion signals yet.");
+    expect(signalLogEmpty("us")).toBe("No corroborated US tour or reunion signals yet.");
   });
 
   it("keeps the signal log explainer", () => {

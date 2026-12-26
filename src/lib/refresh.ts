@@ -18,13 +18,23 @@ import {
   type BandsintownEvent,
 } from "./dates";
 import { fetchArtistNews } from "./news";
-import { bandsFileSchema, lastPlayedSchema, type BandRecord, type Concert, type LastPlayed, type Signal } from "./schema";
+import {
+  bandsFileSchema,
+  lastPlayedSchema,
+  lastUsShowSchema,
+  type BandRecord,
+  type Concert,
+  type LastPlayed,
+  type LastUsShow,
+  type Signal,
+} from "./schema";
 import { fetchLastEuropeanSetlist } from "./setlistfm";
 import { buildVerdict, deriveStatus } from "./status";
 import { fetchTicketmasterEvents } from "./ticketmaster";
 
 type HistoryFile = {
   lastPlayed: Array<LastPlayed & { artistId: string }>;
+  lastUsShow: Array<LastUsShow & { artistId: string }>;
 };
 
 const HISTORY = historyFile as HistoryFile;
@@ -33,6 +43,23 @@ function lastPlayedFor(artistId: string): LastPlayed | null {
   const row = HISTORY.lastPlayed.find((item) => item.artistId === artistId);
   if (!row) return null;
   return lastPlayedSchema.parse({
+    date: row.date,
+    venue: row.venue,
+    city: row.city,
+    country: row.country,
+    countryCode: row.countryCode,
+    sourceName: row.sourceName,
+    sourceUrl: row.sourceUrl,
+    note: row.note,
+  });
+}
+
+function lastUsShowFor(artistId: string): LastUsShow {
+  const row = HISTORY.lastUsShow.find((item) => item.artistId === artistId);
+  if (!row) {
+    throw new Error(`Missing verified last US show for ${artistId}`);
+  }
+  return lastUsShowSchema.parse({
     date: row.date,
     venue: row.venue,
     city: row.city,
@@ -219,6 +246,7 @@ export async function refreshBoard(options?: {
       upcoming,
       upcomingUs,
       lastPlayed,
+      lastUsShow: lastUsShowFor(artist.id),
       signals,
       nextOnSaleAt,
     });

@@ -674,7 +674,17 @@
           "onSale": false,
           "tourName": "Oasis Live '27"
         }
-      ]
+      ],
+      "lastUsShow": {
+        "date": "2025-09-07",
+        "venue": "Rose Bowl",
+        "city": "Pasadena, CA",
+        "country": "United States",
+        "countryCode": "US",
+        "sourceName": "Oasis official site",
+        "sourceUrl": "https://oasisinet.com/live/",
+        "note": "Verified last US show: Rose Bowl, Pasadena, CA on 7 Sep 2025."
+      }
     },
     {
       "artistId": "robert-plant",
@@ -1014,7 +1024,17 @@
         }
       ],
       "nextOnSaleAt": null,
-      "upcomingUs": []
+      "upcomingUs": [],
+      "lastUsShow": {
+        "date": "2026-10-15",
+        "venue": "Chicago Theatre",
+        "city": "Chicago, IL",
+        "country": "United States",
+        "countryCode": "US",
+        "sourceName": "Setlist.fm",
+        "sourceUrl": "https://www.setlist.fm/setlist/robert-plant-saving-grace-with-suzi-dian/2026/the-chicago-theatre-chicago-il-237560b3.html",
+        "note": "Verified last US show: Chicago Theatre, Chicago, IL on 15 Oct 2026."
+      }
     },
     {
       "artistId": "eric-clapton",
@@ -1284,7 +1304,17 @@
         }
       ],
       "nextOnSaleAt": null,
-      "upcomingUs": []
+      "upcomingUs": [],
+      "lastUsShow": {
+        "date": "2026-09-27",
+        "venue": "Moody Center",
+        "city": "Austin, TX",
+        "country": "United States",
+        "countryCode": "US",
+        "sourceName": "Setlist.fm",
+        "sourceUrl": "https://www.setlist.fm/setlist/eric-clapton/2026/moody-center-austin-tx-7376aaf5.html",
+        "note": "Verified last US show: Moody Center, Austin, TX on 27 Sep 2026."
+      }
     },
     {
       "artistId": "mark-knopfler",
@@ -1311,7 +1341,17 @@
       },
       "signals": [],
       "nextOnSaleAt": null,
-      "upcomingUs": []
+      "upcomingUs": [],
+      "lastUsShow": {
+        "date": "2019-09-25",
+        "venue": "Madison Square Garden",
+        "city": "New York, NY",
+        "country": "United States",
+        "countryCode": "US",
+        "sourceName": "Wikipedia",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Down_the_Road_Wherever_Tour",
+        "note": "Verified last US show: Madison Square Garden, New York, NY on 25 Sep 2019."
+      }
     },
     {
       "artistId": "david-gilmour",
@@ -1338,7 +1378,17 @@
       },
       "signals": [],
       "nextOnSaleAt": null,
-      "upcomingUs": []
+      "upcomingUs": [],
+      "lastUsShow": {
+        "date": "2024-11-10",
+        "venue": "Madison Square Garden",
+        "city": "New York, NY",
+        "country": "United States",
+        "countryCode": "US",
+        "sourceName": "Wikipedia",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Luck_and_Strange_(tour)",
+        "note": "Verified last US show: Madison Square Garden, New York, NY on 10 Nov 2024."
+      }
     },
     {
       "artistId": "roger-waters",
@@ -1382,7 +1432,17 @@
         }
       ],
       "nextOnSaleAt": null,
-      "upcomingUs": []
+      "upcomingUs": [],
+      "lastUsShow": {
+        "date": "2026-11-22",
+        "venue": "Suffolk Theater",
+        "city": "Riverhead, NY",
+        "country": "United States",
+        "countryCode": "US",
+        "sourceName": "Setlist.fm",
+        "sourceUrl": "https://www.setlist.fm/setlist/roger-waters/2026/suffolk-theater-riverhead-ny-637d9e7b.html",
+        "note": "Verified last US show: Suffolk Theater, Riverhead, NY on 22 Nov 2026."
+      }
     },
     {
       "artistId": "metallica",
@@ -1861,7 +1921,17 @@
           "onSale": true,
           "tourName": "M72 World Tour"
         }
-      ]
+      ],
+      "lastUsShow": {
+        "date": "2026-11-21",
+        "venue": "Mohegan Sun Arena",
+        "city": "Uncasville, CT",
+        "country": "United States",
+        "countryCode": "US",
+        "sourceName": "Metallica official tour page",
+        "sourceUrl": "https://www.metallica.com/tour/2026-11-21-uncasville-connecticut.html",
+        "note": "Verified last US show: Mohegan Sun Arena, Uncasville, CT on 21 Nov 2026."
+      }
     },
     {
       "artistId": "guns-n-roses",
@@ -1905,7 +1975,17 @@
         }
       ],
       "nextOnSaleAt": null,
-      "upcomingUs": []
+      "upcomingUs": [],
+      "lastUsShow": {
+        "date": "2026-11-01",
+        "venue": "Hollywood Bowl",
+        "city": "Los Angeles, CA",
+        "country": "United States",
+        "countryCode": "US",
+        "sourceName": "Guns N' Roses official past dates",
+        "sourceUrl": "https://gunsnroses.com/pages/tour-past-dates",
+        "note": "Verified last US show: Hollywood Bowl, Los Angeles, CA on 1 Nov 2026."
+      }
     },
     {
       "artistId": "dire-straits",
@@ -1954,7 +2034,17 @@
         }
       ],
       "nextOnSaleAt": null,
-      "upcomingUs": []
+      "upcomingUs": [],
+      "lastUsShow": {
+        "date": "1992-04-06",
+        "venue": "Veterans Memorial Coliseum",
+        "city": "Portland, OR",
+        "country": "United States",
+        "countryCode": "US",
+        "sourceName": "Wikipedia",
+        "sourceUrl": "https://en.wikipedia.org/wiki/On_Every_Street_Tour",
+        "note": "Verified last US show: Veterans Memorial Coliseum, Portland, OR on 6 Apr 1992."
+      }
     },
     {
       "artistId": "pink-floyd",
@@ -1975,7 +2065,17 @@
       },
       "signals": [],
       "nextOnSaleAt": null,
-      "upcomingUs": []
+      "upcomingUs": [],
+      "lastUsShow": {
+        "date": "1994-07-18",
+        "venue": "Giants Stadium",
+        "city": "East Rutherford, NJ",
+        "country": "United States",
+        "countryCode": "US",
+        "sourceName": "Wikipedia",
+        "sourceUrl": "https://en.wikipedia.org/wiki/The_Division_Bell_Tour",
+        "note": "Verified last US show: Giants Stadium, East Rutherford, NJ on 18 Jul 1994."
+      }
     },
     {
       "artistId": "led-zeppelin",
@@ -2019,7 +2119,17 @@
         }
       ],
       "nextOnSaleAt": null,
-      "upcomingUs": []
+      "upcomingUs": [],
+      "lastUsShow": {
+        "date": "1988-05-14",
+        "venue": "Madison Square Garden",
+        "city": "New York, NY",
+        "country": "United States",
+        "countryCode": "US",
+        "sourceName": "Led Zeppelin official site",
+        "sourceUrl": "https://www.ledzeppelin.com/event/may-14-1988",
+        "note": "Verified last US show: Madison Square Garden, New York, NY on 14 May 1988."
+      }
     }
   ]
 }

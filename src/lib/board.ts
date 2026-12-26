@@ -114,13 +114,39 @@ export function formatDisplayDate(isoDate: string): string {
 }
 
 export function formatLastEuropeanCard(isoDate: string, city: string): string {
+  return formatLastShowCard("europe", isoDate, city);
+}
+
+export function formatLastShowCard(region: BoardRegion, isoDate: string, city: string): string {
   const date = new Date(`${isoDate}T00:00:00Z`);
   const monthYear = new Intl.DateTimeFormat("en-GB", {
     month: "short",
     year: "numeric",
     timeZone: "UTC",
   }).format(date);
-  return `Last EU · ${monthYear}, ${city}`;
+  const label = region === "us" ? "Last US" : "Last EU";
+  return `${label} · ${monthYear}, ${city}`;
+}
+
+export function lastShowForRegion(
+  record: BandRecord,
+  region: BoardRegion,
+): BandRecord["lastPlayed"] | BandRecord["lastUsShow"] {
+  return region === "us" ? record.lastUsShow : record.lastPlayed;
+}
+
+export function lastShowCardLine(record: BandRecord, region: BoardRegion): string {
+  const show = lastShowForRegion(record, region);
+  if (!show) return "Quiet";
+  return formatLastShowCard(region, show.date, show.city);
+}
+
+export function lastPlayedHeading(region: BoardRegion): string {
+  return region === "us" ? "Last played in US" : "Last played in Europe";
+}
+
+export function missingLastShowCopy(region: BoardRegion): string {
+  return region === "us" ? "No verified US appearance is on file." : "No verified European appearance is on file.";
 }
 
 export function upcomingYears(dates: Array<{ date: string }>): string[] {
