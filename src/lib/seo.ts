@@ -8,6 +8,7 @@ import {
   statusForRegion,
   verifiedTourName,
 } from "./board";
+import { sameAsForArtist } from "./entities";
 import { EUROPE_COUNTRY_NAME, type EuropeCountryCode } from "./europe";
 import type { Artist, BandRecord, Concert, Signal } from "./schema";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL, bandUrl } from "./site";
@@ -184,13 +185,19 @@ export function bandFaqItems(artist: Artist, record: BandRecord): FaqItem[] {
   ];
 }
 
-function musicGroupNode(artist: Artist, description: string) {
+function verifiedDateModified(): string {
+  return loadBoard().scannedAt;
+}
+
+function musicGroupNode(artist: Artist, description?: string) {
   return {
     "@type": "MusicGroup",
+    "@id": `${bandUrl(artist.slug)}#musicgroup`,
     name: artist.name,
     url: bandUrl(artist.slug),
+    sameAs: sameAsForArtist(artist.id),
     ...(artist.artwork.squareUrl ? { image: artist.artwork.squareUrl } : {}),
-    description,
+    ...(description ? { description } : {}),
   };
 }
 
@@ -226,6 +233,7 @@ function musicEventNode(artist: Artist, concert: Concert) {
 
 export function homepageJsonLd() {
   const artists = visibleArtists();
+  const dateModified = verifiedDateModified();
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -234,18 +242,16 @@ export function homepageJsonLd() {
         name: SITE_NAME,
         url: SITE_URL,
         description: SITE_DESCRIPTION,
+        dateModified,
       },
       {
         "@type": "ItemList",
         name: `${SITE_NAME} tracked acts`,
+        dateModified,
         itemListElement: artists.map((artist, index) => ({
           "@type": "ListItem",
           position: index + 1,
-          item: {
-            "@type": "MusicGroup",
-            name: artist.name,
-            url: bandUrl(artist.slug),
-          },
+          item: musicGroupNode(artist),
         })),
       },
     ],
@@ -254,6 +260,8 @@ export function homepageJsonLd() {
 
 export function bandPageJsonLd(artist: Artist, record: BandRecord) {
   const description = bandPageDescription(artist, record);
+  const pageUrl = bandUrl(artist.slug);
+  const dateModified = verifiedDateModified();
   const events = [...record.upcoming, ...record.upcomingUs]
     .filter((concert) => concert.date.startsWith("2027-"))
     .map((concert) => musicEventNode(artist, concert));
@@ -262,6 +270,34 @@ export function bandPageJsonLd(artist: Artist, record: BandRecord) {
   return {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": pageUrl,
+        url: pageUrl,
+        name: bandPageTitle(artist, record),
+        description,
+        dateModified,
+        mainEntity: { "@id": `${pageUrl}#musicgroup` },
+        breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: SITE_URL,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: artist.name,
+            item: pageUrl,
+          },
+        ],
+      },
       musicGroupNode(artist, description),
       ...events,
       {
@@ -286,10 +322,14 @@ function bandStatusLine(artist: Artist, record: BandRecord): string {
   }
   const europeBit =
     dates.europe.length === 0
-      ? "no verified EU + UK dates"
+      ? "No verified EU + UK dates"
       : `${dates.europe.length} verified EU + UK ${dateNoun(dates.europe.length)}`;
   const usBit =
-    dates.us.length === 0 ? "no verified US dates" : `${dates.us.length} verified US ${dateNoun(dates.us.length)}`;
+    dates.us.length === 0
+      ? dates.europe.length === 0
+        ? "No verified US dates"
+        : "no verified US dates"
+      : `${dates.us.length} verified US ${dateNoun(dates.us.length)}`;
   return `On tour. ${europeBit} and ${usBit} in 2027.`;
 }
 
