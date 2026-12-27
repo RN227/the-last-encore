@@ -5,6 +5,7 @@ import {
   credibilityBand,
   dedupeConcertsByCanonicalKey,
   isTributeListing,
+  mergeConcertsByDate,
   needsCapacityReview,
   normalizeCity,
   RUMOUR_THRESHOLD,
@@ -113,6 +114,118 @@ describe("4-stage authenticity engine", () => {
     const right = concert({ date: "2027-05-17", city: "Munich", venue: "Olympiahalle" });
     expect(canonicalConcertKey("eric-clapton", left)).toBe(canonicalConcertKey("eric-clapton", right));
     expect(dedupeConcertsByCanonicalKey("eric-clapton", [left, right])).toHaveLength(1);
+  });
+
+  it("merges same-night Ticketmaster and official rows onto curated naming with a Ticketmaster link", () => {
+    const official = concert({
+      date: "2027-09-11",
+      city: "Knebworth",
+      venue: "Knebworth Park",
+      countryCode: "GB",
+      ticketUrl: "https://www.oasisinet.com/",
+      sourceName: "Oasis official site",
+      sourceUrl: "https://www.oasisinet.com/",
+      soldOut: true,
+    });
+    const ticketmaster = concert({
+      date: "2027-09-11",
+      city: "Stevenage",
+      venue: "Knebworth",
+      countryCode: "GB",
+      ticketUrl: "https://www.ticketmaster.com/event/knebworth",
+      sourceName: "Ticketmaster",
+      sourceUrl: "https://www.ticketmaster.com/event/knebworth",
+      soldOut: false,
+      onSale: true,
+      onSaleAt: "2026-09-27T06:00:00Z",
+      tourName: "Oasis Live '27",
+    });
+
+    const merged = mergeConcertsByDate("oasis", [ticketmaster, official]);
+    expect(merged).toHaveLength(1);
+    expect(merged[0]).toMatchObject({
+      date: "2027-09-11",
+      city: "Knebworth",
+      venue: "Knebworth Park",
+      sourceName: "Oasis official site",
+      ticketUrl: "https://www.ticketmaster.com/event/knebworth",
+      soldOut: true,
+      onSale: false,
+      onSaleAt: "2026-09-27T06:00:00Z",
+      tourName: "Oasis Live '27",
+    });
+  });
+
+  it("keeps official sold-out when Ticketmaster reports the same night as on sale", () => {
+    const official = concert({
+      date: "2027-05-21",
+      city: "Glasgow",
+      venue: "Celtic Park",
+      countryCode: "GB",
+      soldOut: true,
+      onSale: false,
+      ticketUrl: "https://www.oasisinet.com/",
+      sourceName: "Oasis official site",
+      sourceUrl: "https://www.oasisinet.com/",
+    });
+    const ticketmaster = concert({
+      date: "2027-05-21",
+      city: "Glasgow",
+      venue: "Celtic Park",
+      countryCode: "GB",
+      soldOut: false,
+      onSale: true,
+      ticketUrl: "https://www.ticketmaster.co.uk/event/celtic",
+      sourceName: "Ticketmaster",
+      sourceUrl: "https://www.ticketmaster.co.uk/event/celtic",
+    });
+
+    const merged = mergeConcertsByDate("oasis", [ticketmaster, official]);
+    expect(merged).toEqual([
+      expect.objectContaining({
+        city: "Glasgow",
+        venue: "Celtic Park",
+        soldOut: true,
+        onSale: false,
+        ticketUrl: "https://www.ticketmaster.co.uk/event/celtic",
+        sourceName: "Oasis official site",
+      }),
+    ]);
+  });
+
+  it("keeps a previously sold-out US night when a later Ticketmaster scan flips to on sale", () => {
+    const previous = concert({
+      date: "2027-01-28",
+      city: "Las Vegas, NV",
+      venue: "Sphere",
+      countryCode: "US",
+      soldOut: true,
+      onSale: false,
+      ticketUrl: "https://www.ticketmaster.com/event/old",
+      sourceName: "Ticketmaster",
+      sourceUrl: "https://www.ticketmaster.com/event/old",
+    });
+    const fresh = concert({
+      date: "2027-01-28",
+      city: "Las Vegas, NV",
+      venue: "Sphere",
+      countryCode: "US",
+      soldOut: false,
+      onSale: true,
+      ticketUrl: "https://www.ticketmaster.com/event/new",
+      sourceName: "Ticketmaster",
+      sourceUrl: "https://www.ticketmaster.com/event/new",
+    });
+
+    const merged = mergeConcertsByDate("metallica", [previous, fresh]);
+    expect(merged).toEqual([
+      expect.objectContaining({
+        venue: "Sphere",
+        soldOut: true,
+        onSale: false,
+        ticketUrl: "https://www.ticketmaster.com/event/new",
+      }),
+    ]);
   });
 
   it("uses a uniform 70/100 rumour threshold and requires corroboration", () => {

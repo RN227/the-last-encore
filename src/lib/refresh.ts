@@ -2,7 +2,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import historyFile from "../../config/history.json";
 import { ARTISTS, assertArtistRegistryIntegrity } from "./artists";
-import { dedupeConcertsByCanonicalKey, isTributeListing } from "./authenticity";
+import { isTributeListing, mergeConcertsByDate } from "./authenticity";
 import {
   applyCorroboration,
   classifySource,
@@ -207,16 +207,22 @@ export async function refreshBoard(options?: {
     const previousUsDates = previousRecord?.upcomingUs ?? [];
     const verifiedDates = officialDates.length > 0 ? officialDates : previousDates;
     const upcoming = upcomingOnly(
-      dedupeConcertsByCanonicalKey(
+      mergeConcertsByDate(
         artist.id,
         [...ticketmasterDates, ...verifiedDates].filter(
           (concert) => !isTributeListing(`${concert.venue} ${artist.name}`, artist),
         ),
       ),
     );
+    const usPool = ticketmasterUsScanned
+      ? [...previousUsDates, ...ticketmasterUsDates]
+      : previousUsDates;
     const upcomingUs = upcomingOnly(
-      (ticketmasterUsScanned ? ticketmasterUsDates : previousUsDates).filter(
-        (concert) => !isTributeListing(`${concert.venue} ${concert.tourName ?? ""} ${artist.name}`, artist),
+      mergeConcertsByDate(
+        artist.id,
+        usPool.filter(
+          (concert) => !isTributeListing(`${concert.venue} ${concert.tourName ?? ""} ${artist.name}`, artist),
+        ),
       ),
     );
 

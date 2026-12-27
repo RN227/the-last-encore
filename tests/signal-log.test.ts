@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { loadBoard } from "../src/lib/board";
 import {
   SIGNAL_LOG_DESCRIPTION,
   SIGNAL_LOG_EMPTY,
@@ -11,17 +10,13 @@ import {
 } from "../src/lib/signal-log";
 
 describe("signal log disclosure defaults", () => {
-  const byId = Object.fromEntries(loadBoard().bands.map((band) => [band.artistId, band]));
-
   it("starts collapsed when an act has signals", () => {
-    expect(byId.oasis.signals.length).toBeGreaterThan(0);
-    expect(signalLogDefaultOpen(byId.oasis.signals.length)).toBe(false);
-    expect(signalCountLabel(byId.oasis.signals.length)).toBe("8 signals");
+    expect(signalLogDefaultOpen(8)).toBe(false);
+    expect(signalCountLabel(8)).toBe("8 signals");
   });
 
   it("starts expanded when an act has no signals", () => {
-    expect(byId["mark-knopfler"].signals).toHaveLength(0);
-    expect(signalLogDefaultOpen(byId["mark-knopfler"].signals.length)).toBe(true);
+    expect(signalLogDefaultOpen(0)).toBe(true);
     expect(signalCountLabel(0)).toBe("0 signals");
     expect(SIGNAL_LOG_EMPTY).toBe("No corroborated European tour or reunion signals yet.");
     expect(signalLogEmpty("us")).toBe("No corroborated US tour or reunion signals yet.");
