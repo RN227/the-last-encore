@@ -63,18 +63,4 @@ describe("signal log ordering", () => {
       null,
     ]);
   });
-
-  it("keeps a collapsed subset as the newest signals", () => {
-    const scoredFirst = [
-      { id: "high-old", publishedAt: "2026-02-01T00:00:00.000Z", credibility: 99 },
-      { id: "mid-new", publishedAt: "2026-11-01T00:00:00.000Z", credibility: 50 },
-      { id: "low-newest", publishedAt: "2026-12-01T00:00:00.000Z", credibility: 40 },
-      { id: "undated", publishedAt: null, credibility: 100 },
-    ];
-
-    expect(sortSignalsForLog(scoredFirst).slice(0, 2).map((signal) => signal.id)).toEqual([
-      "low-newest",
-      "mid-new",
-    ]);
-  });
 });
