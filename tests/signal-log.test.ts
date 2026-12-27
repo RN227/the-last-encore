@@ -3,8 +3,10 @@ import {
   SIGNAL_LOG_DESCRIPTION,
   SIGNAL_LOG_EMPTY,
   signalCountLabel,
+  signalDisplayDate,
   signalLogDefaultOpen,
   signalLogEmpty,
+  sortSignalsForLog,
 } from "../src/lib/signal-log";
 
 describe("signal log disclosure defaults", () => {
@@ -25,5 +27,35 @@ describe("signal log disclosure defaults", () => {
       "Verified press mentions, official hints, and filtered rumour checks from major music outlets. Acts move to Rumour Heating Up only once corroborated signals reach 70/100.",
     );
     expect(signalCountLabel(1)).toBe("1 signal");
+  });
+});
+
+describe("signal log ordering", () => {
+  it("orders by displayed date newest first, score for same-day ties, undated last", () => {
+    const ordered = sortSignalsForLog([
+      { id: "old-high", publishedAt: "2026-01-01T12:00:00.000Z", credibility: 95 },
+      { id: "undated-low", publishedAt: null, credibility: 40 },
+      { id: "new-low", publishedAt: "2026-12-20T08:00:00.000Z", credibility: 60 },
+      { id: "same-day-high", publishedAt: "2026-12-20T18:00:00.000Z", credibility: 90 },
+      { id: "undated-high", publishedAt: null, credibility: 80 },
+      { id: "mid", publishedAt: "2026-06-15T00:00:00.000Z", credibility: 70 },
+    ]);
+
+    expect(ordered.map((signal) => signal.id)).toEqual([
+      "same-day-high",
+      "new-low",
+      "mid",
+      "old-high",
+      "undated-high",
+      "undated-low",
+    ]);
+    expect(ordered.map((signal) => signalDisplayDate(signal.publishedAt))).toEqual([
+      "2026-12-20",
+      "2026-12-20",
+      "2026-06-15",
+      "2026-01-01",
+      null,
+      null,
+    ]);
   });
 });

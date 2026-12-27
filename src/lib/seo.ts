@@ -11,6 +11,7 @@ import {
 import { sameAsForArtist } from "./entities";
 import { EUROPE_COUNTRY_NAME, type EuropeCountryCode } from "./europe";
 import type { Artist, BandRecord, Concert, Signal } from "./schema";
+import { sortSignalsForLog } from "./signal-log";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL, bandUrl } from "./site";
 
 export type FaqItem = {
@@ -430,7 +431,7 @@ export function buildLlmsFullTxt(): string {
     if (record.signals.length === 0) {
       lines.push("No Signal log entries on file.");
     } else {
-      lines.push(...record.signals.map(formatSignalLine));
+      lines.push(...sortSignalsForLog(record.signals).map(formatSignalLine));
     }
     lines.push("");
   }
