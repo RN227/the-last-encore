@@ -1,16 +1,16 @@
 {
-  "scannedAt": "2026-12-27T21:03:53.861Z",
+  "scannedAt": "2026-12-27T21:09:13.480Z",
   "ticketmasterUsed": true,
   "bands": [
     {
       "artistId": "oasis",
       "status": "touring",
-      "verdict": "Verified European dates are on the books. Next: 2027-05-21 · Celtic Park, Glasgow (GB).",
+      "verdict": "Verified European dates are on the books. Next: 2027-05-21 · Celtic Park, Glasgow (GB). The listed run is sold out.",
       "credibility": 100,
       "citations": [
         {
-          "sourceName": "Ticketmaster",
-          "sourceUrl": "https://www.ticketmaster.co.uk/oasis-live-27-glasgow-21-05-2027/event/3500652A88FE1835",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
           "publishedAt": null
         }
       ],
@@ -22,11 +22,11 @@
           "city": "Glasgow",
           "countryCode": "GB",
           "ticketUrl": "https://www.ticketmaster.co.uk/oasis-live-27-glasgow-21-05-2027/event/3500652A88FE1835",
-          "sourceName": "Ticketmaster",
-          "sourceUrl": "https://www.ticketmaster.co.uk/oasis-live-27-glasgow-21-05-2027/event/3500652A88FE1835",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
           "onSaleAt": null,
-          "soldOut": false,
-          "onSale": true,
+          "soldOut": true,
+          "onSale": false,
           "tourName": "Oasis Live '27"
         },
         {
@@ -36,11 +36,11 @@
           "city": "Glasgow",
           "countryCode": "GB",
           "ticketUrl": "https://www.ticketmaster.co.uk/oasis-live-27-glasgow-23-05-2027/event/35006532CAE588E0",
-          "sourceName": "Ticketmaster",
-          "sourceUrl": "https://www.ticketmaster.co.uk/oasis-live-27-glasgow-23-05-2027/event/35006532CAE588E0",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
           "onSaleAt": null,
-          "soldOut": false,
-          "onSale": true,
+          "soldOut": true,
+          "onSale": false,
           "tourName": "Oasis Live '27"
         },
         {
@@ -50,11 +50,11 @@
           "city": "Glasgow",
           "countryCode": "GB",
           "ticketUrl": "https://www.ticketmaster.co.uk/oasis-live-27-glasgow-25-05-2027/event/35006532CB4C8962",
-          "sourceName": "Ticketmaster",
-          "sourceUrl": "https://www.ticketmaster.co.uk/oasis-live-27-glasgow-25-05-2027/event/35006532CB4C8962",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
           "onSaleAt": null,
-          "soldOut": false,
-          "onSale": true,
+          "soldOut": true,
+          "onSale": false,
           "tourName": "Oasis Live '27"
         },
         {
@@ -64,11 +64,11 @@
           "city": "Glasgow",
           "countryCode": "GB",
           "ticketUrl": "https://www.ticketmaster.co.uk/oasis-live-27-glasgow-28-05-2027/event/35006532CB9589E3",
-          "sourceName": "Ticketmaster",
-          "sourceUrl": "https://www.ticketmaster.co.uk/oasis-live-27-glasgow-28-05-2027/event/35006532CB9589E3",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
           "onSaleAt": null,
-          "soldOut": false,
-          "onSale": true,
+          "soldOut": true,
+          "onSale": false,
           "tourName": "Oasis Live '27"
         },
         {
@@ -78,11 +78,11 @@
           "city": "Glasgow",
           "countryCode": "GB",
           "ticketUrl": "https://www.ticketmaster.co.uk/oasis-live-27-glasgow-29-05-2027/event/35006532CD2E8B98",
-          "sourceName": "Ticketmaster",
-          "sourceUrl": "https://www.ticketmaster.co.uk/oasis-live-27-glasgow-29-05-2027/event/35006532CD2E8B98",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
           "onSaleAt": null,
-          "soldOut": false,
-          "onSale": true,
+          "soldOut": true,
+          "onSale": false,
           "tourName": "Oasis Live '27"
         },
         {
@@ -92,11 +92,11 @@
           "city": "Manchester",
           "countryCode": "GB",
           "ticketUrl": "https://www.ticketmaster.co.uk/oasis-live-27-manchester-04-06-2027/event/3E00652AF20160D6",
-          "sourceName": "Ticketmaster",
-          "sourceUrl": "https://www.ticketmaster.co.uk/oasis-live-27-manchester-04-06-2027/event/3E00652AF20160D6",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
           "onSaleAt": null,
-          "soldOut": false,
-          "onSale": true,
+          "soldOut": true,
+          "onSale": false,
           "tourName": "Oasis Live '27"
         },
         {
@@ -106,11 +106,11 @@
           "city": "Manchester",
           "countryCode": "GB",
           "ticketUrl": "https://www.ticketmaster.co.uk/oasis-live-27-manchester-06-06-2027/event/3E00652AF7E66404",
-          "sourceName": "Ticketmaster",
-          "sourceUrl": "https://www.ticketmaster.co.uk/oasis-live-27-manchester-06-06-2027/event/3E00652AF7E66404",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
           "onSaleAt": null,
-          "soldOut": false,
-          "onSale": true,
+          "soldOut": true,
+          "onSale": false,
           "tourName": "Oasis Live '27"
         },
         {
@@ -120,11 +120,11 @@
           "city": "Manchester",
           "countryCode": "GB",
           "ticketUrl": "https://www.ticketmaster.co.uk/oasis-live-27-manchester-08-06-2027/event/3E00652AFA37656D",
-          "sourceName": "Ticketmaster",
-          "sourceUrl": "https://www.ticketmaster.co.uk/oasis-live-27-manchester-08-06-2027/event/3E00652AFA37656D",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
           "onSaleAt": null,
-          "soldOut": false,
-          "onSale": true,
+          "soldOut": true,
+          "onSale": false,
           "tourName": "Oasis Live '27"
         },
         {
@@ -134,11 +134,11 @@
           "city": "Manchester",
           "countryCode": "GB",
           "ticketUrl": "https://www.ticketmaster.co.uk/oasis-live-27-manchester-11-06-2027/event/3E00652AFD3A6770",
-          "sourceName": "Ticketmaster",
-          "sourceUrl": "https://www.ticketmaster.co.uk/oasis-live-27-manchester-11-06-2027/event/3E00652AFD3A6770",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
           "onSaleAt": null,
-          "soldOut": false,
-          "onSale": true,
+          "soldOut": true,
+          "onSale": false,
           "tourName": "Oasis Live '27"
         },
         {
@@ -148,11 +148,11 @@
           "city": "Manchester",
           "countryCode": "GB",
           "ticketUrl": "https://www.ticketmaster.co.uk/oasis-live-27-manchester-12-06-2027/event/3E00652AFEBB6866",
-          "sourceName": "Ticketmaster",
-          "sourceUrl": "https://www.ticketmaster.co.uk/oasis-live-27-manchester-12-06-2027/event/3E00652AFEBB6866",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
           "onSaleAt": null,
-          "soldOut": false,
-          "onSale": true,
+          "soldOut": true,
+          "onSale": false,
           "tourName": "Oasis Live '27"
         },
         {
@@ -162,11 +162,11 @@
           "city": "Manchester",
           "countryCode": "GB",
           "ticketUrl": "https://www.ticketmaster.co.uk/oasis-live-27-manchester-15-06-2027/event/3E00652A9A5C2B58",
-          "sourceName": "Ticketmaster",
-          "sourceUrl": "https://www.ticketmaster.co.uk/oasis-live-27-manchester-15-06-2027/event/3E00652A9A5C2B58",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
           "onSaleAt": null,
-          "soldOut": false,
-          "onSale": true,
+          "soldOut": true,
+          "onSale": false,
           "tourName": "Oasis Live '27"
         },
         {
@@ -176,11 +176,11 @@
           "city": "Manchester",
           "countryCode": "GB",
           "ticketUrl": "https://www.ticketmaster.co.uk/oasis-live-27-manchester-18-06-2027/event/3E00652AC11C4260",
-          "sourceName": "Ticketmaster",
-          "sourceUrl": "https://www.ticketmaster.co.uk/oasis-live-27-manchester-18-06-2027/event/3E00652AC11C4260",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
           "onSaleAt": null,
-          "soldOut": false,
-          "onSale": true,
+          "soldOut": true,
+          "onSale": false,
           "tourName": "Oasis Live '27"
         },
         {
@@ -190,11 +190,11 @@
           "city": "Manchester",
           "countryCode": "GB",
           "ticketUrl": "https://www.ticketmaster.co.uk/oasis-live-27-manchester-19-06-2027/event/3E00652AE186559F",
-          "sourceName": "Ticketmaster",
-          "sourceUrl": "https://www.ticketmaster.co.uk/oasis-live-27-manchester-19-06-2027/event/3E00652AE186559F",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
           "onSaleAt": null,
-          "soldOut": false,
-          "onSale": true,
+          "soldOut": true,
+          "onSale": false,
           "tourName": "Oasis Live '27"
         },
         {
@@ -204,11 +204,11 @@
           "city": "Manchester",
           "countryCode": "GB",
           "ticketUrl": "https://www.ticketmaster.co.uk/oasis-live-27-manchester-22-06-2027/event/3E00652AE49757CC",
-          "sourceName": "Ticketmaster",
-          "sourceUrl": "https://www.ticketmaster.co.uk/oasis-live-27-manchester-22-06-2027/event/3E00652AE49757CC",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
           "onSaleAt": null,
-          "soldOut": false,
-          "onSale": true,
+          "soldOut": true,
+          "onSale": false,
           "tourName": "Oasis Live '27"
         },
         {
@@ -218,11 +218,11 @@
           "city": "Manchester",
           "countryCode": "GB",
           "ticketUrl": "https://www.ticketmaster.co.uk/oasis-live-27-manchester-25-06-2027/event/3E00652AE6835929",
-          "sourceName": "Ticketmaster",
-          "sourceUrl": "https://www.ticketmaster.co.uk/oasis-live-27-manchester-25-06-2027/event/3E00652AE6835929",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
           "onSaleAt": null,
-          "soldOut": false,
-          "onSale": true,
+          "soldOut": true,
+          "onSale": false,
           "tourName": "Oasis Live '27"
         },
         {
@@ -232,11 +232,11 @@
           "city": "Manchester",
           "countryCode": "GB",
           "ticketUrl": "https://www.ticketmaster.co.uk/oasis-live-27-manchester-26-06-2027/event/3E00652AEA965BC1",
-          "sourceName": "Ticketmaster",
-          "sourceUrl": "https://www.ticketmaster.co.uk/oasis-live-27-manchester-26-06-2027/event/3E00652AEA965BC1",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
           "onSaleAt": null,
-          "soldOut": false,
-          "onSale": true,
+          "soldOut": true,
+          "onSale": false,
           "tourName": "Oasis Live '27"
         },
         {
@@ -246,11 +246,11 @@
           "city": "Munich",
           "countryCode": "DE",
           "ticketUrl": "https://www.ticketmaster.de/event/oasis-live-27-tickets/1385439776?language=en-us",
-          "sourceName": "Ticketmaster",
-          "sourceUrl": "https://www.ticketmaster.de/event/oasis-live-27-tickets/1385439776?language=en-us",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
           "onSaleAt": "2026-09-27T10:00:00Z",
-          "soldOut": false,
-          "onSale": true,
+          "soldOut": true,
+          "onSale": false,
           "tourName": "Oasis Live '27"
         },
         {
@@ -260,11 +260,11 @@
           "city": "Munich",
           "countryCode": "DE",
           "ticketUrl": "https://www.ticketmaster.de/event/oasis-live-27-tickets/2020208474?language=en-us",
-          "sourceName": "Ticketmaster",
-          "sourceUrl": "https://www.ticketmaster.de/event/oasis-live-27-tickets/2020208474?language=en-us",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
           "onSaleAt": "2026-09-27T10:00:00Z",
-          "soldOut": false,
-          "onSale": true,
+          "soldOut": true,
+          "onSale": false,
           "tourName": "Oasis Live '27"
         },
         {
@@ -274,39 +274,39 @@
           "city": "Munich",
           "countryCode": "DE",
           "ticketUrl": "https://www.ticketmaster.de/event/oasis-live-27-tickets/1108119575?language=en-us",
-          "sourceName": "Ticketmaster",
-          "sourceUrl": "https://www.ticketmaster.de/event/oasis-live-27-tickets/1108119575?language=en-us",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
           "onSaleAt": "2026-09-27T10:00:00Z",
-          "soldOut": false,
-          "onSale": true,
+          "soldOut": true,
+          "onSale": false,
           "tourName": "Oasis Live '27"
         },
         {
           "id": "oasis-2027-07-10-barcelona",
           "date": "2027-07-10",
-          "venue": "Estadi Olímpic Lluis Companys",
+          "venue": "Estadi Olímpic Lluís Companys",
           "city": "Barcelona",
           "countryCode": "ES",
           "ticketUrl": "https://www.ticketmaster.es/event/oasis-live-27-tickets/471692885?language=en-us",
-          "sourceName": "Ticketmaster",
-          "sourceUrl": "https://www.ticketmaster.es/event/oasis-live-27-tickets/471692885?language=en-us",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
           "onSaleAt": "2026-09-27T10:00:00Z",
-          "soldOut": false,
-          "onSale": true,
+          "soldOut": true,
+          "onSale": false,
           "tourName": "Oasis Live '27"
         },
         {
           "id": "oasis-2027-07-11-barcelona",
           "date": "2027-07-11",
-          "venue": "Estadi Olímpic Lluis Companys",
+          "venue": "Estadi Olímpic Lluís Companys",
           "city": "Barcelona",
           "countryCode": "ES",
           "ticketUrl": "https://www.ticketmaster.es/event/oasis-live-27-tickets/78105577?language=en-us",
-          "sourceName": "Ticketmaster",
-          "sourceUrl": "https://www.ticketmaster.es/event/oasis-live-27-tickets/78105577?language=en-us",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
           "onSaleAt": "2026-09-27T10:00:00Z",
-          "soldOut": false,
-          "onSale": true,
+          "soldOut": true,
+          "onSale": false,
           "tourName": "Oasis Live '27"
         },
         {
@@ -316,8 +316,8 @@
           "city": "Amsterdam",
           "countryCode": "NL",
           "ticketUrl": "https://www.ticketmaster.nl/event/oasis-live-27-tickets/1783021418?language=en-us",
-          "sourceName": "Ticketmaster",
-          "sourceUrl": "https://www.ticketmaster.nl/event/oasis-live-27-tickets/1783021418?language=en-us",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
           "onSaleAt": "2026-09-27T06:00:00Z",
           "soldOut": true,
           "onSale": false,
@@ -330,8 +330,8 @@
           "city": "Amsterdam",
           "countryCode": "NL",
           "ticketUrl": "https://www.ticketmaster.nl/event/oasis-live-27-tickets/443952484?language=en-us",
-          "sourceName": "Ticketmaster",
-          "sourceUrl": "https://www.ticketmaster.nl/event/oasis-live-27-tickets/443952484?language=en-us",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
           "onSaleAt": "2026-09-27T06:00:00Z",
           "soldOut": true,
           "onSale": false,
@@ -347,7 +347,8 @@
           "sourceName": "Oasis official site",
           "sourceUrl": "https://www.oasisinet.com/",
           "onSaleAt": null,
-          "soldOut": true
+          "soldOut": true,
+          "onSale": false
         },
         {
           "id": "oasis-2027-07-23-paris",
@@ -359,7 +360,8 @@
           "sourceName": "Oasis official site",
           "sourceUrl": "https://www.oasisinet.com/",
           "onSaleAt": null,
-          "soldOut": true
+          "soldOut": true,
+          "onSale": false
         },
         {
           "id": "oasis-2027-07-26-rome",
@@ -371,7 +373,8 @@
           "sourceName": "Oasis official site",
           "sourceUrl": "https://www.oasisinet.com/",
           "onSaleAt": null,
-          "soldOut": true
+          "soldOut": true,
+          "onSale": false
         },
         {
           "id": "oasis-2027-07-29-rome",
@@ -383,7 +386,8 @@
           "sourceName": "Oasis official site",
           "sourceUrl": "https://www.oasisinet.com/",
           "onSaleAt": null,
-          "soldOut": true
+          "soldOut": true,
+          "onSale": false
         },
         {
           "id": "oasis-2027-07-30-rome",
@@ -395,21 +399,8 @@
           "sourceName": "Oasis official site",
           "sourceUrl": "https://www.oasisinet.com/",
           "onSaleAt": null,
-          "soldOut": true
-        },
-        {
-          "id": "oasis-2027-09-04-co-meath",
-          "date": "2027-09-04",
-          "venue": "SLANE CASTLE",
-          "city": "Co. Meath",
-          "countryCode": "IE",
-          "ticketUrl": "https://www.ticketmaster.ie/oasis-live-27-co-meath-04-09-2027/event/1800652BEA5AE351",
-          "sourceName": "Ticketmaster",
-          "sourceUrl": "https://www.ticketmaster.ie/oasis-live-27-co-meath-04-09-2027/event/1800652BEA5AE351",
-          "onSaleAt": null,
-          "soldOut": false,
-          "onSale": true,
-          "tourName": "Oasis Live '27"
+          "soldOut": true,
+          "onSale": false
         },
         {
           "id": "oasis-2027-09-04-slane",
@@ -417,24 +408,12 @@
           "venue": "Slane Castle",
           "city": "Slane",
           "countryCode": "IE",
-          "ticketUrl": "https://www.oasisinet.com/",
+          "ticketUrl": "https://www.ticketmaster.ie/oasis-live-27-co-meath-04-09-2027/event/1800652BEA5AE351",
           "sourceName": "Oasis official site",
           "sourceUrl": "https://www.oasisinet.com/",
           "onSaleAt": null,
-          "soldOut": true
-        },
-        {
-          "id": "oasis-2027-09-05-co-meath",
-          "date": "2027-09-05",
-          "venue": "SLANE CASTLE",
-          "city": "Co. Meath",
-          "countryCode": "IE",
-          "ticketUrl": "https://www.ticketmaster.ie/oasis-live-27-co-meath-05-09-2027/event/1800652BEA5DE355",
-          "sourceName": "Ticketmaster",
-          "sourceUrl": "https://www.ticketmaster.ie/oasis-live-27-co-meath-05-09-2027/event/1800652BEA5DE355",
-          "onSaleAt": null,
-          "soldOut": false,
-          "onSale": true,
+          "soldOut": true,
+          "onSale": false,
           "tourName": "Oasis Live '27"
         },
         {
@@ -443,11 +422,13 @@
           "venue": "Slane Castle",
           "city": "Slane",
           "countryCode": "IE",
-          "ticketUrl": "https://www.oasisinet.com/",
+          "ticketUrl": "https://www.ticketmaster.ie/oasis-live-27-co-meath-05-09-2027/event/1800652BEA5DE355",
           "sourceName": "Oasis official site",
           "sourceUrl": "https://www.oasisinet.com/",
           "onSaleAt": null,
-          "soldOut": true
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Oasis Live '27"
         },
         {
           "id": "oasis-2027-09-11-knebworth",
@@ -455,24 +436,12 @@
           "venue": "Knebworth Park",
           "city": "Knebworth",
           "countryCode": "GB",
-          "ticketUrl": "https://www.oasisinet.com/",
+          "ticketUrl": "https://www.ticketmaster.co.uk/oasis-live-27-stevenage-11-09-2027/event/3700652AD4AB9482",
           "sourceName": "Oasis official site",
           "sourceUrl": "https://www.oasisinet.com/",
           "onSaleAt": null,
-          "soldOut": true
-        },
-        {
-          "id": "oasis-2027-09-11-stevenage",
-          "date": "2027-09-11",
-          "venue": "Knebworth",
-          "city": "Stevenage",
-          "countryCode": "GB",
-          "ticketUrl": "https://www.ticketmaster.co.uk/oasis-live-27-stevenage-11-09-2027/event/3700652AD4AB9482",
-          "sourceName": "Ticketmaster",
-          "sourceUrl": "https://www.ticketmaster.co.uk/oasis-live-27-stevenage-11-09-2027/event/3700652AD4AB9482",
-          "onSaleAt": null,
-          "soldOut": false,
-          "onSale": true,
+          "soldOut": true,
+          "onSale": false,
           "tourName": "Oasis Live '27"
         },
         {
@@ -481,24 +450,12 @@
           "venue": "Knebworth Park",
           "city": "Knebworth",
           "countryCode": "GB",
-          "ticketUrl": "https://www.oasisinet.com/",
+          "ticketUrl": "https://www.ticketmaster.co.uk/oasis-live-27-stevenage-12-09-2027/event/3700652BDEBB9123",
           "sourceName": "Oasis official site",
           "sourceUrl": "https://www.oasisinet.com/",
           "onSaleAt": null,
-          "soldOut": true
-        },
-        {
-          "id": "oasis-2027-09-12-stevenage",
-          "date": "2027-09-12",
-          "venue": "Knebworth",
-          "city": "Stevenage",
-          "countryCode": "GB",
-          "ticketUrl": "https://www.ticketmaster.co.uk/oasis-live-27-stevenage-12-09-2027/event/3700652BDEBB9123",
-          "sourceName": "Ticketmaster",
-          "sourceUrl": "https://www.ticketmaster.co.uk/oasis-live-27-stevenage-12-09-2027/event/3700652BDEBB9123",
-          "onSaleAt": null,
-          "soldOut": false,
-          "onSale": true,
+          "soldOut": true,
+          "onSale": false,
           "tourName": "Oasis Live '27"
         },
         {
@@ -507,24 +464,12 @@
           "venue": "Knebworth Park",
           "city": "Knebworth",
           "countryCode": "GB",
-          "ticketUrl": "https://www.oasisinet.com/",
+          "ticketUrl": "https://www.ticketmaster.co.uk/oasis-live-27-stevenage-18-09-2027/event/3700652BE39A9559",
           "sourceName": "Oasis official site",
           "sourceUrl": "https://www.oasisinet.com/",
           "onSaleAt": null,
-          "soldOut": true
-        },
-        {
-          "id": "oasis-2027-09-18-stevenage",
-          "date": "2027-09-18",
-          "venue": "Knebworth",
-          "city": "Stevenage",
-          "countryCode": "GB",
-          "ticketUrl": "https://www.ticketmaster.co.uk/oasis-live-27-stevenage-18-09-2027/event/3700652BE39A9559",
-          "sourceName": "Ticketmaster",
-          "sourceUrl": "https://www.ticketmaster.co.uk/oasis-live-27-stevenage-18-09-2027/event/3700652BE39A9559",
-          "onSaleAt": null,
-          "soldOut": false,
-          "onSale": true,
+          "soldOut": true,
+          "onSale": false,
           "tourName": "Oasis Live '27"
         },
         {
@@ -533,24 +478,12 @@
           "venue": "Knebworth Park",
           "city": "Knebworth",
           "countryCode": "GB",
-          "ticketUrl": "https://www.oasisinet.com/",
+          "ticketUrl": "https://www.ticketmaster.co.uk/oasis-live-27-stevenage-19-09-2027/event/3700652BE7A399A4",
           "sourceName": "Oasis official site",
           "sourceUrl": "https://www.oasisinet.com/",
           "onSaleAt": null,
-          "soldOut": true
-        },
-        {
-          "id": "oasis-2027-09-19-stevenage",
-          "date": "2027-09-19",
-          "venue": "Knebworth",
-          "city": "Stevenage",
-          "countryCode": "GB",
-          "ticketUrl": "https://www.ticketmaster.co.uk/oasis-live-27-stevenage-19-09-2027/event/3700652BE7A399A4",
-          "sourceName": "Ticketmaster",
-          "sourceUrl": "https://www.ticketmaster.co.uk/oasis-live-27-stevenage-19-09-2027/event/3700652BE7A399A4",
-          "onSaleAt": null,
-          "soldOut": false,
-          "onSale": true,
+          "soldOut": true,
+          "onSale": false,
           "tourName": "Oasis Live '27"
         },
         {
@@ -559,24 +492,12 @@
           "venue": "Knebworth Park",
           "city": "Knebworth",
           "countryCode": "GB",
-          "ticketUrl": "https://www.oasisinet.com/",
+          "ticketUrl": "https://www.ticketmaster.co.uk/oasis-live-27-stevenage-25-09-2027/event/3700652BF34AA653",
           "sourceName": "Oasis official site",
           "sourceUrl": "https://www.oasisinet.com/",
           "onSaleAt": null,
-          "soldOut": true
-        },
-        {
-          "id": "oasis-2027-09-25-stevenage",
-          "date": "2027-09-25",
-          "venue": "Knebworth",
-          "city": "Stevenage",
-          "countryCode": "GB",
-          "ticketUrl": "https://www.ticketmaster.co.uk/oasis-live-27-stevenage-25-09-2027/event/3700652BF34AA653",
-          "sourceName": "Ticketmaster",
-          "sourceUrl": "https://www.ticketmaster.co.uk/oasis-live-27-stevenage-25-09-2027/event/3700652BF34AA653",
-          "onSaleAt": null,
-          "soldOut": false,
-          "onSale": true,
+          "soldOut": true,
+          "onSale": false,
           "tourName": "Oasis Live '27"
         },
         {
@@ -585,24 +506,12 @@
           "venue": "Knebworth Park",
           "city": "Knebworth",
           "countryCode": "GB",
-          "ticketUrl": "https://www.oasisinet.com/",
+          "ticketUrl": "https://www.ticketmaster.co.uk/oasis-live-27-stevenage-26-09-2027/event/3700652BF829AD09",
           "sourceName": "Oasis official site",
           "sourceUrl": "https://www.oasisinet.com/",
           "onSaleAt": null,
-          "soldOut": true
-        },
-        {
-          "id": "oasis-2027-09-26-stevenage",
-          "date": "2027-09-26",
-          "venue": "Knebworth",
-          "city": "Stevenage",
-          "countryCode": "GB",
-          "ticketUrl": "https://www.ticketmaster.co.uk/oasis-live-27-stevenage-26-09-2027/event/3700652BF829AD09",
-          "sourceName": "Ticketmaster",
-          "sourceUrl": "https://www.ticketmaster.co.uk/oasis-live-27-stevenage-26-09-2027/event/3700652BF829AD09",
-          "onSaleAt": null,
-          "soldOut": false,
-          "onSale": true,
+          "soldOut": true,
+          "onSale": false,
           "tourName": "Oasis Live '27"
         }
       ],
@@ -617,8 +526,8 @@
           "sourceName": "Ticketmaster",
           "sourceUrl": "https://www.ticketmaster.com/oasis-live-27-foxborough-massachusetts-08-10-2027/event/01006529BCAA6867",
           "onSaleAt": null,
-          "soldOut": false,
-          "onSale": true,
+          "soldOut": true,
+          "onSale": false,
           "tourName": "Oasis Live '27"
         },
         {
@@ -631,8 +540,8 @@
           "sourceName": "Ticketmaster",
           "sourceUrl": "https://www.ticketmaster.com/oasis-live-27-foxborough-massachusetts-08-13-2027/event/01006535A431B940",
           "onSaleAt": null,
-          "soldOut": false,
-          "onSale": true,
+          "soldOut": true,
+          "onSale": false,
           "tourName": "Oasis Live '27"
         },
         {
@@ -645,8 +554,8 @@
           "sourceName": "Ticketmaster",
           "sourceUrl": "https://www.ticketmaster.com/oasis-live-27-foxborough-massachusetts-08-14-2027/event/01006535A441B96C",
           "onSaleAt": null,
-          "soldOut": false,
-          "onSale": true,
+          "soldOut": true,
+          "onSale": false,
           "tourName": "Oasis Live '27"
         },
         {
@@ -659,8 +568,8 @@
           "sourceName": "Ticketmaster",
           "sourceUrl": "https://www.ticketmaster.com/oasis-live-27-las-vegas-nevada-08-20-2027/event/170065119F2C9700",
           "onSaleAt": null,
-          "soldOut": false,
-          "onSale": true,
+          "soldOut": true,
+          "onSale": false,
           "tourName": "Oasis Live '27"
         },
         {
@@ -673,8 +582,8 @@
           "sourceName": "Ticketmaster",
           "sourceUrl": "https://www.ticketmaster.com/oasis-live-27-las-vegas-nevada-08-21-2027/event/170065119F309702",
           "onSaleAt": null,
-          "soldOut": false,
-          "onSale": true,
+          "soldOut": true,
+          "onSale": false,
           "tourName": "Oasis Live '27"
         },
         {
@@ -687,8 +596,8 @@
           "sourceName": "Ticketmaster",
           "sourceUrl": "https://www.ticketmaster.com/oasis-live-27-las-vegas-nevada-08-24-2027/event/170065119F359706",
           "onSaleAt": null,
-          "soldOut": false,
-          "onSale": true,
+          "soldOut": true,
+          "onSale": false,
           "tourName": "Oasis Live '27"
         }
       ],
@@ -847,12 +756,12 @@
     {
       "artistId": "robert-plant",
       "status": "touring",
-      "verdict": "Verified European dates are on the books. Next: 2027-06-19 · Hampton Court, London (GB).",
+      "verdict": "Verified European dates are on the books. Next: 2027-06-19 · Hampton Court Palace, London (GB).",
       "credibility": 98,
       "citations": [
         {
-          "sourceName": "Ticketmaster",
-          "sourceUrl": "https://www.ticketmaster.co.uk/robert-plant-with-saving-grace-and-london-19-06-2027/event/1F00655FB36F4A95",
+          "sourceName": "Pollstar News",
+          "sourceUrl": "https://news.pollstar.com/2026/11/16/robert-plant-expands-2027-tour-with-saving-grace/",
           "publishedAt": null
         }
       ],
@@ -860,28 +769,16 @@
         {
           "id": "robert-plant-2027-06-19-london",
           "date": "2027-06-19",
-          "venue": "Hampton Court",
+          "venue": "Hampton Court Palace",
           "city": "London",
           "countryCode": "GB",
           "ticketUrl": "https://www.ticketmaster.co.uk/robert-plant-with-saving-grace-and-london-19-06-2027/event/1F00655FB36F4A95",
-          "sourceName": "Ticketmaster",
-          "sourceUrl": "https://www.ticketmaster.co.uk/robert-plant-with-saving-grace-and-london-19-06-2027/event/1F00655FB36F4A95",
+          "sourceName": "Pollstar News",
+          "sourceUrl": "https://news.pollstar.com/2026/11/16/robert-plant-expands-2027-tour-with-saving-grace/",
           "onSaleAt": "2026-11-06T10:00:00Z",
           "soldOut": false,
           "onSale": true,
           "tourName": "Robert Plant with Saving Grace and Suzi Dian"
-        },
-        {
-          "id": "robert-plant-2027-06-19-london",
-          "date": "2027-06-19",
-          "venue": "Hampton Court Palace",
-          "city": "London",
-          "countryCode": "GB",
-          "ticketUrl": "https://www.robertplant.com/",
-          "sourceName": "Pollstar News",
-          "sourceUrl": "https://news.pollstar.com/2026/11/16/robert-plant-expands-2027-tour-with-saving-grace/",
-          "onSaleAt": null,
-          "soldOut": false
         },
         {
           "id": "robert-plant-2027-06-21-birmingham",
@@ -893,7 +790,8 @@
           "sourceName": "Pollstar News",
           "sourceUrl": "https://news.pollstar.com/2026/11/16/robert-plant-expands-2027-tour-with-saving-grace/",
           "onSaleAt": null,
-          "soldOut": false
+          "soldOut": false,
+          "onSale": false
         },
         {
           "id": "robert-plant-2027-06-22-bristol",
@@ -905,7 +803,8 @@
           "sourceName": "Pollstar News",
           "sourceUrl": "https://news.pollstar.com/2026/11/16/robert-plant-expands-2027-tour-with-saving-grace/",
           "onSaleAt": null,
-          "soldOut": false
+          "soldOut": false,
+          "onSale": false
         },
         {
           "id": "robert-plant-2027-06-24-lincoln",
@@ -914,8 +813,8 @@
           "city": "Lincoln",
           "countryCode": "GB",
           "ticketUrl": "https://www.ticketmaster.co.uk/robert-plant-upgrade-only-lincoln-24-06-2027/event/1F006589A2C025CB",
-          "sourceName": "Ticketmaster",
-          "sourceUrl": "https://www.ticketmaster.co.uk/robert-plant-upgrade-only-lincoln-24-06-2027/event/1F006589A2C025CB",
+          "sourceName": "Pollstar News",
+          "sourceUrl": "https://news.pollstar.com/2026/11/16/robert-plant-expands-2027-tour-with-saving-grace/",
           "onSaleAt": "2026-12-10T00:00:00Z",
           "soldOut": false,
           "onSale": true,
@@ -924,28 +823,16 @@
         {
           "id": "robert-plant-2027-06-26-scarborough",
           "date": "2027-06-26",
-          "venue": "Scarborough Open Air Theatre",
+          "venue": "Open Air Theatre",
           "city": "Scarborough",
           "countryCode": "GB",
           "ticketUrl": "https://www.ticketmaster.co.uk/robert-plant-with-saving-grace-and-scarborough-26-06-2027/event/35006547E48BA291",
-          "sourceName": "Ticketmaster",
-          "sourceUrl": "https://www.ticketmaster.co.uk/robert-plant-with-saving-grace-and-scarborough-26-06-2027/event/35006547E48BA291",
+          "sourceName": "Pollstar News",
+          "sourceUrl": "https://news.pollstar.com/2026/11/16/robert-plant-expands-2027-tour-with-saving-grace/",
           "onSaleAt": "2026-11-06T10:00:00Z",
           "soldOut": false,
           "onSale": true,
           "tourName": "Robert Plant with Saving Grace and Suzi Dian: Root and Branch"
-        },
-        {
-          "id": "robert-plant-2027-06-26-scarborough",
-          "date": "2027-06-26",
-          "venue": "Open Air Theatre",
-          "city": "Scarborough",
-          "countryCode": "GB",
-          "ticketUrl": "https://www.robertplant.com/",
-          "sourceName": "Pollstar News",
-          "sourceUrl": "https://news.pollstar.com/2026/11/16/robert-plant-expands-2027-tour-with-saving-grace/",
-          "onSaleAt": null,
-          "soldOut": false
         },
         {
           "id": "robert-plant-2027-06-27-halifax",
@@ -954,8 +841,8 @@
           "city": "Halifax",
           "countryCode": "GB",
           "ticketUrl": "https://www.ticketmaster.co.uk/robert-plant-with-saving-grace-and-halifax-27-06-2027/event/35006548A0AE3FE6",
-          "sourceName": "Ticketmaster",
-          "sourceUrl": "https://www.ticketmaster.co.uk/robert-plant-with-saving-grace-and-halifax-27-06-2027/event/35006548A0AE3FE6",
+          "sourceName": "Pollstar News",
+          "sourceUrl": "https://news.pollstar.com/2026/11/16/robert-plant-expands-2027-tour-with-saving-grace/",
           "onSaleAt": "2026-11-06T10:00:00Z",
           "soldOut": false,
           "onSale": true,
@@ -968,8 +855,8 @@
           "city": "Dublin",
           "countryCode": "IE",
           "ticketUrl": "https://www.ticketmaster.ie/robert-plant-dublin-29-06-2027/event/1800654E7D3D1D06",
-          "sourceName": "Ticketmaster",
-          "sourceUrl": "https://www.ticketmaster.ie/robert-plant-dublin-29-06-2027/event/1800654E7D3D1D06",
+          "sourceName": "Pollstar News",
+          "sourceUrl": "https://news.pollstar.com/2026/11/16/robert-plant-expands-2027-tour-with-saving-grace/",
           "onSaleAt": "2026-11-06T10:00:00Z",
           "soldOut": false,
           "onSale": true,
@@ -985,7 +872,8 @@
           "sourceName": "Pollstar News",
           "sourceUrl": "https://news.pollstar.com/2026/11/16/robert-plant-expands-2027-tour-with-saving-grace/",
           "onSaleAt": null,
-          "soldOut": false
+          "soldOut": false,
+          "onSale": false
         },
         {
           "id": "robert-plant-2027-07-13-uppsala",
@@ -997,7 +885,8 @@
           "sourceName": "Pollstar News",
           "sourceUrl": "https://news.pollstar.com/2026/11/16/robert-plant-expands-2027-tour-with-saving-grace/",
           "onSaleAt": null,
-          "soldOut": false
+          "soldOut": false,
+          "onSale": false
         },
         {
           "id": "robert-plant-2027-07-15-pori",
@@ -1009,7 +898,8 @@
           "sourceName": "Pollstar News",
           "sourceUrl": "https://news.pollstar.com/2026/11/16/robert-plant-expands-2027-tour-with-saving-grace/",
           "onSaleAt": null,
-          "soldOut": false
+          "soldOut": false,
+          "onSale": false
         },
         {
           "id": "robert-plant-2027-07-17-sigulda",
@@ -1021,7 +911,8 @@
           "sourceName": "Pollstar News",
           "sourceUrl": "https://news.pollstar.com/2026/11/16/robert-plant-expands-2027-tour-with-saving-grace/",
           "onSaleAt": null,
-          "soldOut": false
+          "soldOut": false,
+          "onSale": false
         },
         {
           "id": "robert-plant-2027-07-19-munich",
@@ -1033,7 +924,8 @@
           "sourceName": "Pollstar News",
           "sourceUrl": "https://news.pollstar.com/2026/11/16/robert-plant-expands-2027-tour-with-saving-grace/",
           "onSaleAt": null,
-          "soldOut": false
+          "soldOut": false,
+          "onSale": false
         },
         {
           "id": "robert-plant-2027-07-20-sankt-margarethen-im-burgenland",
@@ -1045,7 +937,8 @@
           "sourceName": "Pollstar News",
           "sourceUrl": "https://news.pollstar.com/2026/11/16/robert-plant-expands-2027-tour-with-saving-grace/",
           "onSaleAt": null,
-          "soldOut": false
+          "soldOut": false,
+          "onSale": false
         },
         {
           "id": "robert-plant-2027-07-24-modena",
@@ -1057,7 +950,8 @@
           "sourceName": "Pollstar News",
           "sourceUrl": "https://news.pollstar.com/2026/11/16/robert-plant-expands-2027-tour-with-saving-grace/",
           "onSaleAt": null,
-          "soldOut": false
+          "soldOut": false,
+          "onSale": false
         }
       ],
       "upcomingUs": [],
@@ -1251,7 +1145,8 @@
           "sourceName": "Eric Clapton official tour page",
           "sourceUrl": "https://ericclapton.com/pages/tour",
           "onSaleAt": null,
-          "soldOut": false
+          "soldOut": false,
+          "onSale": false
         },
         {
           "id": "eric-clapton-2027-05-07-sofia",
@@ -1263,7 +1158,8 @@
           "sourceName": "Eric Clapton official tour page",
           "sourceUrl": "https://ericclapton.com/pages/tour",
           "onSaleAt": null,
-          "soldOut": false
+          "soldOut": false,
+          "onSale": false
         },
         {
           "id": "eric-clapton-2027-05-10-budapest",
@@ -1275,7 +1171,8 @@
           "sourceName": "Eric Clapton official tour page",
           "sourceUrl": "https://ericclapton.com/pages/tour",
           "onSaleAt": null,
-          "soldOut": false
+          "soldOut": false,
+          "onSale": false
         },
         {
           "id": "eric-clapton-2027-05-12--d-",
@@ -1284,8 +1181,8 @@
           "city": "Łódź",
           "countryCode": "PL",
           "ticketUrl": "https://www.ticketmaster.pl/event/eric-clapton-tickets/1755857939?language=en-us",
-          "sourceName": "Ticketmaster",
-          "sourceUrl": "https://www.ticketmaster.pl/event/eric-clapton-tickets/1755857939?language=en-us",
+          "sourceName": "Eric Clapton official tour page",
+          "sourceUrl": "https://ericclapton.com/pages/tour",
           "onSaleAt": "2026-11-20T11:00:00Z",
           "soldOut": false,
           "onSale": true,
@@ -1298,8 +1195,8 @@
           "city": "Birmingham",
           "countryCode": "GB",
           "ticketUrl": "https://www.ticketmaster.co.uk/eric-clapton-birmingham-17-05-2027/event/2300654CC1BC0E6F",
-          "sourceName": "Ticketmaster",
-          "sourceUrl": "https://www.ticketmaster.co.uk/eric-clapton-birmingham-17-05-2027/event/2300654CC1BC0E6F",
+          "sourceName": "Eric Clapton official tour page",
+          "sourceUrl": "https://ericclapton.com/pages/tour",
           "onSaleAt": "2026-10-16T09:00:00Z",
           "soldOut": false,
           "onSale": true,
@@ -1312,8 +1209,8 @@
           "city": "London",
           "countryCode": "GB",
           "ticketUrl": "https://www.ticketmaster.co.uk/eric-clapton-london-20-05-2027/event/1F00654E2230AFCE",
-          "sourceName": "Ticketmaster",
-          "sourceUrl": "https://www.ticketmaster.co.uk/eric-clapton-london-20-05-2027/event/1F00654E2230AFCE",
+          "sourceName": "Eric Clapton official tour page",
+          "sourceUrl": "https://ericclapton.com/pages/tour",
           "onSaleAt": "2026-10-16T09:00:00Z",
           "soldOut": false,
           "onSale": true,
@@ -1326,8 +1223,8 @@
           "city": "London",
           "countryCode": "GB",
           "ticketUrl": "https://www.ticketmaster.co.uk/eric-clapton-london-21-05-2027/event/1F00654E28BFB295",
-          "sourceName": "Ticketmaster",
-          "sourceUrl": "https://www.ticketmaster.co.uk/eric-clapton-london-21-05-2027/event/1F00654E28BFB295",
+          "sourceName": "Eric Clapton official tour page",
+          "sourceUrl": "https://ericclapton.com/pages/tour",
           "onSaleAt": "2026-10-16T09:00:00Z",
           "soldOut": false,
           "onSale": true,
@@ -1340,8 +1237,8 @@
           "city": "London",
           "countryCode": "GB",
           "ticketUrl": "https://www.ticketmaster.co.uk/eric-clapton-london-23-05-2027/event/1F00654E2DB1B45B",
-          "sourceName": "Ticketmaster",
-          "sourceUrl": "https://www.ticketmaster.co.uk/eric-clapton-london-23-05-2027/event/1F00654E2DB1B45B",
+          "sourceName": "Eric Clapton official tour page",
+          "sourceUrl": "https://ericclapton.com/pages/tour",
           "onSaleAt": "2026-10-16T09:00:00Z",
           "soldOut": false,
           "onSale": true,
@@ -1354,8 +1251,8 @@
           "city": "London",
           "countryCode": "GB",
           "ticketUrl": "https://www.ticketmaster.co.uk/eric-clapton-london-24-05-2027/event/1F00654E31B7B5AD",
-          "sourceName": "Ticketmaster",
-          "sourceUrl": "https://www.ticketmaster.co.uk/eric-clapton-london-24-05-2027/event/1F00654E31B7B5AD",
+          "sourceName": "Eric Clapton official tour page",
+          "sourceUrl": "https://ericclapton.com/pages/tour",
           "onSaleAt": "2026-10-16T09:00:00Z",
           "soldOut": false,
           "onSale": true,
@@ -1655,9 +1552,9 @@
           "sourceName": "Ticketmaster",
           "sourceUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-01-28-2027/event/170064619015BB05",
           "onSaleAt": "2026-03-06T21:00:00Z",
-          "soldOut": false,
-          "onSale": true,
-          "tourName": "Metallica: Life Burns Faster"
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Life Burns Faster"
         },
         {
           "id": "metallica-2027-01-30-las-vegas-nv",
@@ -1669,9 +1566,9 @@
           "sourceName": "Ticketmaster",
           "sourceUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-01-30-2027/event/1700646192ABBF9E",
           "onSaleAt": "2026-03-06T21:00:00Z",
-          "soldOut": false,
-          "onSale": true,
-          "tourName": "Metallica: Life Burns Faster"
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Life Burns Faster"
         },
         {
           "id": "metallica-2027-02-04-las-vegas-nv",
@@ -1683,9 +1580,9 @@
           "sourceName": "Ticketmaster",
           "sourceUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-02-04-2027/event/17006461A4E6DFE4",
           "onSaleAt": "2026-03-06T22:00:00Z",
-          "soldOut": false,
-          "onSale": true,
-          "tourName": "Metallica: Life Burns Faster"
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Life Burns Faster"
         },
         {
           "id": "metallica-2027-02-06-las-vegas-nv",
@@ -1697,9 +1594,9 @@
           "sourceName": "Ticketmaster",
           "sourceUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-02-06-2027/event/17006461A5E1E1F1",
           "onSaleAt": "2026-03-06T22:00:00Z",
-          "soldOut": false,
-          "onSale": true,
-          "tourName": "Metallica: Life Burns Faster"
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Life Burns Faster"
         },
         {
           "id": "metallica-2027-02-18-las-vegas-nv",
@@ -1711,9 +1608,9 @@
           "sourceName": "Ticketmaster",
           "sourceUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-02-18-2027/event/17006461A4E7DFEA",
           "onSaleAt": "2026-03-06T22:00:00Z",
-          "soldOut": false,
-          "onSale": true,
-          "tourName": "Metallica: Life Burns Faster"
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Life Burns Faster"
         },
         {
           "id": "metallica-2027-02-20-las-vegas-nv",
@@ -1725,9 +1622,9 @@
           "sourceName": "Ticketmaster",
           "sourceUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-02-20-2027/event/17006461A5E1E1F5",
           "onSaleAt": "2026-03-06T22:00:00Z",
-          "soldOut": false,
-          "onSale": true,
-          "tourName": "Metallica: Life Burns Faster"
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Life Burns Faster"
         },
         {
           "id": "metallica-2027-02-25-las-vegas-nv",
@@ -1739,9 +1636,9 @@
           "sourceName": "Ticketmaster",
           "sourceUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-02-25-2027/event/17006461A4E8DFEC",
           "onSaleAt": "2026-03-06T22:00:00Z",
-          "soldOut": false,
-          "onSale": true,
-          "tourName": "Metallica: Life Burns Faster"
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Life Burns Faster"
         },
         {
           "id": "metallica-2027-02-27-las-vegas-nv",
@@ -1753,9 +1650,9 @@
           "sourceName": "Ticketmaster",
           "sourceUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-02-27-2027/event/17006461A5E2E1F9",
           "onSaleAt": "2026-03-06T22:00:00Z",
-          "soldOut": false,
-          "onSale": true,
-          "tourName": "Metallica: Life Burns Faster"
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Life Burns Faster"
         },
         {
           "id": "metallica-2027-03-04-las-vegas-nv",
@@ -1767,9 +1664,9 @@
           "sourceName": "Ticketmaster",
           "sourceUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-03-04-2027/event/17006461A4E8DFF6",
           "onSaleAt": "2026-03-06T23:00:00Z",
-          "soldOut": false,
-          "onSale": true,
-          "tourName": "Metallica: Life Burns Faster"
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Life Burns Faster"
         },
         {
           "id": "metallica-2027-03-06-las-vegas-nv",
@@ -1781,9 +1678,9 @@
           "sourceName": "Ticketmaster",
           "sourceUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-03-06-2027/event/17006461A5E2E1FD",
           "onSaleAt": "2026-03-06T23:00:00Z",
-          "soldOut": false,
-          "onSale": true,
-          "tourName": "Metallica: Life Burns Faster"
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Life Burns Faster"
         },
         {
           "id": "metallica-2027-03-11-las-vegas-nv",
@@ -1795,9 +1692,9 @@
           "sourceName": "Ticketmaster",
           "sourceUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-03-11-2027/event/17006461A4E9DFF8",
           "onSaleAt": "2026-03-06T23:00:00Z",
-          "soldOut": false,
-          "onSale": true,
-          "tourName": "Metallica: Life Burns Faster"
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Life Burns Faster"
         },
         {
           "id": "metallica-2027-03-13-las-vegas-nv",
@@ -1809,9 +1706,9 @@
           "sourceName": "Ticketmaster",
           "sourceUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-03-13-2027/event/17006461A5E3E208",
           "onSaleAt": "2026-03-06T23:00:00Z",
-          "soldOut": false,
-          "onSale": true,
-          "tourName": "Metallica: Life Burns Faster"
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Life Burns Faster"
         },
         {
           "id": "metallica-2027-05-13-san-diego-ca",
@@ -1825,7 +1722,7 @@
           "onSaleAt": "2026-09-25T17:00:00Z",
           "soldOut": false,
           "onSale": true,
-          "tourName": "Metallica M72 World Tour"
+          "tourName": "M72 World Tour"
         },
         {
           "id": "metallica-2027-05-18-el-paso-tx",
@@ -1839,7 +1736,7 @@
           "onSaleAt": "2026-09-25T16:00:00Z",
           "soldOut": false,
           "onSale": true,
-          "tourName": "Metallica M72 World Tour"
+          "tourName": "M72 World Tour"
         },
         {
           "id": "metallica-2027-05-22-san-antonio-tx",
@@ -1853,7 +1750,7 @@
           "onSaleAt": "2026-09-25T15:00:00Z",
           "soldOut": false,
           "onSale": true,
-          "tourName": "Metallica M72 World Tour"
+          "tourName": "M72 World Tour"
         },
         {
           "id": "metallica-2027-05-26-fayetteville-ar",
@@ -1867,7 +1764,7 @@
           "onSaleAt": "2026-09-25T15:00:00Z",
           "soldOut": false,
           "onSale": true,
-          "tourName": "Metallica M72 World Tour"
+          "tourName": "M72 World Tour"
         },
         {
           "id": "metallica-2027-05-29-kansas-city-mo",
@@ -1881,12 +1778,12 @@
           "onSaleAt": "2026-09-25T15:00:00Z",
           "soldOut": false,
           "onSale": true,
-          "tourName": "Metallica M72 World Tour"
+          "tourName": "M72 World Tour"
         },
         {
           "id": "metallica-2027-06-02-raleigh-nc",
           "date": "2027-06-02",
-          "venue": "Carter Finley Stadium",
+          "venue": "Carter-Finley Stadium",
           "city": "Raleigh, NC",
           "countryCode": "US",
           "ticketUrl": "https://www.ticketmaster.com/event/Z7r9jZ1AAvwAJ",
@@ -1895,7 +1792,7 @@
           "onSaleAt": "2026-09-25T14:00:00Z",
           "soldOut": false,
           "onSale": true,
-          "tourName": "Metallica M72 World Tour"
+          "tourName": "M72 World Tour"
         },
         {
           "id": "metallica-2027-06-05-indianapolis-in",
@@ -1909,7 +1806,7 @@
           "onSaleAt": "2026-09-25T14:00:00Z",
           "soldOut": false,
           "onSale": true,
-          "tourName": "Metallica M72 World Tour"
+          "tourName": "M72 World Tour"
         },
         {
           "id": "metallica-2027-06-08-orchard-park-ny",
@@ -1923,12 +1820,12 @@
           "onSaleAt": "2026-09-25T14:00:00Z",
           "soldOut": false,
           "onSale": true,
-          "tourName": "Metallica M72 World Tour"
+          "tourName": "M72 World Tour"
         },
         {
           "id": "metallica-2027-06-12-madison-wi",
           "date": "2027-06-12",
-          "venue": "Camp Randall",
+          "venue": "Camp Randall Stadium",
           "city": "Madison, WI",
           "countryCode": "US",
           "ticketUrl": "https://www.ticketmaster.com/event/Z7r9jZ1AAvw0o",
@@ -1937,7 +1834,7 @@
           "onSaleAt": "2026-09-25T15:00:00Z",
           "soldOut": false,
           "onSale": true,
-          "tourName": "Metallica M72 World Tour"
+          "tourName": "M72 World Tour"
         },
         {
           "id": "metallica-2027-06-15-cleveland-oh",
@@ -1951,7 +1848,7 @@
           "onSaleAt": "2026-09-25T14:00:00Z",
           "soldOut": false,
           "onSale": true,
-          "tourName": "Metallica M72 World Tour"
+          "tourName": "M72 World Tour"
         },
         {
           "id": "metallica-2027-06-19-salt-lake-city-ut",
@@ -1965,7 +1862,7 @@
           "onSaleAt": "2026-09-25T16:00:00Z",
           "soldOut": false,
           "onSale": true,
-          "tourName": "Metallica M72 World Tour"
+          "tourName": "M72 World Tour"
         }
       ],
       "lastPlayed": {

@@ -147,6 +147,88 @@ export function dedupeConcertsByCanonicalKey(artistId: string, concerts: Concert
   return result;
 }
 
+export function isTicketmasterConcert(concert: Pick<Concert, "sourceName">): boolean {
+  return concert.sourceName.toLowerCase().includes("ticketmaster");
+}
+
+function ticketUrlRank(url: string | null | undefined): number {
+  if (!url) return 0;
+  try {
+    const host = new URL(url).hostname.replace(/^www\./, "").toLowerCase();
+    if (host === "ticketmaster.com") return 3;
+    if (host.includes("ticketmaster.")) return 2;
+    return 1;
+  } catch {
+    return 0;
+  }
+}
+
+function pickBestTicketUrl(concerts: Concert[]): string | null {
+  let best: string | null = null;
+  let bestRank = -1;
+  for (const concert of concerts) {
+    const url = concert.ticketUrl ?? concert.sourceUrl;
+    const rank = ticketUrlRank(url);
+    // Later equal-rank URLs win so a fresh Ticketmaster link can replace an older one.
+    if (rank >= bestRank) {
+      best = concert.ticketUrl ?? concert.sourceUrl;
+      bestRank = rank;
+    }
+  }
+  return best;
+}
+
+function pickOnSaleAt(concerts: Concert[]): string | null {
+  const values = concerts
+    .map((concert) => concert.onSaleAt)
+    .filter((value): value is string => Boolean(value))
+    .sort();
+  return values[0] ?? null;
+}
+
+function concertIdFor(artistId: string, concert: Pick<Concert, "date" | "city">): string {
+  return `${artistId}-${concert.date}-${concert.city.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+}
+
+/**
+ * One show per calendar night. Prefer curated/official venue + city naming,
+ * keep the strongest Ticketmaster ticket link, and never drop an official sold-out flag.
+ */
+export function mergeConcertsByDate(artistId: string, concerts: Concert[]): Concert[] {
+  const byDate = new Map<string, Concert[]>();
+  for (const concert of concerts) {
+    const group = byDate.get(concert.date) ?? [];
+    group.push(concert);
+    byDate.set(concert.date, group);
+  }
+
+  return [...byDate.entries()]
+    .sort(([left], [right]) => left.localeCompare(right))
+    .map(([, group]) => {
+      const curated = group.find((concert) => !isTicketmasterConcert(concert)) ?? group[0];
+      const soldOut = group.some((concert) => concert.soldOut);
+      const onSaleAt = pickOnSaleAt(group);
+      const ticketUrl = pickBestTicketUrl(group) ?? curated.ticketUrl;
+      const tourName =
+        group.find((concert) => !isTicketmasterConcert(concert) && concert.tourName)?.tourName ??
+        group.find((concert) => concert.tourName)?.tourName;
+      return {
+        id: concertIdFor(artistId, curated),
+        date: curated.date,
+        venue: curated.venue,
+        city: curated.city,
+        countryCode: curated.countryCode,
+        ticketUrl,
+        sourceName: curated.sourceName,
+        sourceUrl: curated.sourceUrl,
+        onSaleAt,
+        soldOut,
+        onSale: soldOut ? false : group.some((concert) => Boolean(concert.onSale)) || Boolean(onSaleAt),
+        ...(tourName ? { tourName } : {}),
+      } satisfies Concert;
+    });
+}
+
 export function corroboratedRumour(signals: Signal[], now = new Date()): Signal | null {
   const recent = signals.filter((signal) => {
     if (!signal.publishedAt) return false;
