@@ -28,6 +28,7 @@ import {
   type LastUsShow,
   type Signal,
 } from "./schema";
+import { sortSignalsForLog } from "./signal-log";
 import { fetchLastEuropeanSetlist } from "./setlistfm";
 import { buildVerdict, deriveStatus } from "./status";
 import { fetchTicketmasterEvents } from "./ticketmaster";
@@ -134,23 +135,22 @@ function scoreArtistSignals(
   });
   const independent = new Set(recent.map((item) => item.sourceName.toLowerCase())).size;
 
-  return recent
-    .map((item) => {
-      const sourceKind = classifySource(item);
-      const titled = scoreTitle(item.title, sourceKind);
-      const breakdown = applyCorroboration(titled, independent);
-      return {
-        id: signalId(artistId, item.sourceUrl, item.title),
-        title: item.title,
-        sourceName: item.sourceName,
-        sourceUrl: item.sourceUrl,
-        publishedAt: item.publishedAt,
-        credibility: breakdown.total,
-        breakdown,
-      } satisfies Signal;
-    })
-    .sort((a, b) => b.credibility - a.credibility || (b.publishedAt ?? "").localeCompare(a.publishedAt ?? ""))
-    .slice(0, 8);
+  const scored = recent.map((item) => {
+    const sourceKind = classifySource(item);
+    const titled = scoreTitle(item.title, sourceKind);
+    const breakdown = applyCorroboration(titled, independent);
+    return {
+      id: signalId(artistId, item.sourceUrl, item.title),
+      title: item.title,
+      sourceName: item.sourceName,
+      sourceUrl: item.sourceUrl,
+      publishedAt: item.publishedAt,
+      credibility: breakdown.total,
+      breakdown,
+    } satisfies Signal;
+  });
+
+  return sortSignalsForLog(scored).slice(0, 8);
 }
 
 async function readPreviousBoard(): Promise<BandRecord[]> {
