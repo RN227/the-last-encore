@@ -97,7 +97,7 @@ export function bandPageDescription(artist: Artist, record: BandRecord): string 
     const dates = verifiedDates2027(record);
     const tourName = tourNameForMetadata(artist, record);
     const tourBit = tourName ? ` ${tourName}.` : "";
-    return `Verified 2027 dates for ${artist.name}: ${dates.europe.length} in the EU + UK and ${dates.us.length} in the US.${tourBit} Verified status from official and ticketing sources.`;
+    return `Verified 2027 dates for ${artist.name}: ${dates.europe.length} in the EU + UK and ${dates.us.length} in the US.${tourBit} Cited from Ticketmaster listings and official pages where available.`;
   }
 
   const lastBits = `${lastShowPhrase("EU", record.lastPlayed)} ${lastShowPhrase("US", record.lastUsShow)}`;
@@ -334,6 +334,10 @@ function bandStatusLine(artist: Artist, record: BandRecord): string {
   return `On tour. ${europeBit} and ${usBit} in 2027.`;
 }
 
+/** Honest methodology blurb for llms.txt / llms-full.txt (keep in sync with README). */
+export const BOARD_SOURCES_BLURB =
+  "Verified dates come from Ticketmaster for acts with a Ticketmaster listing and from official artist pages for select acts. Google News feeds reunion and tour signals; Setlist.fm backs last-played history. Rumour Heating Up requires corroborated major-press signals at 70/100 or higher. Tribute acts are excluded. The site is 100% free, with no accounts, ads, or paywall.";
+
 export function buildLlmsTxt(): string {
   const artists = visibleArtists();
   const lines = [
@@ -343,7 +347,7 @@ export function buildLlmsTxt(): string {
     "",
     SITE_DESCRIPTION,
     "",
-    "The Last Encore lists only verified dates from the Ticketmaster Discovery API, official artist pages, Google News RSS, and Setlist.fm. Rumour Heating Up requires corroborated major-press signals at 70/100 or higher. Tribute acts are excluded. The site is 100% free, with no accounts, ads, or paywall.",
+    BOARD_SOURCES_BLURB,
     "",
     "## Bands",
     "",
@@ -391,7 +395,7 @@ export function buildLlmsFullTxt(): string {
     `Scan: ${board.scannedAt}`,
     `Canonical site: ${SITE_URL}`,
     "",
-    "The Last Encore lists only verified dates from the Ticketmaster Discovery API, official artist pages, Google News RSS, and Setlist.fm. Rumour Heating Up requires corroborated major-press signals at 70/100 or higher. Tribute acts are excluded. The site is 100% free.",
+    BOARD_SOURCES_BLURB,
     "",
   ];
 
