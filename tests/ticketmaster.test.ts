@@ -4,6 +4,7 @@ import { dedupeConcertsByDateCity, isAuxiliaryListing } from "../src/lib/authent
 import {
   fetchTicketmasterEvents,
   mapTicketmasterEvents,
+  TicketmasterHttpError,
   TICKETMASTER_MAX_PAGES,
   TICKETMASTER_PAGE_SIZE,
 } from "../src/lib/ticketmaster";
@@ -186,6 +187,22 @@ describe("Ticketmaster attraction scanner", () => {
       countryCode: "US",
       soldOut: true,
     });
+  });
+
+  it("throws TicketmasterHttpError with status when Discovery returns HTTP 401", async () => {
+    const fetchImpl: typeof fetch = async () => new Response("Unauthorized", { status: 401 });
+
+    await expect(
+      fetchTicketmasterEvents(getArtistById("oasis")!, "bad-key", fetchImpl, { pageDelayMs: 0 }),
+    ).rejects.toMatchObject({
+      name: "TicketmasterHttpError",
+      artistId: "oasis",
+      status: 401,
+      message: "Ticketmaster failed for oasis: 401",
+    });
+    await expect(
+      fetchTicketmasterEvents(getArtistById("oasis")!, "bad-key", fetchImpl, { pageDelayMs: 0 }),
+    ).rejects.toBeInstanceOf(TicketmasterHttpError);
   });
 
   it("dedupes the same date and city, preferring ticketmaster.com for US and local domains for EU", () => {

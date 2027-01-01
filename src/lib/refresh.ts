@@ -37,7 +37,7 @@ import {
 } from "./schema";
 import { fetchLastEuropeanSetlist } from "./setlistfm";
 import { buildVerdict, deriveStatus } from "./status";
-import { fetchTicketmasterEvents } from "./ticketmaster";
+import { fetchTicketmasterEvents, TicketmasterHttpError } from "./ticketmaster";
 
 type HistoryFile = {
   lastPlayed: Array<LastPlayed & { artistId: string }>;
@@ -45,6 +45,12 @@ type HistoryFile = {
 };
 
 const HISTORY = historyFile as HistoryFile;
+
+export type TicketmasterActResult =
+  | { outcome: "ok" }
+  | { outcome: "failed"; httpStatus: number | null }
+  | { outcome: "skipped_no_id" }
+  | { outcome: "skipped_no_key" };
 
 export type ActScanSummary = {
   artistId: string;
@@ -58,6 +64,7 @@ export type ActScanSummary = {
   signalCount: number;
   upcomingCount: number;
   upcomingUsCount: number;
+  ticketmaster: TicketmasterActResult;
 };
 
 export type BoardScanSummary = {
@@ -65,6 +72,67 @@ export type BoardScanSummary = {
   ticketmasterUsed: boolean;
   acts: ActScanSummary[];
 };
+
+export type TicketmasterScanRollup = {
+  ok: number;
+  failed: number;
+  attempted: number;
+  httpStatuses: number[];
+};
+
+export function ticketmasterHttpStatus(error: unknown): number | null {
+  if (error instanceof TicketmasterHttpError) return error.status;
+  if (!(error instanceof Error)) return null;
+  const match = error.message.match(/Ticketmaster failed for [^:]+: (\d{3})\b/);
+  return match ? Number(match[1]) : null;
+}
+
+export function summarizeTicketmasterScan(acts: ActScanSummary[]): TicketmasterScanRollup {
+  let ok = 0;
+  let failed = 0;
+  const statusSet = new Set<number>();
+
+  for (const act of acts) {
+    if (act.ticketmaster.outcome === "ok") {
+      ok += 1;
+      continue;
+    }
+    if (act.ticketmaster.outcome === "failed") {
+      failed += 1;
+      if (act.ticketmaster.httpStatus != null) statusSet.add(act.ticketmaster.httpStatus);
+    }
+  }
+
+  return {
+    ok,
+    failed,
+    attempted: ok + failed,
+    httpStatuses: [...statusSet].sort((a, b) => a - b),
+  };
+}
+
+export function formatTicketmasterSummaryLine(acts: ActScanSummary[]): string {
+  const keyUsed = acts.some((act) => act.ticketmaster.outcome !== "skipped_no_key");
+  if (!keyUsed) return "Ticketmaster: key not used";
+
+  const { ok, failed, httpStatuses } = summarizeTicketmasterScan(acts);
+  const codes = httpStatuses.length > 0 ? ` (HTTP ${httpStatuses.join(", ")})` : "";
+  return `Ticketmaster: ok for ${ok} acts, failed for ${failed} acts${codes}`;
+}
+
+export function formatTicketmasterFailureWarning(acts: ActScanSummary[]): string | null {
+  const { failed, attempted, httpStatuses } = summarizeTicketmasterScan(acts);
+  if (failed === 0) return null;
+  const codes = httpStatuses.length > 0 ? `HTTP ${httpStatuses.join(", ")}` : "unknown HTTP status";
+  return `⚠️ Ticketmaster failed for ${failed} of ${attempted} acts (${codes}). Dates for those acts were kept from the previous scan.`;
+}
+
+export function emitTicketmasterFailureAnnotation(acts: ActScanSummary[]): void {
+  const warning = formatTicketmasterFailureWarning(acts);
+  if (!warning) return;
+  // GitHub Actions picks this up as a workflow warning without failing the job.
+  console.warn(`::warning::${warning}`);
+}
 
 export const SCAN_SUMMARY_PATH = path.join(process.cwd(), "scan-summary.md");
 
@@ -229,15 +297,20 @@ export function diffActDates(
 }
 
 export function formatScanSummaryMarkdown(summary: BoardScanSummary): string {
-  const lines = [
+  const warning = formatTicketmasterFailureWarning(summary.acts);
+  const lines: string[] = [];
+  if (warning) {
+    lines.push(warning, "");
+  }
+  lines.push(
     `# Board scan ${summary.scannedAt.slice(0, 10)}`,
     "",
     `Scanned at: ${summary.scannedAt}`,
-    `Ticketmaster key used: ${summary.ticketmasterUsed ? "yes" : "no"}`,
+    formatTicketmasterSummaryLine(summary.acts),
     "",
     "## Per act",
     "",
-  ];
+  );
 
   for (const act of summary.acts) {
     const statusBit = act.statusChanged
@@ -282,17 +355,21 @@ export async function refreshBoard(options?: {
     let ticketmasterDates: Concert[] = [];
     let ticketmasterUsDates: Concert[] = [];
     let ticketmasterScanned = false;
+    let ticketmaster: TicketmasterActResult = { outcome: "skipped_no_key" };
     if (ticketmasterKey) {
       if (!artist.ticketmasterAttractionId) {
         console.warn(`Ticketmaster skipped for ${artist.id}: no pinned attractionId.`);
+        ticketmaster = { outcome: "skipped_no_id" };
       } else {
         try {
           const scanned = await fetchTicketmasterEvents(artist, ticketmasterKey);
           ticketmasterDates = scanned.europe;
           ticketmasterUsDates = scanned.us;
           ticketmasterScanned = true;
+          ticketmaster = { outcome: "ok" };
         } catch (error) {
           console.warn(`Ticketmaster skipped for ${artist.id}:`, error);
+          ticketmaster = { outcome: "failed", httpStatus: ticketmasterHttpStatus(error) };
         }
       }
     }
@@ -377,6 +454,7 @@ export async function refreshBoard(options?: {
       signalCount: signals.length,
       upcomingCount: upcoming.length,
       upcomingUsCount: upcomingUs.length,
+      ticketmaster,
     });
 
     console.log(
@@ -400,6 +478,7 @@ export async function refreshBoard(options?: {
     ticketmasterUsed: Boolean(ticketmasterKey),
     acts: actSummaries,
   };
+  emitTicketmasterFailureAnnotation(summary.acts);
   const markdown = await writeScanSummary(summary);
   console.log("\nScan summary\n");
   console.log(markdown.trimEnd());

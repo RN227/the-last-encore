@@ -46,6 +46,18 @@ export type TicketmasterBoardDates = {
   us: Concert[];
 };
 
+export class TicketmasterHttpError extends Error {
+  readonly artistId: string;
+  readonly status: number;
+
+  constructor(artistId: string, status: number) {
+    super(`Ticketmaster failed for ${artistId}: ${status}`);
+    this.name = "TicketmasterHttpError";
+    this.artistId = artistId;
+    this.status = status;
+  }
+}
+
 /** Discovery page size (API max). Cap deep paging to avoid rate-limit / deep-page failures. */
 export const TICKETMASTER_PAGE_SIZE = 200;
 export const TICKETMASTER_MAX_PAGES = 5;
@@ -150,7 +162,7 @@ async function fetchDiscoveryEvents(
     });
     const response = await fetchImpl(`https://app.ticketmaster.com/discovery/v2/events.json?${params.toString()}`);
     if (!response.ok) {
-      throw new Error(`Ticketmaster failed for ${artist.id}: ${response.status}`);
+      throw new TicketmasterHttpError(artist.id, response.status);
     }
     const payload = (await response.json()) as TicketmasterDiscoveryPage;
     collected.push(...(payload._embedded?.events ?? []));
