@@ -9,8 +9,8 @@ import {
   PREDICTION_HALF_LIFE_DAYS,
   PREDICTION_SCORE_CEILING,
   PREDICTION_SCORE_FLOOR,
-  predictionBoardChip,
-  predictionEstimateLine,
+  predictionAriaLabel,
+  predictionBoardChipLine,
   predictionEstimateRows,
   predictionForBoardRegion,
   recencyDecay,
@@ -241,17 +241,20 @@ describe("prediction scoring", () => {
     expect(baseRateFromLastShow("active", 100)).toBe(32);
   });
 
-  it("formats quiet estimate lines and board chips without hero wording", () => {
-    expect(predictionEstimateLine(3, "europe")).toBe(
-      "Our estimate · Europe tour in the next 12 months · 3%",
+  it("formats board chip lines and accessible Est. labels", () => {
+    const both = [
+      { scope: "europe" as const, score: 3 },
+      { scope: "us" as const, score: 3 },
+    ] as never[];
+    expect(predictionBoardChipLine(both)).toBe("Est. EU 3% · US 3%");
+    expect(predictionBoardChipLine([{ scope: "global", score: 9 } as never])).toBe("Est. 9%");
+    expect(predictionBoardChipLine([{ scope: "europe", score: 34 } as never])).toBe("Est. EU 34%");
+    expect(predictionAriaLabel(both)).toBe(
+      "Our estimate: Europe tour 3%, US tour 3%. See how we score it",
     );
-    expect(predictionEstimateLine(3, "us")).toBe("Our estimate · US tour in the next 12 months · 3%");
-    expect(predictionEstimateLine(9, "global")).toBe(
-      "Our estimate · Reunion announced in the next 12 months · 9%",
+    expect(predictionAriaLabel([{ scope: "global", score: 9 } as never])).toBe(
+      "Our estimate: reunion 9%. See how we score it",
     );
-    expect(predictionBoardChip(34, "europe")).toBe("Est. EU 34%");
-    expect(predictionBoardChip(3, "us")).toBe("Est. US 3%");
-    expect(predictionBoardChip(9, "global")).toBe("Est. 9%");
   });
 
   it("lists estimate rows for both regions and skips touring nulls", () => {

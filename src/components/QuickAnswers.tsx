@@ -2,7 +2,7 @@ import type { FaqItem } from "@/lib/seo";
 
 export function QuickAnswers({ items }: { items: FaqItem[] }) {
   return (
-    <section id="how-we-score" className="mt-10 scroll-mt-8 border-t border-hairline pt-8">
+    <section className="mt-10 border-t border-hairline pt-8">
       <h2 className="label-mono label-mono-wide text-muted">Quick answers</h2>
       <dl className="mt-4 space-y-4">
         {items.map((item) => (

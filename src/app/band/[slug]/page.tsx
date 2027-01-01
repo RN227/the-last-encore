@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { AlbumArt } from "@/components/AlbumArt";
 import { Countdown } from "@/components/Countdown";
 import { JsonLd } from "@/components/JsonLd";
-import { PredictionEstimate } from "@/components/PredictionEstimate";
+import { PredictionEstimateLink, PredictionEstimateSection } from "@/components/PredictionEstimate";
 import { QuickAnswers } from "@/components/QuickAnswers";
 import { RegionTabs } from "@/components/RegionTabs";
 import { SignalLog } from "@/components/SignalLog";
@@ -109,8 +109,8 @@ export default async function BandPage({
         {artist.name}
       </p>
 
-      <header className="mt-6 grid gap-6 sm:grid-cols-[minmax(220px,42%)_1fr] sm:items-end lg:grid-cols-[minmax(280px,46%)_1fr]">
-        <div className="aspect-[16/10] w-full overflow-hidden rounded-xl sm:min-h-[220px] lg:min-h-[280px]">
+      <header className="mt-6 grid gap-6 sm:grid-cols-[180px_minmax(0,1fr)] sm:items-stretch">
+        <div className="aspect-[16/10] w-full max-w-xs overflow-hidden rounded-xl sm:aspect-auto sm:h-full sm:max-w-none">
           <AlbumArt
             src={artist.artwork.squareUrl}
             alt={`${artist.name} artist photo`}
@@ -121,6 +121,7 @@ export default async function BandPage({
         <div>
           <StatusDot status={status} region={region} />
           <h1 className="mt-3 font-display text-5xl leading-none text-ink sm:text-6xl">{artist.name}</h1>
+          <PredictionEstimateLink rows={estimateRows} />
           {next ? (
             <div className="mt-3">
               <Countdown iso={`${next.date}T00:00:00Z`} label={nextDateLabel(region)} />
@@ -245,11 +246,7 @@ export default async function BandPage({
       ) : null}
 
       <SignalLog signals={record.signals} region={region} />
-      {estimateRows.length > 0 ? (
-        <div className="mt-4">
-          <PredictionEstimate rows={estimateRows} />
-        </div>
-      ) : null}
+      <PredictionEstimateSection rows={estimateRows} />
 
       <QuickAnswers items={faqItems} />
 

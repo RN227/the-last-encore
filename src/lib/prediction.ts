@@ -128,23 +128,47 @@ export function predictionQuestion(watchType: WatchType, scope: PredictionScope)
   return "Chance of a Europe/UK tour being announced in the next 12 months";
 }
 
-/** Quiet band-page topic copy for the estimate line (not the scoring question). */
+/** Quiet band-page topic copy for the estimate section (not the scoring question). */
 export function predictionEstimateTopic(scope: PredictionScope): string {
   if (scope === "global") return "Reunion announced in the next 12 months";
   if (scope === "us") return "US tour in the next 12 months";
   return "Europe tour in the next 12 months";
 }
 
-/** Muted band-page line, e.g. "Our estimate · Europe tour in the next 12 months · 3%". */
-export function predictionEstimateLine(score: number, scope: PredictionScope): string {
-  return `Our estimate · ${predictionEstimateTopic(scope)} · ${score}%`;
+/** Compact region label for the Est. header / board chips. */
+export function predictionShortLabel(scope: PredictionScope): string {
+  if (scope === "global") return "reunion";
+  if (scope === "us") return "US";
+  return "EU";
 }
 
-/** Low-weight board chip, e.g. "Est. EU 3%" or "Est. 9%" for reunion. */
+/** Accessible label for the header Est. anchor. */
+export function predictionAriaLabel(rows: RegionalPrediction[]): string {
+  if (rows.length === 0) return "Our estimate. See how we score it";
+  const parts = rows.map((row) => {
+    if (row.scope === "global") return `reunion ${row.score}%`;
+    if (row.scope === "us") return `US tour ${row.score}%`;
+    return `Europe tour ${row.score}%`;
+  });
+  return `Our estimate: ${parts.join(", ")}. See how we score it`;
+}
+
+/**
+ * Low-weight board chip line.
+ * Active: "Est. EU 3% · US 3%". Reunion: "Est. 9%".
+ */
+export function predictionBoardChipLine(rows: RegionalPrediction[]): string {
+  if (rows.length === 0) return "";
+  if (rows.length === 1 && rows[0]!.scope === "global") {
+    return `Est. ${rows[0]!.score}%`;
+  }
+  return `Est. ${rows.map((row) => `${predictionShortLabel(row.scope)} ${row.score}%`).join(" · ")}`;
+}
+
+/** @deprecated Prefer predictionBoardChipLine for multi-region cards. */
 export function predictionBoardChip(score: number, scope: PredictionScope): string {
   if (scope === "global") return `Est. ${score}%`;
-  if (scope === "us") return `Est. US ${score}%`;
-  return `Est. EU ${score}%`;
+  return `Est. ${predictionShortLabel(scope)} ${score}%`;
 }
 
 /**
