@@ -69,7 +69,7 @@ function BoardCardShell({ act, children }: { act: LabAct; children: ReactNode })
 }
 
 function Meter({ score }: { score: number }) {
-  const filled = Math.max(0, Math.min(10, Math.round(score / 10)));
+  const filled = score <= 0 ? 0 : Math.max(1, Math.min(10, Math.ceil(score / 10)));
   return (
     <div className="mt-3 flex gap-1" aria-hidden="true">
       {Array.from({ length: 10 }, (_, index) => (
