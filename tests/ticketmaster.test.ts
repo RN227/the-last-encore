@@ -4,6 +4,7 @@ import { dedupeConcertsByDateCity, isAuxiliaryListing } from "../src/lib/authent
 import {
   fetchTicketmasterEvents,
   mapTicketmasterEvents,
+  TicketmasterHttpError,
   TICKETMASTER_MAX_PAGES,
   TICKETMASTER_PAGE_SIZE,
 } from "../src/lib/ticketmaster";
@@ -184,8 +185,126 @@ describe("Ticketmaster attraction scanner", () => {
       city: "Las Vegas, NV",
       venue: "Sphere",
       countryCode: "US",
-      soldOut: true,
+      // Discovery offsale is a sale-window signal, not inventory — never assert soldOut.
+      soldOut: false,
     });
+  });
+
+  it("does not treat Discovery onsale as clearing inventory sold-out", () => {
+    const oasis = getArtistById("oasis")!;
+    const mapped = mapTicketmasterEvents(
+      [
+        {
+          name: "Oasis Live '27",
+          url: "https://www.ticketmaster.com/event/foxborough",
+          dates: { start: { localDate: "2027-08-13" }, status: { code: "onsale" } },
+          sales: { public: { startDateTime: "2026-01-01T00:00:00Z" } },
+          _embedded: {
+            attractions: [{ id: "K8vZ9171fw7", name: "Oasis" }],
+            venues: [
+              {
+                name: "Gillette Stadium",
+                city: { name: "Foxborough" },
+                state: { stateCode: "MA" },
+                country: { countryCode: "US" },
+                capacity: 65000,
+              },
+            ],
+          },
+        },
+      ],
+      oasis,
+      "us",
+    );
+
+    expect(mapped).toEqual([
+      expect.objectContaining({
+        date: "2027-08-13",
+        city: "Foxborough, MA",
+        soldOut: false,
+        onSale: true,
+      }),
+    ]);
+  });
+
+  it("drops cancelled Discovery listings and keeps rescheduled or postponed nights", () => {
+    const oasis = getArtistById("oasis")!;
+    const mapped = mapTicketmasterEvents(
+      [
+        {
+          name: "Oasis Live '27",
+          url: "https://www.ticketmaster.com/event/cancelled",
+          dates: { start: { localDate: "2027-08-10" }, status: { code: "cancelled" } },
+          _embedded: {
+            attractions: [{ id: "K8vZ9171fw7", name: "Oasis" }],
+            venues: [
+              {
+                name: "Soldier Field",
+                city: { name: "Chicago" },
+                state: { stateCode: "IL" },
+                country: { countryCode: "US" },
+                capacity: 60000,
+              },
+            ],
+          },
+        },
+        {
+          name: "Oasis Live '27",
+          url: "https://www.ticketmaster.com/event/rescheduled",
+          dates: { start: { localDate: "2027-08-20" }, status: { code: "rescheduled" } },
+          _embedded: {
+            attractions: [{ id: "K8vZ9171fw7", name: "Oasis" }],
+            venues: [
+              {
+                name: "SoFi Stadium",
+                city: { name: "Los Angeles" },
+                state: { stateCode: "CA" },
+                country: { countryCode: "US" },
+                capacity: 70000,
+              },
+            ],
+          },
+        },
+        {
+          name: "Oasis Live '27",
+          url: "https://www.ticketmaster.com/event/postponed",
+          dates: { start: { localDate: "2027-08-24" }, status: { code: "postponed" } },
+          _embedded: {
+            attractions: [{ id: "K8vZ9171fw7", name: "Oasis" }],
+            venues: [
+              {
+                name: "Allegiant Stadium",
+                city: { name: "Las Vegas" },
+                state: { stateCode: "NV" },
+                country: { countryCode: "US" },
+                capacity: 65000,
+              },
+            ],
+          },
+        },
+      ],
+      oasis,
+      "us",
+    );
+
+    expect(mapped.map((concert) => concert.date)).toEqual(["2027-08-20", "2027-08-24"]);
+    expect(mapped.every((concert) => concert.soldOut === false)).toBe(true);
+  });
+
+  it("throws TicketmasterHttpError with status when Discovery returns HTTP 401", async () => {
+    const fetchImpl: typeof fetch = async () => new Response("Unauthorized", { status: 401 });
+
+    await expect(
+      fetchTicketmasterEvents(getArtistById("oasis")!, "bad-key", fetchImpl, { pageDelayMs: 0 }),
+    ).rejects.toMatchObject({
+      name: "TicketmasterHttpError",
+      artistId: "oasis",
+      status: 401,
+      message: "Ticketmaster failed for oasis: 401",
+    });
+    await expect(
+      fetchTicketmasterEvents(getArtistById("oasis")!, "bad-key", fetchImpl, { pageDelayMs: 0 }),
+    ).rejects.toBeInstanceOf(TicketmasterHttpError);
   });
 
   it("dedupes the same date and city, preferring ticketmaster.com for US and local domains for EU", () => {

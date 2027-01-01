@@ -46,6 +46,18 @@ export type TicketmasterBoardDates = {
   us: Concert[];
 };
 
+export class TicketmasterHttpError extends Error {
+  readonly artistId: string;
+  readonly status: number;
+
+  constructor(artistId: string, status: number) {
+    super(`Ticketmaster failed for ${artistId}: ${status}`);
+    this.name = "TicketmasterHttpError";
+    this.artistId = artistId;
+    this.status = status;
+  }
+}
+
 /** Discovery page size (API max). Cap deep paging to avoid rate-limit / deep-page failures. */
 export const TICKETMASTER_PAGE_SIZE = 200;
 export const TICKETMASTER_MAX_PAGES = 5;
@@ -80,6 +92,16 @@ function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+function ticketmasterStatusCode(event: TicketmasterEvent): string | null {
+  const code = event.dates?.status?.code?.trim().toLowerCase();
+  return code || null;
+}
+
+/** Discovery cancelled listings are dropped; rescheduled/postponed stay on the board. */
+export function isCancelledTicketmasterStatus(code: string | null | undefined): boolean {
+  return code?.toLowerCase() === "cancelled";
+}
+
 export function mapTicketmasterEvents(
   events: TicketmasterEvent[],
   artist: Artist,
@@ -92,6 +114,7 @@ export function mapTicketmasterEvents(
       return !isAuxiliaryListing(title) && !isTributeListing(title, artist);
     })
     .filter((event) => !needsCapacityReview(event._embedded?.venues?.[0]?.capacity))
+    .filter((event) => !isCancelledTicketmasterStatus(ticketmasterStatusCode(event)))
     .map((event) => {
       const venue = event._embedded?.venues?.[0];
       const countryCode = normalizeBoardCountryCode(venue?.country?.countryCode);
@@ -102,7 +125,9 @@ export function mapTicketmasterEvents(
       if (region === "us" && countryCode !== "US") return null;
       if (region === "all" && !isEurope30(countryCode) && countryCode !== "US") return null;
       const onSaleAt = event.sales?.public?.startDateTime ?? null;
-      const soldOut = event.dates?.status?.code === "offsale";
+      const statusCode = ticketmasterStatusCode(event);
+      // Discovery onsale/offsale describe the sale window, not inventory. Never assert soldOut here.
+      const soldOut = false;
       const concert: Concert = {
         id: `${artist.slug}-${date}-${city.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
         date,
@@ -114,7 +139,7 @@ export function mapTicketmasterEvents(
         sourceUrl: event.url,
         onSaleAt,
         soldOut,
-        onSale: !soldOut && (event.dates?.status?.code === "onsale" || Boolean(onSaleAt)),
+        onSale: statusCode === "onsale" || Boolean(onSaleAt),
         tourName: event.name,
       };
       return concert;
@@ -150,7 +175,7 @@ async function fetchDiscoveryEvents(
     });
     const response = await fetchImpl(`https://app.ticketmaster.com/discovery/v2/events.json?${params.toString()}`);
     if (!response.ok) {
-      throw new Error(`Ticketmaster failed for ${artist.id}: ${response.status}`);
+      throw new TicketmasterHttpError(artist.id, response.status);
     }
     const payload = (await response.json()) as TicketmasterDiscoveryPage;
     collected.push(...(payload._embedded?.events ?? []));
