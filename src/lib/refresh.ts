@@ -39,6 +39,7 @@ import {
 } from "./schema";
 import { fetchLastEuropeanSetlist } from "./setlistfm";
 import { buildVerdict, deriveStatus } from "./status";
+import { computeBandPrediction, predictionLogEntries, type PredictionLogEntry } from "./prediction";
 import { fetchTicketmasterEvents, TicketmasterHttpError } from "./ticketmaster";
 
 type HistoryFile = {
@@ -137,6 +138,25 @@ export function emitTicketmasterFailureAnnotation(acts: ActScanSummary[]): void 
 }
 
 export const SCAN_SUMMARY_PATH = path.join(process.cwd(), "scan-summary.md");
+export const PREDICTIONS_LOG_PATH = path.join(process.cwd(), "data", "predictions-log.json");
+
+async function appendPredictionsLog(entries: PredictionLogEntry[]): Promise<void> {
+  if (entries.length === 0) return;
+  let existing: PredictionLogEntry[] = [];
+  try {
+    const raw = await readFile(PREDICTIONS_LOG_PATH, "utf8");
+    const parsed = JSON.parse(raw) as { entries?: PredictionLogEntry[] };
+    if (Array.isArray(parsed.entries)) existing = parsed.entries;
+  } catch {
+    existing = [];
+  }
+  await mkdir(path.dirname(PREDICTIONS_LOG_PATH), { recursive: true });
+  await writeFile(
+    PREDICTIONS_LOG_PATH,
+    `${JSON.stringify({ entries: [...existing, ...entries] }, null, 2)}\n`,
+    "utf8",
+  );
+}
 
 function lastPlayedFor(artistId: string): LastPlayed | null {
   const row = HISTORY.lastPlayed.find((item) => item.artistId === artistId);
@@ -432,6 +452,16 @@ export async function refreshBoard(options?: {
         .map((concert) => concert.onSaleAt)
         .filter((value): value is string => Boolean(value))
         .sort()[0] ?? null;
+    const lastUsShow = lastUsShowFor(artist.id);
+    const prediction = computeBandPrediction({
+      artist,
+      status,
+      signals,
+      lastPlayed,
+      lastUsShow,
+      upcoming,
+      upcomingUs,
+    });
 
     bands.push({
       artistId: artist.id,
@@ -442,9 +472,10 @@ export async function refreshBoard(options?: {
       upcoming,
       upcomingUs,
       lastPlayed,
-      lastUsShow: lastUsShowFor(artist.id),
+      lastUsShow,
       signals,
       nextOnSaleAt,
+      prediction,
     });
 
     const dateDiff = diffActDates(
@@ -482,6 +513,11 @@ export async function refreshBoard(options?: {
   const outPath = path.join(process.cwd(), "data", "bands.json");
   await mkdir(path.dirname(outPath), { recursive: true });
   await writeFile(outPath, `${JSON.stringify(payload, null, 2)}\n`, "utf8");
+
+  const logEntries: PredictionLogEntry[] = bands.flatMap((band) =>
+    predictionLogEntries(band.artistId, band.prediction ?? null),
+  );
+  await appendPredictionsLog(logEntries);
 
   const summary: BoardScanSummary = {
     scannedAt,

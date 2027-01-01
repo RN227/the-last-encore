@@ -170,7 +170,7 @@ function rumourAnswer(artist: Artist, record: BandRecord): string {
 }
 
 export function bandFaqItems(artist: Artist, record: BandRecord): FaqItem[] {
-  return [
+  const items: FaqItem[] = [
     {
       question: `Is ${artist.name} touring in 2027?`,
       answer: touringAnswer(artist, record),
@@ -184,6 +184,22 @@ export function bandFaqItems(artist: Artist, record: BandRecord): FaqItem[] {
       answer: rumourAnswer(artist, record),
     },
   ];
+
+  const prediction = record.prediction;
+  if (prediction) {
+    const scopes = [prediction.global, prediction.europe, prediction.us].filter(Boolean);
+    if (scopes.length > 0) {
+      const lines = scopes
+        .map((row) => `${row!.scope}: ${row!.score}% — ${row!.question}. Why: ${row!.why}.`)
+        .join(" ");
+      items.push({
+        question: `What does our estimate for ${artist.name} mean?`,
+        answer: `It is The Last Encore's fixed estimate from press signals (not an LLM, poll, or betting line). Reunion Watch uses one global score; Quiet · Active Watch uses separate Europe/UK and US scores from that region's signals plus global ones, and skips a region that already has upcoming dates. Each score uses last-show base rate, 45-day half-life signal decay, corroboration, and retirement or never-again language, clamped 3–95%. On this scan: ${lines}`,
+      });
+    }
+  }
+
+  return items;
 }
 
 function verifiedDateModified(): string {

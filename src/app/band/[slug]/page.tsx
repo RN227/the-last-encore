@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { AlbumArt } from "@/components/AlbumArt";
 import { Countdown } from "@/components/Countdown";
 import { JsonLd } from "@/components/JsonLd";
+import { PredictionEstimateLink, PredictionEstimateSection } from "@/components/PredictionEstimate";
 import { QuickAnswers } from "@/components/QuickAnswers";
 import { RegionTabs } from "@/components/RegionTabs";
 import { SignalLog } from "@/components/SignalLog";
@@ -25,6 +26,7 @@ import {
   regionHref,
   statusForRegion,
 } from "@/lib/board";
+import { predictionEstimateRows } from "@/lib/prediction";
 import { bandFaqItems, bandPageJsonLd, bandPageMetadata } from "@/lib/seo";
 import type { LastPlayed, LastUsShow } from "@/lib/schema";
 
@@ -94,6 +96,7 @@ export default async function BandPage({
   const jump = dates.length === 0 ? otherRegionJump(record, region) : null;
   const lastShow = lastShowForRegion(record, region);
   const faqItems = bandFaqItems(artist, record);
+  const estimateRows = predictionEstimateRows(record.prediction, artist.watchType);
 
   return (
     <main className="mx-auto min-h-screen w-full max-w-4xl px-4 py-8 sm:px-6">
@@ -106,8 +109,8 @@ export default async function BandPage({
         {artist.name}
       </p>
 
-      <header className="mt-6 grid gap-6 sm:grid-cols-[180px_1fr] sm:items-end">
-        <div className="aspect-[16/10] w-full max-w-xs overflow-hidden rounded-xl sm:max-w-none">
+      <header className="mt-6 grid gap-6 sm:grid-cols-[180px_minmax(0,1fr)] sm:items-stretch">
+        <div className="aspect-[16/10] w-full max-w-xs overflow-hidden rounded-xl sm:aspect-auto sm:h-full sm:max-w-none">
           <AlbumArt
             src={artist.artwork.squareUrl}
             alt={`${artist.name} artist photo`}
@@ -118,6 +121,7 @@ export default async function BandPage({
         <div>
           <StatusDot status={status} region={region} />
           <h1 className="mt-3 font-display text-5xl leading-none text-ink sm:text-6xl">{artist.name}</h1>
+          <PredictionEstimateLink rows={estimateRows} />
           {next ? (
             <div className="mt-3">
               <Countdown iso={`${next.date}T00:00:00Z`} label={nextDateLabel(region)} />
@@ -242,6 +246,12 @@ export default async function BandPage({
       ) : null}
 
       <SignalLog signals={record.signals} region={region} />
+      <PredictionEstimateSection
+        rows={estimateRows}
+        watchType={artist.watchType}
+        europeTouring={record.upcoming.length > 0}
+        usTouring={record.upcomingUs.length > 0}
+      />
 
       <QuickAnswers items={faqItems} />
 

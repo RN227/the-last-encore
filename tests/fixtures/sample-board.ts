@@ -154,6 +154,7 @@ export const sampleOasisRecord: BandRecord = {
     signal({ id: "oasis-1", title: "Oasis confirm Live '27 stadium run", credibility: 100 }),
   ],
   nextOnSaleAt: null,
+  prediction: null,
 };
 
 export const sampleMetallicaRecord: BandRecord = {
@@ -201,6 +202,7 @@ export const sampleMetallicaRecord: BandRecord = {
   },
   signals: [],
   nextOnSaleAt: null,
+  prediction: null,
 };
 
 export const samplePlantRecord: BandRecord = {
@@ -264,6 +266,7 @@ export const samplePlantRecord: BandRecord = {
   },
   signals: [],
   nextOnSaleAt: null,
+  prediction: null,
 };
 
 export const sampleQuietRecord: BandRecord = {
@@ -296,6 +299,7 @@ export const sampleQuietRecord: BandRecord = {
   },
   signals: [],
   nextOnSaleAt: null,
+  prediction: null,
 };
 
 export const sampleFloydRecord: BandRecord = {
