@@ -25,7 +25,11 @@ import {
   regionHref,
   statusForRegion,
 } from "@/lib/board";
-import { PREDICTION_METHODOLOGY_BLURB, predictionCardLabel } from "@/lib/prediction";
+import {
+  PREDICTION_METHODOLOGY_BLURB,
+  predictionCardLabel,
+  predictionForBoardRegion,
+} from "@/lib/prediction";
 import { bandFaqItems, bandPageJsonLd, bandPageMetadata } from "@/lib/seo";
 import type { LastPlayed, LastUsShow } from "@/lib/schema";
 
@@ -124,20 +128,23 @@ export default async function BandPage({
               <Countdown iso={`${next.date}T00:00:00Z`} label={nextDateLabel(region)} />
             </div>
           ) : null}
-          {record.prediction ? (
-            <div className="mt-5 max-w-xl">
-              <p className="font-display text-[1.85rem] leading-none text-ink">
-                {predictionCardLabel(record.prediction.score)}
-              </p>
-              <p className="mt-2 text-sm leading-6 text-muted">{record.prediction.why}</p>
-              <p className="label-mono mt-3 text-muted">Our estimate from press signals, not an announcement.</p>
-              <details className="mt-3">
-                <summary className="label-mono cursor-pointer text-muted hover:text-ink">How we score this</summary>
-                <p className="mt-2 text-sm leading-6 text-muted">{PREDICTION_METHODOLOGY_BLURB}</p>
-                <p className="mt-2 text-sm leading-6 text-muted">{record.prediction.question}.</p>
-              </details>
-            </div>
-          ) : null}
+          {(() => {
+            const prediction = predictionForBoardRegion(record.prediction, region, artist.watchType);
+            return prediction ? (
+              <div className="mt-5 max-w-xl">
+                <p className="font-display text-[1.85rem] leading-none text-ink">
+                  {predictionCardLabel(prediction.score)}
+                </p>
+                <p className="mt-2 text-sm leading-6 text-muted">{prediction.why}</p>
+                <p className="label-mono mt-3 text-muted">Our estimate from press signals, not an announcement.</p>
+                <details className="mt-3">
+                  <summary className="label-mono cursor-pointer text-muted hover:text-ink">How we score this</summary>
+                  <p className="mt-2 text-sm leading-6 text-muted">{PREDICTION_METHODOLOGY_BLURB}</p>
+                  <p className="mt-2 text-sm leading-6 text-muted">{prediction.question}.</p>
+                </details>
+              </div>
+            ) : null;
+          })()}
           <div className="mt-5 flex flex-wrap gap-x-3 gap-y-0">
             <a
               href={artist.officialUrls.site}

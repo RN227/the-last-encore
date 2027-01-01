@@ -116,25 +116,37 @@ export const lastUsShowSchema = z.object({
   note: z.string().min(1),
 });
 
+export const predictionScopeSchema = z.enum(["europe", "us", "global"]);
+
 export const predictionInputsSchema = z.object({
   watchType: watchTypeSchema,
+  scope: predictionScopeSchema,
   baseRate: z.number(),
   signalHeat: z.number(),
   corroborationBonus: z.number(),
   retirementPenalty: z.number(),
   lastShowDaysAgo: z.number().nullable(),
-  majorPressLast30Days: z.number().int().min(0),
+  majorPressLast90Days: z.number().int().min(0),
   independentMajorSources: z.number().int().min(0),
   halfLifeDays: z.number().positive(),
+  signalCountUsed: z.number().int().min(0),
 });
 
-export const actPredictionSchema = z.object({
+export const regionalPredictionSchema = z.object({
+  scope: predictionScopeSchema,
   score: z.number().int().min(0).max(100),
   question: z.string().min(1),
   why: z.string().min(1),
   reasons: z.array(z.string().min(1)).min(1).max(5),
   computedAt: z.string().min(1),
   inputs: predictionInputsSchema,
+});
+
+export const bandPredictionSchema = z.object({
+  computedAt: z.string().min(1),
+  global: regionalPredictionSchema.nullable(),
+  europe: regionalPredictionSchema.nullable(),
+  us: regionalPredictionSchema.nullable(),
 });
 
 export const bandRecordSchema = z.object({
@@ -149,7 +161,7 @@ export const bandRecordSchema = z.object({
   lastUsShow: lastUsShowSchema,
   signals: z.array(signalSchema),
   nextOnSaleAt: z.string().nullable(),
-  prediction: actPredictionSchema.nullable().optional(),
+  prediction: bandPredictionSchema.nullable().optional(),
 });
 
 export const bandsFileSchema = z.object({
@@ -169,5 +181,7 @@ export type LastUsShow = z.infer<typeof lastUsShowSchema>;
 export type BandRecord = z.infer<typeof bandRecordSchema>;
 export type BandsFile = z.infer<typeof bandsFileSchema>;
 export type OnboardingStatus = z.infer<typeof onboardingStatusSchema>;
-export type ActPrediction = z.infer<typeof actPredictionSchema>;
+export type RegionalPrediction = z.infer<typeof regionalPredictionSchema>;
+export type BandPrediction = z.infer<typeof bandPredictionSchema>;
 export type PredictionInputs = z.infer<typeof predictionInputsSchema>;
+export type PredictionScope = z.infer<typeof predictionScopeSchema>;

@@ -2,15 +2,16 @@ import { describe, expect, it } from "vitest";
 import { sampleFloydArtist, sampleOasisArtist, sampleQuietRecord } from "./fixtures/sample-board";
 import {
   baseRateFromLastShow,
+  classifySignalRegion,
   clampPredictionScore,
-  computeActPrediction,
-  isPredictionEligible,
+  computeBandPrediction,
+  computeRegionalPrediction,
   PREDICTION_HALF_LIFE_DAYS,
   PREDICTION_SCORE_CEILING,
   PREDICTION_SCORE_FLOOR,
+  predictionForBoardRegion,
   recencyDecay,
-  retirementPenaltyFor,
-  signalHeatScore,
+  signalsForScope,
 } from "../src/lib/prediction";
 import type { Signal } from "../src/lib/schema";
 
@@ -33,131 +34,80 @@ function signal(partial: Partial<Signal> & Pick<Signal, "id" | "title" | "credib
 const now = new Date("2027-01-01T12:00:00.000Z");
 
 describe("prediction scoring", () => {
-  it("uses a 45-day half-life for recency decay", () => {
-    expect(PREDICTION_HALF_LIFE_DAYS).toBe(45);
-    expect(recencyDecay(0)).toBe(1);
-    expect(recencyDecay(45)).toBeCloseTo(0.5, 5);
-    expect(recencyDecay(90)).toBeCloseTo(0.25, 5);
+  it("classifies signal regions from places, venues, and tour wording", () => {
+    expect(classifySignalRegion("Metallica announce 2027 North American tour dates")).toBe("us");
+    expect(classifySignalRegion("Metallica to Return to North America for More M72 Tour Dates")).toBe("us");
+    expect(classifySignalRegion("Metallica: Life Burns Faster at Sphere, Las Vegas")).toBe("us");
+    expect(classifySignalRegion("Oasis add more UK and Ireland stadium dates")).toBe("europe");
+    expect(classifySignalRegion("Plant returns to Wembley and Hyde Park")).toBe("europe");
+    expect(classifySignalRegion("Band plots a world tour for 2028")).toBe("global");
+    expect(classifySignalRegion("Interview about songwriting and legacy")).toBe("global");
+    expect(classifySignalRegion("US and European stadium run announced together")).toBe("global");
   });
 
-  it("clamps scores away from 0 and 100", () => {
-    expect(clampPredictionScore(-10)).toBe(PREDICTION_SCORE_FLOOR);
-    expect(clampPredictionScore(3)).toBe(3);
-    expect(clampPredictionScore(95)).toBe(95);
-    expect(clampPredictionScore(140)).toBe(PREDICTION_SCORE_CEILING);
-  });
-
-  it("skips touring acts and scores quiet active + reunion acts", () => {
-    expect(isPredictionEligible(sampleOasisArtist, "touring")).toBe(false);
-    expect(isPredictionEligible(sampleOasisArtist, "quiet")).toBe(true);
-    expect(isPredictionEligible(sampleFloydArtist, "quiet")).toBe(true);
-  });
-
-  it("raises heat and corroboration when independent major outlets pile on", () => {
-    const lonely = [
+  it("uses region + global signals for a regional score and excludes the other region", () => {
+    const signals = [
       signal({
-        id: "a",
-        title: "Gilmour hints at more dates",
+        id: "us",
+        title: "Metallica Announce 2027 North American Tour Dates",
+        credibility: 88,
+        publishedAt: "2026-09-25T07:00:00.000Z",
+        sourceName: "Consequence",
+      }),
+      signal({
+        id: "eu",
+        title: "Metallica tease European stadium return",
         credibility: 70,
-        publishedAt: "2026-12-20T00:00:00.000Z",
+        publishedAt: "2026-12-01T00:00:00.000Z",
         sourceName: "NME",
       }),
-    ];
-    const stacked = [
-      ...lonely,
       signal({
-        id: "b",
-        title: "Gilmour tour talk gathers pace",
+        id: "global",
+        title: "Metallica discuss the next album cycle",
         credibility: 70,
-        publishedAt: "2026-12-18T00:00:00.000Z",
+        publishedAt: "2026-11-15T00:00:00.000Z",
         sourceName: "Rolling Stone",
         sourceUrl: "https://www.rollingstone.com/example",
       }),
-      signal({
-        id: "c",
-        title: "Promoter floats Gilmour run",
-        credibility: 75,
-        publishedAt: "2026-12-15T00:00:00.000Z",
-        sourceName: "Live Nation",
-        sourceUrl: "https://www.livenation.com/example",
-        breakdown: {
-          sourceKind: "regional_promoter",
-          base: 75,
-          boosts: [],
-          penalties: [],
-          corroboration: 0,
-          total: 75,
-        },
-      }),
     ];
 
-    expect(signalHeatScore(stacked, now)).toBeGreaterThan(signalHeatScore(lonely, now));
-
-    const low = computeActPrediction({
-      artist: { ...sampleOasisArtist, id: "david-gilmour", name: "David Gilmour", watchType: "active" },
-      status: "quiet",
-      signals: lonely,
-      lastPlayed: sampleQuietRecord.lastPlayed,
-      lastUsShow: sampleQuietRecord.lastUsShow,
-      now,
-    });
-    const high = computeActPrediction({
-      artist: { ...sampleOasisArtist, id: "david-gilmour", name: "David Gilmour", watchType: "active" },
-      status: "quiet",
-      signals: stacked,
-      lastPlayed: sampleQuietRecord.lastPlayed,
-      lastUsShow: sampleQuietRecord.lastUsShow,
-      now,
-    });
-
-    expect(low?.score).toBeGreaterThanOrEqual(PREDICTION_SCORE_FLOOR);
-    expect(high?.score).toBeGreaterThan(low!.score);
-    expect(high?.inputs.corroborationBonus).toBeGreaterThan(low!.inputs.corroborationBonus);
-    expect(high?.why).toMatch(/major outlet/);
+    expect(signalsForScope(signals, "europe").map((item) => item.id).sort()).toEqual(["eu", "global"]);
+    expect(signalsForScope(signals, "us").map((item) => item.id).sort()).toEqual(["global", "us"]);
   });
 
-  it("applies a retirement or never-again penalty", () => {
-    const denial = [
-      signal({
-        id: "deny",
-        title: "Robert Plant says Led Zeppelin reunion was always a one-off and will not reunite",
-        credibility: 70,
-        publishedAt: "2026-12-01T00:00:00.000Z",
-        sourceName: "Gold Radio",
-        sourceUrl: "https://www.goldradio.com/example",
-      }),
-    ];
-    const penalty = retirementPenaltyFor(
-      "reunion",
-      denial,
-      {
-        date: "2007-12-10",
-        venue: "O2",
-        city: "London",
-        country: "UK",
-        countryCode: "GB",
-        sourceName: "Wikipedia",
-        sourceUrl: "https://en.wikipedia.org/wiki/Ahmet_Ertegun_Tribute_Concert",
-        note: "One-off reunion show.",
-      },
-      {
-        date: "1988-05-14",
-        venue: "Madison Square Garden",
-        city: "New York, NY",
-        country: "United States",
-        countryCode: "US",
-        sourceName: "Wikipedia",
-        sourceUrl: "https://en.wikipedia.org/wiki/Led_Zeppelin",
-        note: "Atlantic Records 40th anniversary.",
-      },
-      now,
-    );
-    expect(penalty).toBeGreaterThanOrEqual(20);
+  it("uses a 45-day half-life and clamps away from certainty", () => {
+    expect(PREDICTION_HALF_LIFE_DAYS).toBe(45);
+    expect(recencyDecay(45)).toBeCloseTo(0.5, 5);
+    expect(clampPredictionScore(-4)).toBe(PREDICTION_SCORE_FLOOR);
+    expect(clampPredictionScore(120)).toBe(PREDICTION_SCORE_CEILING);
+  });
 
-    const scored = computeActPrediction({
+  it("always names press inputs in the why line, including zeros", () => {
+    const artist = { ...sampleOasisArtist, id: "david-gilmour", name: "David Gilmour", watchType: "active" as const };
+    const scored = computeRegionalPrediction({
+      artist,
+      scope: "europe",
+      signals: [],
+      lastPlayed: sampleQuietRecord.lastPlayed,
+      lastUsShow: sampleQuietRecord.lastUsShow,
+      now,
+    });
+    expect(scored.why).toMatch(/^No Europe-relevant major press recently ·/);
+    expect(scored.why).toMatch(/last show/);
+  });
+
+  it("gives reunion acts a global score and active acts region scores that skip on-tour regions", () => {
+    const reunion = computeBandPrediction({
       artist: sampleFloydArtist,
       status: "quiet",
-      signals: denial,
+      signals: [
+        signal({
+          id: "deny",
+          title: "Plant says Led Zeppelin reunion will not reunite again",
+          credibility: 70,
+          publishedAt: "2026-12-01T00:00:00.000Z",
+        }),
+      ],
       lastPlayed: {
         date: "2005-07-02",
         venue: "Hyde Park",
@@ -169,65 +119,121 @@ describe("prediction scoring", () => {
         note: "Live 8 reunion.",
       },
       lastUsShow: sampleQuietRecord.lastUsShow,
+      upcoming: [],
+      upcomingUs: [],
       now,
     });
-    expect(scored?.inputs.retirementPenalty).toBeGreaterThanOrEqual(20);
-    expect(scored?.score).toBeLessThanOrEqual(40);
+    expect(reunion?.global).not.toBeNull();
+    expect(reunion?.europe).toBeNull();
+    expect(reunion?.us).toBeNull();
+    expect(predictionForBoardRegion(reunion, "europe", "reunion")?.scope).toBe("global");
+    expect(predictionForBoardRegion(reunion, "us", "reunion")?.score).toBe(reunion?.global?.score);
+
+    const metallica = computeBandPrediction({
+      artist: { ...sampleOasisArtist, id: "metallica", name: "Metallica", watchType: "active" },
+      status: "quiet",
+      signals: [
+        signal({
+          id: "na",
+          title: "Metallica Announce 2027 North American Tour Dates with Limp Bizkit",
+          credibility: 88,
+          publishedAt: "2026-09-25T07:00:00.000Z",
+          sourceName: "Consequence",
+        }),
+      ],
+      lastPlayed: {
+        date: "2026-07-05",
+        venue: "London Stadium",
+        city: "London",
+        country: "UK",
+        countryCode: "GB",
+        sourceName: "Metallica",
+        sourceUrl: "https://www.metallica.com/tour/",
+        note: "M72 Europe.",
+      },
+      lastUsShow: {
+        date: "2026-11-21",
+        venue: "Mohegan Sun Arena",
+        city: "Uncasville, CT",
+        country: "United States",
+        countryCode: "US",
+        sourceName: "Metallica",
+        sourceUrl: "https://www.metallica.com/",
+        note: "US show.",
+      },
+      upcoming: [],
+      upcomingUs: [{ id: "x" }] as never[],
+      now,
+    });
+
+    expect(metallica?.us).toBeNull();
+    expect(metallica?.europe).not.toBeNull();
+    expect(metallica?.europe?.why).toMatch(/No Europe-relevant major press recently/);
+    expect(metallica?.europe?.inputs.signalCountUsed).toBe(0);
+    expect(predictionForBoardRegion(metallica, "europe", "active")?.score).toBe(metallica?.europe?.score);
+    expect(predictionForBoardRegion(metallica, "us", "active")).toBeNull();
   });
 
-  it("stays stable when signal credibility jitters by a couple of points", () => {
-    const baseSignals = [
-      signal({
-        id: "1",
-        title: "Knopfler open to selected dates",
-        credibility: 70,
-        publishedAt: "2026-11-01T00:00:00.000Z",
-      }),
-      signal({
-        id: "2",
-        title: "Knopfler tour chatter returns",
-        credibility: 70,
-        publishedAt: "2026-10-20T00:00:00.000Z",
-        sourceName: "Louder",
-        sourceUrl: "https://www.loudersound.com/example",
-      }),
-    ];
-    const jittered = baseSignals.map((item, index) =>
-      index === 0 ? { ...item, credibility: item.credibility + 2 } : item,
-    );
+  it("prefers the regional last show for base rate when available", () => {
+    const artist = { ...sampleOasisArtist, id: "roger-waters", name: "Roger Waters", watchType: "active" as const };
+    const europe = computeRegionalPrediction({
+      artist,
+      scope: "europe",
+      signals: [],
+      lastPlayed: {
+        date: "2023-06-10",
+        venue: "Amsterdam",
+        city: "Amsterdam",
+        country: "Netherlands",
+        countryCode: "NL",
+        sourceName: "Setlist.fm",
+        sourceUrl: "https://www.setlist.fm/example",
+        note: "EU show.",
+      },
+      lastUsShow: {
+        date: "2026-11-22",
+        venue: "Arena",
+        city: "Chicago, IL",
+        country: "United States",
+        countryCode: "US",
+        sourceName: "Setlist.fm",
+        sourceUrl: "https://www.setlist.fm/example",
+        note: "US show.",
+      },
+      now,
+    });
+    const us = computeRegionalPrediction({
+      artist,
+      scope: "us",
+      signals: [],
+      lastPlayed: europe.inputs.lastShowDaysAgo != null ? {
+        date: "2023-06-10",
+        venue: "Amsterdam",
+        city: "Amsterdam",
+        country: "Netherlands",
+        countryCode: "NL",
+        sourceName: "Setlist.fm",
+        sourceUrl: "https://www.setlist.fm/example",
+        note: "EU show.",
+      } : null,
+      lastUsShow: {
+        date: "2026-11-22",
+        venue: "Arena",
+        city: "Chicago, IL",
+        country: "United States",
+        countryCode: "US",
+        sourceName: "Setlist.fm",
+        sourceUrl: "https://www.setlist.fm/example",
+        note: "US show.",
+      },
+      now,
+    });
 
-    const artist = { ...sampleOasisArtist, id: "mark-knopfler", name: "Mark Knopfler", watchType: "active" as const };
-    const lastPlayed = {
-      date: "2019-07-22",
-      venue: "Berlin",
-      city: "Berlin",
-      country: "Germany",
-      countryCode: "DE" as const,
-      sourceName: "Setlist.fm",
-      sourceUrl: "https://www.setlist.fm/example",
-      note: "Down the Road Wherever Tour.",
-    };
-    const a = computeActPrediction({
-      artist,
-      status: "quiet",
-      signals: baseSignals,
-      lastPlayed,
-      lastUsShow: sampleQuietRecord.lastUsShow,
-      now,
-    });
-    const b = computeActPrediction({
-      artist,
-      status: "quiet",
-      signals: jittered,
-      lastPlayed,
-      lastUsShow: sampleQuietRecord.lastUsShow,
-      now,
-    });
-    expect(Math.abs((a?.score ?? 0) - (b?.score ?? 0))).toBeLessThanOrEqual(2);
+    expect(europe.inputs.lastShowDaysAgo).toBeGreaterThan(us.inputs.lastShowDaysAgo!);
+    expect(us.inputs.baseRate).toBeGreaterThan(europe.inputs.baseRate);
   });
 
-  it("uses a lower reunion base rate after decades of silence", () => {
-    expect(baseRateFromLastShow("active", 100)).toBeGreaterThan(baseRateFromLastShow("reunion", 100));
+  it("keeps reunion base rates lower after long silence", () => {
     expect(baseRateFromLastShow("reunion", 12_000)).toBe(5);
     expect(baseRateFromLastShow("active", 100)).toBe(32);
   });

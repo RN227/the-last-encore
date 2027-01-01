@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { ARTISTS, assertArtistRegistryIntegrity } from "../src/lib/artists";
-import { computeActPrediction, type PredictionLogEntry } from "../src/lib/prediction";
+import { computeBandPrediction, predictionLogEntries, type PredictionLogEntry } from "../src/lib/prediction";
 import { bandsFileSchema } from "../src/lib/schema";
 
 const BOARD_PATH = path.join(process.cwd(), "data", "bands.json");
@@ -16,12 +16,14 @@ async function main() {
   const bands = board.bands.map((record) => {
     const artist = ARTISTS.find((item) => item.id === record.artistId);
     if (!artist) throw new Error(`Missing artist ${record.artistId}`);
-    const prediction = computeActPrediction({
+    const prediction = computeBandPrediction({
       artist,
       status: record.status,
       signals: record.signals,
       lastPlayed: record.lastPlayed,
       lastUsShow: record.lastUsShow,
+      upcoming: record.upcoming,
+      upcomingUs: record.upcomingUs,
       now,
     });
     return { ...record, prediction };
@@ -33,16 +35,7 @@ async function main() {
   });
   await writeFile(BOARD_PATH, `${JSON.stringify(payload, null, 2)}\n`, "utf8");
 
-  const entries: PredictionLogEntry[] = bands
-    .filter((band) => band.prediction)
-    .map((band) => ({
-      artistId: band.artistId,
-      question: band.prediction!.question,
-      score: band.prediction!.score,
-      computedAt: band.prediction!.computedAt,
-      why: band.prediction!.why,
-      inputs: band.prediction!.inputs,
-    }));
+  const entries = bands.flatMap((band) => predictionLogEntries(band.artistId, band.prediction ?? null));
 
   let existing: PredictionLogEntry[] = [];
   try {
@@ -56,7 +49,7 @@ async function main() {
   await writeFile(LOG_PATH, `${JSON.stringify({ entries: [...existing, ...entries] }, null, 2)}\n`, "utf8");
 
   for (const entry of entries) {
-    console.log(`${entry.artistId}: ${entry.score}% · ${entry.why}`);
+    console.log(`${entry.artistId} [${entry.region}]: ${entry.score}% · ${entry.why}`);
   }
 }
 

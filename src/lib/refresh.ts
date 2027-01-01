@@ -39,7 +39,7 @@ import {
 } from "./schema";
 import { fetchLastEuropeanSetlist } from "./setlistfm";
 import { buildVerdict, deriveStatus } from "./status";
-import { computeActPrediction, type PredictionLogEntry } from "./prediction";
+import { computeBandPrediction, predictionLogEntries, type PredictionLogEntry } from "./prediction";
 import { fetchTicketmasterEvents, TicketmasterHttpError } from "./ticketmaster";
 
 type HistoryFile = {
@@ -453,12 +453,14 @@ export async function refreshBoard(options?: {
         .filter((value): value is string => Boolean(value))
         .sort()[0] ?? null;
     const lastUsShow = lastUsShowFor(artist.id);
-    const prediction = computeActPrediction({
+    const prediction = computeBandPrediction({
       artist,
       status,
       signals,
       lastPlayed,
       lastUsShow,
+      upcoming,
+      upcomingUs,
     });
 
     bands.push({
@@ -512,17 +514,10 @@ export async function refreshBoard(options?: {
   await mkdir(path.dirname(outPath), { recursive: true });
   await writeFile(outPath, `${JSON.stringify(payload, null, 2)}\n`, "utf8");
 
-  const predictionLogEntries: PredictionLogEntry[] = bands
-    .filter((band) => band.prediction)
-    .map((band) => ({
-      artistId: band.artistId,
-      question: band.prediction!.question,
-      score: band.prediction!.score,
-      computedAt: band.prediction!.computedAt,
-      why: band.prediction!.why,
-      inputs: band.prediction!.inputs,
-    }));
-  await appendPredictionsLog(predictionLogEntries);
+  const logEntries: PredictionLogEntry[] = bands.flatMap((band) =>
+    predictionLogEntries(band.artistId, band.prediction ?? null),
+  );
+  await appendPredictionsLog(logEntries);
 
   const summary: BoardScanSummary = {
     scannedAt,

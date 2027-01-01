@@ -1,147 +1,297 @@
 {
   "entries": [
     {
-      "artistId": "mark-knopfler",
-      "question": "Chance of a tour being announced in the next 12 months",
-      "score": 3,
+      "artistId": "robert-plant",
+      "region": "us",
+      "question": "Chance of a US tour being announced in the next 12 months",
+      "score": 51,
       "computedAt": "2027-01-01T12:26:29.853Z",
-      "why": "no recent major-press signals · last show 7 years ago · history notes retirement or never-again language",
+      "why": "2 major outlets on US dates in the last 90 days · last show 3 months ago",
       "inputs": {
         "watchType": "active",
+        "scope": "us",
+        "baseRate": 32,
+        "signalHeat": 14,
+        "corroborationBonus": 5,
+        "retirementPenalty": 0,
+        "lastShowDaysAgo": 79,
+        "majorPressLast90Days": 2,
+        "independentMajorSources": 2,
+        "halfLifeDays": 45,
+        "signalCountUsed": 4
+      }
+    },
+    {
+      "artistId": "eric-clapton",
+      "region": "us",
+      "question": "Chance of a US tour being announced in the next 12 months",
+      "score": 42,
+      "computedAt": "2027-01-01T12:26:29.853Z",
+      "why": "1 major outlet on US dates in the last 90 days · last show 3 months ago",
+      "inputs": {
+        "watchType": "active",
+        "scope": "us",
+        "baseRate": 32,
+        "signalHeat": 10,
+        "corroborationBonus": 0,
+        "retirementPenalty": 0,
+        "lastShowDaysAgo": 97,
+        "majorPressLast90Days": 1,
+        "independentMajorSources": 1,
+        "halfLifeDays": 45,
+        "signalCountUsed": 3
+      }
+    },
+    {
+      "artistId": "mark-knopfler",
+      "region": "europe",
+      "question": "Chance of a Europe/UK tour being announced in the next 12 months",
+      "score": 3,
+      "computedAt": "2027-01-01T12:26:29.853Z",
+      "why": "No Europe-relevant major press recently · last show 7 years ago · history notes retirement or never-again language",
+      "inputs": {
+        "watchType": "active",
+        "scope": "europe",
+        "baseRate": 8,
+        "signalHeat": 0,
+        "corroborationBonus": 0,
+        "retirementPenalty": 8,
+        "lastShowDaysAgo": 2721,
+        "majorPressLast90Days": 0,
+        "independentMajorSources": 0,
+        "halfLifeDays": 45,
+        "signalCountUsed": 0
+      }
+    },
+    {
+      "artistId": "mark-knopfler",
+      "region": "us",
+      "question": "Chance of a US tour being announced in the next 12 months",
+      "score": 3,
+      "computedAt": "2027-01-01T12:26:29.853Z",
+      "why": "No US-relevant major press recently · last show 7 years ago · history notes retirement or never-again language",
+      "inputs": {
+        "watchType": "active",
+        "scope": "us",
         "baseRate": 8,
         "signalHeat": 0,
         "corroborationBonus": 0,
         "retirementPenalty": 8,
         "lastShowDaysAgo": 2656,
-        "majorPressLast30Days": 0,
+        "majorPressLast90Days": 0,
         "independentMajorSources": 0,
-        "halfLifeDays": 45
+        "halfLifeDays": 45,
+        "signalCountUsed": 0
       }
     },
     {
       "artistId": "david-gilmour",
-      "question": "Chance of a tour being announced in the next 12 months",
+      "region": "europe",
+      "question": "Chance of a Europe/UK tour being announced in the next 12 months",
       "score": 16,
       "computedAt": "2027-01-01T12:26:29.853Z",
-      "why": "no recent major-press signals · last show 2 years ago",
+      "why": "No Europe-relevant major press recently · last show 2 years ago",
       "inputs": {
         "watchType": "active",
+        "scope": "europe",
+        "baseRate": 16,
+        "signalHeat": 0,
+        "corroborationBonus": 0,
+        "retirementPenalty": 0,
+        "lastShowDaysAgo": 809,
+        "majorPressLast90Days": 0,
+        "independentMajorSources": 0,
+        "halfLifeDays": 45,
+        "signalCountUsed": 0
+      }
+    },
+    {
+      "artistId": "david-gilmour",
+      "region": "us",
+      "question": "Chance of a US tour being announced in the next 12 months",
+      "score": 16,
+      "computedAt": "2027-01-01T12:26:29.853Z",
+      "why": "No US-relevant major press recently · last show 2 years ago",
+      "inputs": {
+        "watchType": "active",
+        "scope": "us",
         "baseRate": 16,
         "signalHeat": 0,
         "corroborationBonus": 0,
         "retirementPenalty": 0,
         "lastShowDaysAgo": 783,
-        "majorPressLast30Days": 0,
+        "majorPressLast90Days": 0,
         "independentMajorSources": 0,
-        "halfLifeDays": 45
+        "halfLifeDays": 45,
+        "signalCountUsed": 0
       }
     },
     {
       "artistId": "roger-waters",
-      "question": "Chance of a tour being announced in the next 12 months",
-      "score": 32,
+      "region": "europe",
+      "question": "Chance of a Europe/UK tour being announced in the next 12 months",
+      "score": 16,
       "computedAt": "2027-01-01T12:26:29.853Z",
-      "why": "no recent major-press signals · last show 1 month ago",
+      "why": "No Europe-relevant major press recently · last show 4 years ago",
       "inputs": {
         "watchType": "active",
+        "scope": "europe",
+        "baseRate": 16,
+        "signalHeat": 0,
+        "corroborationBonus": 0,
+        "retirementPenalty": 0,
+        "lastShowDaysAgo": 1302,
+        "majorPressLast90Days": 0,
+        "independentMajorSources": 0,
+        "halfLifeDays": 45,
+        "signalCountUsed": 0
+      }
+    },
+    {
+      "artistId": "roger-waters",
+      "region": "us",
+      "question": "Chance of a US tour being announced in the next 12 months",
+      "score": 32,
+      "computedAt": "2027-01-01T12:26:29.853Z",
+      "why": "No US-relevant major press recently · last show 1 month ago",
+      "inputs": {
+        "watchType": "active",
+        "scope": "us",
         "baseRate": 32,
         "signalHeat": 0,
         "corroborationBonus": 0,
         "retirementPenalty": 0,
         "lastShowDaysAgo": 41,
-        "majorPressLast30Days": 0,
+        "majorPressLast90Days": 0,
         "independentMajorSources": 0,
-        "halfLifeDays": 45
+        "halfLifeDays": 45,
+        "signalCountUsed": 0
       }
     },
     {
       "artistId": "metallica",
-      "question": "Chance of a tour being announced in the next 12 months",
-      "score": 53,
+      "region": "europe",
+      "question": "Chance of a Europe/UK tour being announced in the next 12 months",
+      "score": 34,
       "computedAt": "2027-01-01T12:26:29.853Z",
-      "why": "last show 1 month ago",
+      "why": "No Europe-relevant major press recently · last show 6 months ago",
       "inputs": {
         "watchType": "active",
-        "baseRate": 32,
-        "signalHeat": 21,
+        "scope": "europe",
+        "baseRate": 28,
+        "signalHeat": 6,
         "corroborationBonus": 0,
         "retirementPenalty": 0,
-        "lastShowDaysAgo": 42,
-        "majorPressLast30Days": 0,
+        "lastShowDaysAgo": 181,
+        "majorPressLast90Days": 0,
         "independentMajorSources": 0,
-        "halfLifeDays": 45
+        "halfLifeDays": 45,
+        "signalCountUsed": 3
       }
     },
     {
       "artistId": "guns-n-roses",
-      "question": "Chance of a tour being announced in the next 12 months",
-      "score": 32,
+      "region": "europe",
+      "question": "Chance of a Europe/UK tour being announced in the next 12 months",
+      "score": 28,
       "computedAt": "2027-01-01T12:26:29.853Z",
-      "why": "no recent major-press signals · last show 2 months ago",
+      "why": "No Europe-relevant major press recently · last show 6 months ago",
       "inputs": {
         "watchType": "active",
+        "scope": "europe",
+        "baseRate": 28,
+        "signalHeat": 0,
+        "corroborationBonus": 0,
+        "retirementPenalty": 0,
+        "lastShowDaysAgo": 183,
+        "majorPressLast90Days": 0,
+        "independentMajorSources": 0,
+        "halfLifeDays": 45,
+        "signalCountUsed": 1
+      }
+    },
+    {
+      "artistId": "guns-n-roses",
+      "region": "us",
+      "question": "Chance of a US tour being announced in the next 12 months",
+      "score": 32,
+      "computedAt": "2027-01-01T12:26:29.853Z",
+      "why": "No US-relevant major press recently · last show 2 months ago",
+      "inputs": {
+        "watchType": "active",
+        "scope": "us",
         "baseRate": 32,
         "signalHeat": 0,
         "corroborationBonus": 0,
         "retirementPenalty": 0,
         "lastShowDaysAgo": 62,
-        "majorPressLast30Days": 0,
+        "majorPressLast90Days": 0,
         "independentMajorSources": 0,
-        "halfLifeDays": 45
+        "halfLifeDays": 45,
+        "signalCountUsed": 1
       }
     },
     {
       "artistId": "dire-straits",
+      "region": "global",
       "question": "Chance of a reunion being announced in the next 12 months",
       "score": 5,
       "computedAt": "2027-01-01T12:26:29.853Z",
-      "why": "no recent major-press signals · last show 34 years ago",
+      "why": "No reunion-relevant major press recently · last show 34 years ago",
       "inputs": {
         "watchType": "reunion",
+        "scope": "global",
         "baseRate": 5,
         "signalHeat": 0,
         "corroborationBonus": 0,
         "retirementPenalty": 0,
         "lastShowDaysAgo": 12503,
-        "majorPressLast30Days": 0,
+        "majorPressLast90Days": 0,
         "independentMajorSources": 0,
-        "halfLifeDays": 45
+        "halfLifeDays": 45,
+        "signalCountUsed": 1
       }
     },
     {
       "artistId": "pink-floyd",
+      "region": "global",
       "question": "Chance of a reunion being announced in the next 12 months",
       "score": 9,
       "computedAt": "2027-01-01T12:26:29.853Z",
-      "why": "no recent major-press signals · last show 22 years ago",
+      "why": "No reunion-relevant major press recently · last show 22 years ago",
       "inputs": {
         "watchType": "reunion",
+        "scope": "global",
         "baseRate": 6,
         "signalHeat": 3,
         "corroborationBonus": 0,
         "retirementPenalty": 0,
         "lastShowDaysAgo": 7854,
-        "majorPressLast30Days": 0,
+        "majorPressLast90Days": 0,
         "independentMajorSources": 0,
-        "halfLifeDays": 45
+        "halfLifeDays": 45,
+        "signalCountUsed": 1
       }
     },
     {
       "artistId": "led-zeppelin",
+      "region": "global",
       "question": "Chance of a reunion being announced in the next 12 months",
       "score": 3,
       "computedAt": "2027-01-01T12:26:29.853Z",
-      "why": "1 independent major source recently · last show 19 years ago · recent retirement or never-again language in press",
+      "why": "1 major outlet on reunion talk in the last 90 days · last show 19 years ago · recent retirement or never-again language in press",
       "inputs": {
         "watchType": "reunion",
+        "scope": "global",
         "baseRate": 8,
         "signalHeat": 5,
         "corroborationBonus": 0,
         "retirementPenalty": 25,
         "lastShowDaysAgo": 6963,
-        "majorPressLast30Days": 0,
+        "majorPressLast90Days": 1,
         "independentMajorSources": 1,
-        "halfLifeDays": 45
+        "halfLifeDays": 45,
+        "signalCountUsed": 1
       }
     }
   ]
