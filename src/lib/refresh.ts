@@ -3,6 +3,7 @@ import path from "node:path";
 import historyFile from "../../config/history.json";
 import { ARTISTS, assertArtistRegistryIntegrity } from "./artists";
 import {
+  carryDisplayNamesFromPrevious,
   carrySoldOutFromPrevious,
   isTicketmasterConcert,
   isTributeListing,
@@ -387,24 +388,30 @@ export async function refreshBoard(options?: {
     const upcoming = upcomingOnly(
       mergeConcertsByDate(
         artist.id,
-        // Fresh Ticketmaster rows come last for ticket URL / on-sale metadata. soldOut is
-        // carried from previous board data and only cleared by official/partner pages.
-        carrySoldOutFromPrevious(
+        // Fresh Ticketmaster rows come last for ticket URL / on-sale metadata.
+        // soldOut and display names (tour/venue/city) are carried from previous board data.
+        carryDisplayNamesFromPrevious(
           previousDates,
-          [...verifiedDates, ...ticketmasterDates].filter(
-            (concert) => !isTributeListing(`${concert.venue} ${artist.name}`, artist),
+          carrySoldOutFromPrevious(
+            previousDates,
+            [...verifiedDates, ...ticketmasterDates].filter(
+              (concert) => !isTributeListing(`${concert.venue} ${artist.name}`, artist),
+            ),
           ),
         ),
       ),
     );
-    const usPool = carrySoldOutFromPrevious(
+    const usPool = carryDisplayNamesFromPrevious(
       previousUsDates,
-      reconcileUsDatesAfterTicketmasterScan(
+      carrySoldOutFromPrevious(
         previousUsDates,
-        ticketmasterUsDates,
-        ticketmasterScanned,
-      ).filter(
-        (concert) => !isTributeListing(`${concert.venue} ${concert.tourName ?? ""} ${artist.name}`, artist),
+        reconcileUsDatesAfterTicketmasterScan(
+          previousUsDates,
+          ticketmasterUsDates,
+          ticketmasterScanned,
+        ).filter(
+          (concert) => !isTributeListing(`${concert.venue} ${concert.tourName ?? ""} ${artist.name}`, artist),
+        ),
       ),
     );
     const upcomingUs = upcomingOnly(mergeConcertsByDate(artist.id, usPool));

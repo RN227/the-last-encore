@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   canonicalConcertKey,
+  carryDisplayNamesFromPrevious,
   carrySoldOutFromPrevious,
   corroboratedRumour,
   credibilityBand,
@@ -277,6 +278,86 @@ describe("4-stage authenticity engine", () => {
         ticketUrl: "https://www.ticketmaster.co.uk/event/celtic",
       }),
     ]);
+  });
+
+  it("keeps previous tourName and venue/city naming across Ticketmaster rescans", () => {
+    const previous = concert({
+      id: "metallica-2027-06-02-raleigh-nc",
+      date: "2027-06-02",
+      city: "Raleigh, NC",
+      venue: "Carter-Finley Stadium",
+      countryCode: "US",
+      ticketUrl: "https://www.ticketmaster.com/event/old",
+      sourceName: "Ticketmaster",
+      sourceUrl: "https://www.ticketmaster.com/event/old",
+      tourName: "M72 World Tour",
+    });
+    const fresh = concert({
+      id: "metallica-2027-06-02-raleigh-nc",
+      date: "2027-06-02",
+      city: "Raleigh, NC",
+      venue: "Carter Finley Stadium",
+      countryCode: "US",
+      ticketUrl: "https://www.ticketmaster.com/event/new",
+      sourceName: "Ticketmaster",
+      sourceUrl: "https://www.ticketmaster.com/event/new",
+      tourName: "Metallica M72 World Tour",
+      onSale: true,
+    });
+
+    const carried = carryDisplayNamesFromPrevious([previous], [fresh]);
+    const merged = mergeConcertsByDate("metallica", carried);
+    expect(merged).toEqual([
+      expect.objectContaining({
+        venue: "Carter-Finley Stadium",
+        city: "Raleigh, NC",
+        tourName: "M72 World Tour",
+        ticketUrl: "https://www.ticketmaster.com/event/new",
+      }),
+    ]);
+  });
+
+  it("keeps previous venue naming when Ticketmaster shortens the venue title", () => {
+    const previous = concert({
+      date: "2027-06-20",
+      city: "Madison, WI",
+      venue: "Camp Randall Stadium",
+      countryCode: "US",
+      ticketUrl: "https://www.ticketmaster.com/event/old",
+      sourceName: "Ticketmaster",
+      sourceUrl: "https://www.ticketmaster.com/event/old",
+      tourName: "Life Burns Faster",
+    });
+    const fresh = concert({
+      date: "2027-06-20",
+      city: "Madison, WI",
+      venue: "Camp Randall",
+      countryCode: "US",
+      ticketUrl: "https://www.ticketmaster.com/event/new",
+      sourceName: "Ticketmaster",
+      sourceUrl: "https://www.ticketmaster.com/event/new",
+      tourName: "Metallica: Life Burns Faster",
+    });
+
+    expect(carryDisplayNamesFromPrevious([previous], [fresh])[0]).toMatchObject({
+      venue: "Camp Randall Stadium",
+      tourName: "Life Burns Faster",
+      ticketUrl: "https://www.ticketmaster.com/event/new",
+    });
+  });
+
+  it("does not invent previous naming for brand-new shows", () => {
+    const fresh = concert({
+      date: "2027-09-01",
+      city: "Seattle, WA",
+      venue: "Lumen Field",
+      countryCode: "US",
+      ticketUrl: "https://www.ticketmaster.com/event/sea",
+      sourceName: "Ticketmaster",
+      sourceUrl: "https://www.ticketmaster.com/event/sea",
+      tourName: "Life Burns Faster",
+    });
+    expect(carryDisplayNamesFromPrevious([], [fresh])[0]).toEqual(fresh);
   });
 
   it("keeps prior sold-out when no fresh source covers the date", () => {

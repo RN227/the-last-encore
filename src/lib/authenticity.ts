@@ -247,6 +247,48 @@ export function carrySoldOutFromPrevious(previous: Concert[], next: Concert[]): 
   });
 }
 
+function displayMatchKey(concert: Pick<Concert, "date" | "city">): string {
+  return `${concert.date}|${normalizeCity(concert.city)}`;
+}
+
+function pickPreviousDisplay(previous: Concert[], concert: Concert): Concert | undefined {
+  const byId = previous.find((row) => row.id === concert.id);
+  if (byId) return byId;
+  const key = displayMatchKey(concert);
+  const matches = previous.filter((row) => displayMatchKey(row) === key);
+  if (matches.length === 0) return undefined;
+  return matches.find((row) => !isTicketmasterConcert(row)) ?? matches[0];
+}
+
+/**
+ * Keep tourName / venue / city stable across rescans for the same show (matched by id or
+ * date+city). Previous non-empty values win; new shows keep their incoming naming.
+ */
+export function carryDisplayNamesFromPrevious(previous: Concert[], next: Concert[]): Concert[] {
+  if (previous.length === 0) return next;
+
+  return next.map((concert) => {
+    const prior = pickPreviousDisplay(previous, concert);
+    if (!prior) return concert;
+
+    const venue = prior.venue.trim() ? prior.venue : concert.venue;
+    const city = prior.city.trim() ? prior.city : concert.city;
+    const priorTour = prior.tourName?.trim();
+    const tourName = priorTour || concert.tourName;
+
+    if (venue === concert.venue && city === concert.city && tourName === concert.tourName) {
+      return concert;
+    }
+
+    return {
+      ...concert,
+      venue,
+      city,
+      ...(tourName ? { tourName } : {}),
+    };
+  });
+}
+
 function pickOnSaleAt(concerts: Concert[]): string | null {
   const values = concerts
     .map((concert) => concert.onSaleAt)
