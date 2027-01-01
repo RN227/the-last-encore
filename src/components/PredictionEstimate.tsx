@@ -22,7 +22,9 @@ export function PredictionEstimate({ rows }: { rows: RegionalPrediction[] }) {
       </div>
 
       <details className="mt-2 max-w-2xl">
-        <summary className="tap-target label-mono cursor-pointer text-muted hover:text-ink">Why?</summary>
+        <summary className="tap-target cursor-pointer font-mono text-[11px] leading-none tracking-wide text-muted hover:text-ink">
+          Why?
+        </summary>
         <div className="mt-3 space-y-4 border-t border-hairline pt-3">
           {rows.map((row) => (
             <div key={`${row.scope}-reasons`}>
