@@ -2,7 +2,13 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import historyFile from "../../config/history.json";
 import { ARTISTS, assertArtistRegistryIntegrity } from "./artists";
-import { isTributeListing, mergeConcertsByDate } from "./authenticity";
+import {
+  isTicketmasterConcert,
+  isTributeListing,
+  mergeConcertsByDate,
+  normalizeCity,
+  reconcileUsDatesAfterTicketmasterScan,
+} from "./authenticity";
 import {
   applyCorroboration,
   classifySource,
@@ -23,6 +29,7 @@ import {
   lastPlayedSchema,
   lastUsShowSchema,
   type BandRecord,
+  type BandStatus,
   type Concert,
   type LastPlayed,
   type LastUsShow,
@@ -38,6 +45,28 @@ type HistoryFile = {
 };
 
 const HISTORY = historyFile as HistoryFile;
+
+export type ActScanSummary = {
+  artistId: string;
+  name: string;
+  datesAdded: number;
+  datesRemoved: number;
+  soldOutChanged: number;
+  statusChanged: boolean;
+  previousStatus: BandStatus | null;
+  status: BandStatus;
+  signalCount: number;
+  upcomingCount: number;
+  upcomingUsCount: number;
+};
+
+export type BoardScanSummary = {
+  scannedAt: string;
+  ticketmasterUsed: boolean;
+  acts: ActScanSummary[];
+};
+
+export const SCAN_SUMMARY_PATH = path.join(process.cwd(), "scan-summary.md");
 
 function lastPlayedFor(artistId: string): LastPlayed | null {
   const row = HISTORY.lastPlayed.find((item) => item.artistId === artistId);
@@ -163,15 +192,82 @@ async function readPreviousBoard(): Promise<BandRecord[]> {
   }
 }
 
+function concertKey(concert: Pick<Concert, "date" | "city">): string {
+  return `${concert.date}|${normalizeCity(concert.city)}`;
+}
+
+export function diffActDates(
+  previousUpcoming: Concert[],
+  previousUs: Concert[],
+  nextUpcoming: Concert[],
+  nextUs: Concert[],
+): Pick<ActScanSummary, "datesAdded" | "datesRemoved" | "soldOutChanged"> {
+  const previous = [...previousUpcoming, ...previousUs];
+  const next = [...nextUpcoming, ...nextUs];
+  const previousByKey = new Map(previous.map((concert) => [concertKey(concert), concert]));
+  const nextByKey = new Map(next.map((concert) => [concertKey(concert), concert]));
+
+  let datesAdded = 0;
+  let datesRemoved = 0;
+  let soldOutChanged = 0;
+
+  for (const [key, concert] of nextByKey) {
+    const prior = previousByKey.get(key);
+    if (!prior) {
+      datesAdded += 1;
+      continue;
+    }
+    if (prior.soldOut !== concert.soldOut) {
+      soldOutChanged += 1;
+    }
+  }
+  for (const key of previousByKey.keys()) {
+    if (!nextByKey.has(key)) datesRemoved += 1;
+  }
+
+  return { datesAdded, datesRemoved, soldOutChanged };
+}
+
+export function formatScanSummaryMarkdown(summary: BoardScanSummary): string {
+  const lines = [
+    `# Board scan ${summary.scannedAt.slice(0, 10)}`,
+    "",
+    `Scanned at: ${summary.scannedAt}`,
+    `Ticketmaster key used: ${summary.ticketmasterUsed ? "yes" : "no"}`,
+    "",
+    "## Per act",
+    "",
+  ];
+
+  for (const act of summary.acts) {
+    const statusBit = act.statusChanged
+      ? `status ${act.previousStatus ?? "∅"} → ${act.status}`
+      : `status ${act.status} (unchanged)`;
+    lines.push(
+      `- **${act.name}** (\`${act.artistId}\`): +${act.datesAdded} / −${act.datesRemoved} dates, ${act.soldOutChanged} sold-out flips, ${statusBit}, ${act.signalCount} signals, ${act.upcomingCount} EU+UK / ${act.upcomingUsCount} US upcoming`,
+    );
+  }
+
+  lines.push("");
+  return lines.join("\n");
+}
+
+export async function writeScanSummary(summary: BoardScanSummary, outPath = SCAN_SUMMARY_PATH): Promise<string> {
+  const markdown = formatScanSummaryMarkdown(summary);
+  await writeFile(outPath, markdown, "utf8");
+  return markdown;
+}
+
 export async function refreshBoard(options?: {
   ticketmasterKey?: string | null;
   setlistKey?: string | null;
-}): Promise<void> {
+}): Promise<BoardScanSummary> {
   assertArtistRegistryIntegrity();
   const ticketmasterKey = options?.ticketmasterKey ?? process.env.TICKETMASTER_API_KEY ?? null;
   const setlistKey = options?.setlistKey ?? process.env.SETLISTFM_API_KEY ?? null;
   const previous = await readPreviousBoard();
   const bands: BandRecord[] = [];
+  const actSummaries: ActScanSummary[] = [];
 
   for (const [index, artist] of ARTISTS.entries()) {
     if (index > 0) {
@@ -185,7 +281,7 @@ export async function refreshBoard(options?: {
 
     let ticketmasterDates: Concert[] = [];
     let ticketmasterUsDates: Concert[] = [];
-    let ticketmasterUsScanned = false;
+    let ticketmasterScanned = false;
     if (ticketmasterKey) {
       if (!artist.ticketmasterAttractionId) {
         console.warn(`Ticketmaster skipped for ${artist.id}: no pinned attractionId.`);
@@ -194,7 +290,7 @@ export async function refreshBoard(options?: {
           const scanned = await fetchTicketmasterEvents(artist, ticketmasterKey);
           ticketmasterDates = scanned.europe;
           ticketmasterUsDates = scanned.us;
-          ticketmasterUsScanned = true;
+          ticketmasterScanned = true;
         } catch (error) {
           console.warn(`Ticketmaster skipped for ${artist.id}:`, error);
         }
@@ -205,18 +301,25 @@ export async function refreshBoard(options?: {
     const previousRecord = previous.find((band) => band.artistId === artist.id);
     const previousDates = previousRecord?.upcoming ?? [];
     const previousUsDates = previousRecord?.upcomingUs ?? [];
-    const verifiedDates = officialDates.length > 0 ? officialDates : previousDates;
+    const previousNonTmDates = previousDates.filter((concert) => !isTicketmasterConcert(concert));
+    // Fresh official pages win when present. After a successful TM fetch, drop stale TM-sourced
+    // EU/UK rows from the previous board so cancelled listings can clear (official rows kept).
+    const verifiedDates =
+      officialDates.length > 0 ? officialDates : ticketmasterScanned ? previousNonTmDates : previousDates;
     const upcoming = upcomingOnly(
       mergeConcertsByDate(
         artist.id,
-        [...ticketmasterDates, ...verifiedDates].filter(
+        // Fresh Ticketmaster rows come last so soldOut / ticket URL use the latest TM reading.
+        [...verifiedDates, ...ticketmasterDates].filter(
           (concert) => !isTributeListing(`${concert.venue} ${artist.name}`, artist),
         ),
       ),
     );
-    const usPool = ticketmasterUsScanned
-      ? [...previousUsDates, ...ticketmasterUsDates]
-      : previousUsDates;
+    const usPool = reconcileUsDatesAfterTicketmasterScan(
+      previousUsDates,
+      ticketmasterUsDates,
+      ticketmasterScanned,
+    );
     const upcomingUs = upcomingOnly(
       mergeConcertsByDate(
         artist.id,
@@ -257,13 +360,33 @@ export async function refreshBoard(options?: {
       nextOnSaleAt,
     });
 
+    const dateDiff = diffActDates(
+      previousRecord?.upcoming ?? [],
+      previousRecord?.upcomingUs ?? [],
+      upcoming,
+      upcomingUs,
+    );
+    const previousStatus = previousRecord?.status ?? null;
+    actSummaries.push({
+      artistId: artist.id,
+      name: artist.name,
+      ...dateDiff,
+      statusChanged: previousStatus !== status,
+      previousStatus,
+      status,
+      signalCount: signals.length,
+      upcomingCount: upcoming.length,
+      upcomingUsCount: upcomingUs.length,
+    });
+
     console.log(
-      `${artist.name}: ${status} · ${upcoming.length} EU dates · ${upcomingUs.length} US dates · ${signals.length} signals · TM ${ticketmasterDates.length + ticketmasterUsDates.length}`,
+      `${artist.name}: ${status} · ${upcoming.length} EU dates · ${upcomingUs.length} US dates · ${signals.length} signals · TM ${ticketmasterDates.length + ticketmasterUsDates.length} · +${dateDiff.datesAdded}/−${dateDiff.datesRemoved} dates · ${dateDiff.soldOutChanged} sold-out flips`,
     );
   }
 
+  const scannedAt = new Date().toISOString();
   const payload = bandsFileSchema.parse({
-    scannedAt: new Date().toISOString(),
+    scannedAt,
     ticketmasterUsed: Boolean(ticketmasterKey),
     bands,
   });
@@ -271,6 +394,17 @@ export async function refreshBoard(options?: {
   const outPath = path.join(process.cwd(), "data", "bands.json");
   await mkdir(path.dirname(outPath), { recursive: true });
   await writeFile(outPath, `${JSON.stringify(payload, null, 2)}\n`, "utf8");
+
+  const summary: BoardScanSummary = {
+    scannedAt,
+    ticketmasterUsed: Boolean(ticketmasterKey),
+    acts: actSummaries,
+  };
+  const markdown = await writeScanSummary(summary);
+  console.log("\nScan summary\n");
+  console.log(markdown.trimEnd());
+
+  return summary;
 }
 
 export async function readExistingBoard() {

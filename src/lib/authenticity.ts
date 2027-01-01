@@ -76,11 +76,35 @@ export function isAuxiliaryListing(title: string): boolean {
   return AUXILIARY_LISTING.test(title);
 }
 
-function ticketmasterComRank(url: string | null | undefined): number {
+/** Prefer the Ticketmaster locale that matches the show's country, then .com, then any other TM host. */
+export const LOCAL_TICKETMASTER_HOSTS: Record<string, string> = {
+  DE: "ticketmaster.de",
+  GB: "ticketmaster.co.uk",
+  NL: "ticketmaster.nl",
+  IE: "ticketmaster.ie",
+  FR: "ticketmaster.fr",
+  ES: "ticketmaster.es",
+  IT: "ticketmaster.it",
+  AT: "ticketmaster.at",
+  CH: "ticketmaster.ch",
+  BE: "ticketmaster.be",
+  DK: "ticketmaster.dk",
+  SE: "ticketmaster.se",
+  NO: "ticketmaster.no",
+  FI: "ticketmaster.fi",
+  PL: "ticketmaster.pl",
+  CZ: "ticketmaster.cz",
+};
+
+export function ticketUrlRank(url: string | null | undefined, countryCode?: string | null): number {
   if (!url) return 0;
   try {
     const host = new URL(url).hostname.replace(/^www\./, "").toLowerCase();
-    return host === "ticketmaster.com" ? 2 : 0;
+    const local = countryCode ? LOCAL_TICKETMASTER_HOSTS[countryCode] : undefined;
+    if (local && host === local) return 4;
+    if (host === "ticketmaster.com") return 3;
+    if (host.includes("ticketmaster.")) return 2;
+    return 1;
   } catch {
     return 0;
   }
@@ -95,7 +119,11 @@ export function dedupeConcertsByDateCity(concerts: Concert[]): Concert[] {
       chosen.set(key, concert);
       continue;
     }
-    if (ticketmasterComRank(concert.ticketUrl ?? concert.sourceUrl) > ticketmasterComRank(current.ticketUrl ?? current.sourceUrl)) {
+    const countryCode = concert.countryCode || current.countryCode;
+    if (
+      ticketUrlRank(concert.ticketUrl ?? concert.sourceUrl, countryCode) >
+      ticketUrlRank(current.ticketUrl ?? current.sourceUrl, countryCode)
+    ) {
       chosen.set(key, concert);
     }
   }
@@ -151,24 +179,26 @@ export function isTicketmasterConcert(concert: Pick<Concert, "sourceName">): boo
   return concert.sourceName.toLowerCase().includes("ticketmaster");
 }
 
-function ticketUrlRank(url: string | null | undefined): number {
-  if (!url) return 0;
-  try {
-    const host = new URL(url).hostname.replace(/^www\./, "").toLowerCase();
-    if (host === "ticketmaster.com") return 3;
-    if (host.includes("ticketmaster.")) return 2;
-    return 1;
-  } catch {
-    return 0;
-  }
+/**
+ * When a keyed Ticketmaster US fetch succeeds, fresh TM results replace prior TM-sourced
+ * future US dates. Official/partner dates are kept. On fetch failure / no key, leave previous alone.
+ */
+export function reconcileUsDatesAfterTicketmasterScan(
+  previousUs: Concert[],
+  freshUs: Concert[],
+  scannedSuccessfully: boolean,
+): Concert[] {
+  if (!scannedSuccessfully) return previousUs;
+  const kept = previousUs.filter((concert) => !isTicketmasterConcert(concert));
+  return [...kept, ...freshUs];
 }
 
-function pickBestTicketUrl(concerts: Concert[]): string | null {
+function pickBestTicketUrl(concerts: Concert[], countryCode?: string | null): string | null {
   let best: string | null = null;
   let bestRank = -1;
   for (const concert of concerts) {
     const url = concert.ticketUrl ?? concert.sourceUrl;
-    const rank = ticketUrlRank(url);
+    const rank = ticketUrlRank(url, countryCode ?? concert.countryCode);
     // Later equal-rank URLs win so a fresh Ticketmaster link can replace an older one.
     if (rank >= bestRank) {
       best = concert.ticketUrl ?? concert.sourceUrl;
@@ -176,6 +206,22 @@ function pickBestTicketUrl(concerts: Concert[]): string | null {
     }
   }
   return best;
+}
+
+/**
+ * Official/partner sold-out beats Ticketmaster. Otherwise use the latest TM reading
+ * (later entries in the group are treated as fresher). If only a prior value exists, keep it.
+ */
+export function resolveSoldOut(group: Concert[]): boolean {
+  const official = group.filter((concert) => !isTicketmasterConcert(concert));
+  if (official.length > 0) {
+    return official[0]!.soldOut;
+  }
+  const ticketmaster = group.filter((concert) => isTicketmasterConcert(concert));
+  if (ticketmaster.length > 0) {
+    return ticketmaster[ticketmaster.length - 1]!.soldOut;
+  }
+  return group[0]?.soldOut ?? false;
 }
 
 function pickOnSaleAt(concerts: Concert[]): string | null {
@@ -192,7 +238,8 @@ function concertIdFor(artistId: string, concert: Pick<Concert, "date" | "city">)
 
 /**
  * One show per calendar night. Prefer curated/official venue + city naming,
- * keep the strongest Ticketmaster ticket link, and never drop an official sold-out flag.
+ * keep the strongest country-matched Ticketmaster ticket link, and resolve sold-out
+ * from the latest successful source (official beats TM).
  */
 export function mergeConcertsByDate(artistId: string, concerts: Concert[]): Concert[] {
   const byDate = new Map<string, Concert[]>();
@@ -206,9 +253,9 @@ export function mergeConcertsByDate(artistId: string, concerts: Concert[]): Conc
     .sort(([left], [right]) => left.localeCompare(right))
     .map(([, group]) => {
       const curated = group.find((concert) => !isTicketmasterConcert(concert)) ?? group[0];
-      const soldOut = group.some((concert) => concert.soldOut);
+      const soldOut = resolveSoldOut(group);
       const onSaleAt = pickOnSaleAt(group);
-      const ticketUrl = pickBestTicketUrl(group) ?? curated.ticketUrl;
+      const ticketUrl = pickBestTicketUrl(group, curated.countryCode) ?? curated.ticketUrl;
       const tourName =
         group.find((concert) => !isTicketmasterConcert(concert) && concert.tourName)?.tourName ??
         group.find((concert) => concert.tourName)?.tourName;

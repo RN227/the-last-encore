@@ -10,7 +10,7 @@ async function main() {
     console.log("SETLISTFM_API_KEY is not set; keeping verified last-played history.");
   }
   await refreshBoard({ ticketmasterKey: key ?? null, setlistKey: setlistKey ?? null });
-  console.log("Wrote data/bands.json");
+  console.log("Wrote data/bands.json and scan-summary.md");
 }
 
 main().catch((error) => {

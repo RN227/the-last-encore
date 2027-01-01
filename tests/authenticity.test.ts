@@ -8,8 +8,10 @@ import {
   mergeConcertsByDate,
   needsCapacityReview,
   normalizeCity,
+  reconcileUsDatesAfterTicketmasterScan,
   RUMOUR_THRESHOLD,
   ticketmasterAttractionPinned,
+  ticketUrlRank,
 } from "../src/lib/authenticity";
 import { getArtistById } from "../src/lib/artists";
 import { parseClaptonTourEvents } from "../src/lib/dates";
@@ -193,7 +195,7 @@ describe("4-stage authenticity engine", () => {
     ]);
   });
 
-  it("keeps a previously sold-out US night when a later Ticketmaster scan flips to on sale", () => {
+  it("clears sold-out when a later Ticketmaster scan reports the same night on sale", () => {
     const previous = concert({
       date: "2027-01-28",
       city: "Las Vegas, NV",
@@ -221,11 +223,115 @@ describe("4-stage authenticity engine", () => {
     expect(merged).toEqual([
       expect.objectContaining({
         venue: "Sphere",
-        soldOut: true,
-        onSale: false,
+        soldOut: false,
+        onSale: true,
         ticketUrl: "https://www.ticketmaster.com/event/new",
       }),
     ]);
+  });
+
+  it("keeps prior sold-out when no fresh source covers the date", () => {
+    const previous = concert({
+      date: "2027-03-01",
+      city: "Chicago, IL",
+      venue: "United Center",
+      countryCode: "US",
+      soldOut: true,
+      onSale: false,
+      ticketUrl: "https://www.ticketmaster.com/event/chi",
+      sourceName: "Ticketmaster",
+      sourceUrl: "https://www.ticketmaster.com/event/chi",
+    });
+    expect(mergeConcertsByDate("metallica", [previous])[0]?.soldOut).toBe(true);
+  });
+
+  it("prefers the local Ticketmaster domain that matches the show country", () => {
+    expect(ticketUrlRank("https://www.ticketmaster.de/event/1", "DE")).toBeGreaterThan(
+      ticketUrlRank("https://www.ticketmaster.com/event/1", "DE"),
+    );
+    expect(ticketUrlRank("https://www.ticketmaster.co.uk/event/1", "GB")).toBeGreaterThan(
+      ticketUrlRank("https://www.ticketmaster.com/event/1", "GB"),
+    );
+    expect(ticketUrlRank("https://www.ticketmaster.com/event/1", "US")).toBeGreaterThan(
+      ticketUrlRank("https://www.ticketmaster.ca/event/1", "US"),
+    );
+
+    const local = concert({
+      date: "2027-07-15",
+      city: "Munich",
+      venue: "Olympiastadion",
+      countryCode: "DE",
+      ticketUrl: "https://www.ticketmaster.de/event/munich",
+      sourceName: "Ticketmaster",
+      sourceUrl: "https://www.ticketmaster.de/event/munich",
+    });
+    const com = concert({
+      date: "2027-07-15",
+      city: "Munich",
+      venue: "Olympiastadion",
+      countryCode: "DE",
+      ticketUrl: "https://www.ticketmaster.com/event/munich",
+      sourceName: "Ticketmaster",
+      sourceUrl: "https://www.ticketmaster.com/event/munich",
+    });
+    const other = concert({
+      date: "2027-07-15",
+      city: "Munich",
+      venue: "Olympiastadion",
+      countryCode: "DE",
+      ticketUrl: "https://www.oasisinet.com/",
+      sourceName: "Oasis official site",
+      sourceUrl: "https://www.oasisinet.com/",
+      soldOut: false,
+    });
+
+    const merged = mergeConcertsByDate("oasis", [com, other, local]);
+    expect(merged[0]?.ticketUrl).toBe("https://www.ticketmaster.de/event/munich");
+    expect(merged[0]?.sourceName).toBe("Oasis official site");
+  });
+
+  it("drops cancelled Ticketmaster US dates after a successful scan and keeps official rows", () => {
+    const officialUs = concert({
+      date: "2027-08-01",
+      city: "New York, NY",
+      venue: "MetLife Stadium",
+      countryCode: "US",
+      ticketUrl: "https://www.oasisinet.com/",
+      sourceName: "Oasis official site",
+      sourceUrl: "https://www.oasisinet.com/",
+    });
+    const staleTm = concert({
+      date: "2027-08-10",
+      city: "Chicago, IL",
+      venue: "Soldier Field",
+      countryCode: "US",
+      ticketUrl: "https://www.ticketmaster.com/event/chi",
+      sourceName: "Ticketmaster",
+      sourceUrl: "https://www.ticketmaster.com/event/chi",
+    });
+    const freshTm = concert({
+      date: "2027-08-20",
+      city: "Los Angeles, CA",
+      venue: "SoFi Stadium",
+      countryCode: "US",
+      ticketUrl: "https://www.ticketmaster.com/event/la",
+      sourceName: "Ticketmaster",
+      sourceUrl: "https://www.ticketmaster.com/event/la",
+    });
+
+    const reconciled = reconcileUsDatesAfterTicketmasterScan(
+      [officialUs, staleTm],
+      [freshTm],
+      true,
+    );
+    expect(reconciled).toEqual([officialUs, freshTm]);
+
+    const unchangedOnFailure = reconcileUsDatesAfterTicketmasterScan(
+      [officialUs, staleTm],
+      [],
+      false,
+    );
+    expect(unchangedOnFailure).toEqual([officialUs, staleTm]);
   });
 
   it("uses a uniform 70/100 rumour threshold and requires corroboration", () => {

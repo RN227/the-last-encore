@@ -31,10 +31,25 @@ type TicketmasterEvent = {
   };
 };
 
+type TicketmasterDiscoveryPage = {
+  _embedded?: { events?: TicketmasterEvent[] };
+  page?: {
+    size?: number;
+    totalElements?: number;
+    totalPages?: number;
+    number?: number;
+  };
+};
+
 export type TicketmasterBoardDates = {
   europe: Concert[];
   us: Concert[];
 };
+
+/** Discovery page size (API max). Cap deep paging to avoid rate-limit / deep-page failures. */
+export const TICKETMASTER_PAGE_SIZE = 200;
+export const TICKETMASTER_MAX_PAGES = 5;
+export const TICKETMASTER_PAGE_DELAY_MS = 250;
 
 function attractionMatches(event: TicketmasterEvent, artist: Artist): boolean {
   const attractions = event._embedded?.attractions ?? [];
@@ -59,6 +74,10 @@ function cityLabel(venue: {
     return `${city}, ${state.toUpperCase()}`;
   }
   return city;
+}
+
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
 export function mapTicketmasterEvents(
@@ -110,33 +129,50 @@ async function fetchDiscoveryEvents(
   apiKey: string,
   fetchImpl: typeof fetch,
   extra: Record<string, string> = {},
+  delayMs = TICKETMASTER_PAGE_DELAY_MS,
 ): Promise<TicketmasterEvent[]> {
-  const params = new URLSearchParams({
-    apikey: apiKey,
-    attractionId: artist.ticketmasterAttractionId ?? "",
-    classificationName: "music",
-    size: "50",
-    sort: "date,asc",
-    ...extra,
-  });
-  const response = await fetchImpl(`https://app.ticketmaster.com/discovery/v2/events.json?${params.toString()}`);
-  if (!response.ok) {
-    throw new Error(`Ticketmaster failed for ${artist.id}: ${response.status}`);
+  const collected: TicketmasterEvent[] = [];
+  let page = 0;
+  let totalPages = 1;
+
+  while (page < totalPages && page < TICKETMASTER_MAX_PAGES) {
+    if (page > 0 && delayMs > 0) {
+      await sleep(delayMs);
+    }
+    const params = new URLSearchParams({
+      apikey: apiKey,
+      attractionId: artist.ticketmasterAttractionId ?? "",
+      classificationName: "music",
+      size: String(TICKETMASTER_PAGE_SIZE),
+      page: String(page),
+      sort: "date,asc",
+      ...extra,
+    });
+    const response = await fetchImpl(`https://app.ticketmaster.com/discovery/v2/events.json?${params.toString()}`);
+    if (!response.ok) {
+      throw new Error(`Ticketmaster failed for ${artist.id}: ${response.status}`);
+    }
+    const payload = (await response.json()) as TicketmasterDiscoveryPage;
+    collected.push(...(payload._embedded?.events ?? []));
+    totalPages = Math.max(1, payload.page?.totalPages ?? 1);
+    page += 1;
   }
-  const payload = (await response.json()) as { _embedded?: { events?: TicketmasterEvent[] } };
-  return payload._embedded?.events ?? [];
+
+  return collected;
 }
 
 export async function fetchTicketmasterEvents(
   artist: Artist,
   apiKey: string,
   fetchImpl: typeof fetch = fetch,
+  options?: { pageDelayMs?: number },
 ): Promise<TicketmasterBoardDates> {
   if (!artist.ticketmasterAttractionId) return { europe: [], us: [] };
-  const [europeEvents, usEvents] = await Promise.all([
-    fetchDiscoveryEvents(artist, apiKey, fetchImpl),
-    fetchDiscoveryEvents(artist, apiKey, fetchImpl, { countryCode: "US" }),
-  ]);
+  const delayMs = options?.pageDelayMs ?? TICKETMASTER_PAGE_DELAY_MS;
+  // Sequential region queries + per-page delay to respect Discovery rate limits.
+  const europeEvents = await fetchDiscoveryEvents(artist, apiKey, fetchImpl, {}, delayMs);
+  if (delayMs > 0) await sleep(delayMs);
+  const usEvents = await fetchDiscoveryEvents(artist, apiKey, fetchImpl, { countryCode: "US" }, delayMs);
   return {
     europe: mapTicketmasterEvents(europeEvents, artist, "europe"),
     us: mapTicketmasterEvents(usEvents, artist, "us"),

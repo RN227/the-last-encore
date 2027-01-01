@@ -74,14 +74,16 @@ describe("SEO and AEO package", () => {
     expect(llmsBody).toBe(buildLlmsTxt());
     expect(fullBody).toBe(buildLlmsFullTxt());
     expect(llmsBody.startsWith("# The Last Encore\n")).toBe(true);
-    expect(llmsBody).toContain("Ticketmaster Discovery API");
-    expect(llmsBody).toContain("official artist pages");
-    expect(llmsBody).toContain("Google News RSS");
-    expect(llmsBody).toContain("Setlist.fm");
+    expect(llmsBody).toContain("Ticketmaster for acts with a Ticketmaster listing");
+    expect(llmsBody).toContain("official artist pages for select acts");
+    expect(llmsBody).toContain("Google News feeds reunion and tour signals");
+    expect(llmsBody).toContain("Setlist.fm backs last-played history");
     expect(llmsBody).toContain("70/100");
     expect(llmsBody).toContain("Tribute acts are excluded");
     expect(llmsBody).toContain("100% free");
     expect(llmsBody).toContain(`${SITE_URL}/llms-full.txt`);
+    expect(fullBody).toContain("Ticketmaster for acts with a Ticketmaster listing");
+    expect(fullBody).toContain("Setlist.fm backs last-played history");
     for (const artist of visibleArtists()) {
       expect(llmsBody).toContain(bandUrl(artist.slug));
       expect(fullBody).toContain(`## ${artist.name}`);
