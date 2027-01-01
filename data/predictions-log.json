@@ -1,0 +1,148 @@
+{
+  "entries": [
+    {
+      "artistId": "mark-knopfler",
+      "question": "Chance of a tour being announced in the next 12 months",
+      "score": 3,
+      "computedAt": "2027-01-01T12:26:29.853Z",
+      "why": "no recent major-press signals · last show 7 years ago · history notes retirement or never-again language",
+      "inputs": {
+        "watchType": "active",
+        "baseRate": 8,
+        "signalHeat": 0,
+        "corroborationBonus": 0,
+        "retirementPenalty": 8,
+        "lastShowDaysAgo": 2656,
+        "majorPressLast30Days": 0,
+        "independentMajorSources": 0,
+        "halfLifeDays": 45
+      }
+    },
+    {
+      "artistId": "david-gilmour",
+      "question": "Chance of a tour being announced in the next 12 months",
+      "score": 16,
+      "computedAt": "2027-01-01T12:26:29.853Z",
+      "why": "no recent major-press signals · last show 2 years ago",
+      "inputs": {
+        "watchType": "active",
+        "baseRate": 16,
+        "signalHeat": 0,
+        "corroborationBonus": 0,
+        "retirementPenalty": 0,
+        "lastShowDaysAgo": 783,
+        "majorPressLast30Days": 0,
+        "independentMajorSources": 0,
+        "halfLifeDays": 45
+      }
+    },
+    {
+      "artistId": "roger-waters",
+      "question": "Chance of a tour being announced in the next 12 months",
+      "score": 32,
+      "computedAt": "2027-01-01T12:26:29.853Z",
+      "why": "no recent major-press signals · last show 1 month ago",
+      "inputs": {
+        "watchType": "active",
+        "baseRate": 32,
+        "signalHeat": 0,
+        "corroborationBonus": 0,
+        "retirementPenalty": 0,
+        "lastShowDaysAgo": 41,
+        "majorPressLast30Days": 0,
+        "independentMajorSources": 0,
+        "halfLifeDays": 45
+      }
+    },
+    {
+      "artistId": "metallica",
+      "question": "Chance of a tour being announced in the next 12 months",
+      "score": 53,
+      "computedAt": "2027-01-01T12:26:29.853Z",
+      "why": "last show 1 month ago",
+      "inputs": {
+        "watchType": "active",
+        "baseRate": 32,
+        "signalHeat": 21,
+        "corroborationBonus": 0,
+        "retirementPenalty": 0,
+        "lastShowDaysAgo": 42,
+        "majorPressLast30Days": 0,
+        "independentMajorSources": 0,
+        "halfLifeDays": 45
+      }
+    },
+    {
+      "artistId": "guns-n-roses",
+      "question": "Chance of a tour being announced in the next 12 months",
+      "score": 32,
+      "computedAt": "2027-01-01T12:26:29.853Z",
+      "why": "no recent major-press signals · last show 2 months ago",
+      "inputs": {
+        "watchType": "active",
+        "baseRate": 32,
+        "signalHeat": 0,
+        "corroborationBonus": 0,
+        "retirementPenalty": 0,
+        "lastShowDaysAgo": 62,
+        "majorPressLast30Days": 0,
+        "independentMajorSources": 0,
+        "halfLifeDays": 45
+      }
+    },
+    {
+      "artistId": "dire-straits",
+      "question": "Chance of a reunion being announced in the next 12 months",
+      "score": 5,
+      "computedAt": "2027-01-01T12:26:29.853Z",
+      "why": "no recent major-press signals · last show 34 years ago",
+      "inputs": {
+        "watchType": "reunion",
+        "baseRate": 5,
+        "signalHeat": 0,
+        "corroborationBonus": 0,
+        "retirementPenalty": 0,
+        "lastShowDaysAgo": 12503,
+        "majorPressLast30Days": 0,
+        "independentMajorSources": 0,
+        "halfLifeDays": 45
+      }
+    },
+    {
+      "artistId": "pink-floyd",
+      "question": "Chance of a reunion being announced in the next 12 months",
+      "score": 9,
+      "computedAt": "2027-01-01T12:26:29.853Z",
+      "why": "no recent major-press signals · last show 22 years ago",
+      "inputs": {
+        "watchType": "reunion",
+        "baseRate": 6,
+        "signalHeat": 3,
+        "corroborationBonus": 0,
+        "retirementPenalty": 0,
+        "lastShowDaysAgo": 7854,
+        "majorPressLast30Days": 0,
+        "independentMajorSources": 0,
+        "halfLifeDays": 45
+      }
+    },
+    {
+      "artistId": "led-zeppelin",
+      "question": "Chance of a reunion being announced in the next 12 months",
+      "score": 3,
+      "computedAt": "2027-01-01T12:26:29.853Z",
+      "why": "1 independent major source recently · last show 19 years ago · recent retirement or never-again language in press",
+      "inputs": {
+        "watchType": "reunion",
+        "baseRate": 8,
+        "signalHeat": 5,
+        "corroborationBonus": 0,
+        "retirementPenalty": 25,
+        "lastShowDaysAgo": 6963,
+        "majorPressLast30Days": 0,
+        "independentMajorSources": 1,
+        "halfLifeDays": 45
+      }
+    }
+  ]
+}

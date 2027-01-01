@@ -751,7 +751,8 @@
           }
         }
       ],
-      "nextOnSaleAt": "2026-09-27T06:00:00Z"
+      "nextOnSaleAt": "2026-09-27T06:00:00Z",
+      "prediction": null
     },
     {
       "artistId": "robert-plant",
@@ -1120,7 +1121,8 @@
           }
         }
       ],
-      "nextOnSaleAt": "2026-11-06T10:00:00Z"
+      "nextOnSaleAt": "2026-11-06T10:00:00Z",
+      "prediction": null
     },
     {
       "artistId": "eric-clapton",
@@ -1415,7 +1417,8 @@
           }
         }
       ],
-      "nextOnSaleAt": "2026-10-16T09:00:00Z"
+      "nextOnSaleAt": "2026-10-16T09:00:00Z",
+      "prediction": null
     },
     {
       "artistId": "mark-knopfler",
@@ -1452,7 +1455,29 @@
         "note": "Verified last US show: Madison Square Garden, New York, NY on 25 Sep 2019."
       },
       "signals": [],
-      "nextOnSaleAt": null
+      "nextOnSaleAt": null,
+      "prediction": {
+        "score": 3,
+        "question": "Chance of a tour being announced in the next 12 months",
+        "why": "no recent major-press signals · last show 7 years ago · history notes retirement or never-again language",
+        "reasons": [
+          "no recent major-press signals",
+          "last show 7 years ago",
+          "history notes retirement or never-again language"
+        ],
+        "computedAt": "2027-01-01T12:26:29.853Z",
+        "inputs": {
+          "watchType": "active",
+          "baseRate": 8,
+          "signalHeat": 0,
+          "corroborationBonus": 0,
+          "retirementPenalty": 8,
+          "lastShowDaysAgo": 2656,
+          "majorPressLast30Days": 0,
+          "independentMajorSources": 0,
+          "halfLifeDays": 45
+        }
+      }
     },
     {
       "artistId": "david-gilmour",
@@ -1489,7 +1514,28 @@
         "note": "Verified last US show: Madison Square Garden, New York, NY on 10 Nov 2024."
       },
       "signals": [],
-      "nextOnSaleAt": null
+      "nextOnSaleAt": null,
+      "prediction": {
+        "score": 16,
+        "question": "Chance of a tour being announced in the next 12 months",
+        "why": "no recent major-press signals · last show 2 years ago",
+        "reasons": [
+          "no recent major-press signals",
+          "last show 2 years ago"
+        ],
+        "computedAt": "2027-01-01T12:26:29.853Z",
+        "inputs": {
+          "watchType": "active",
+          "baseRate": 16,
+          "signalHeat": 0,
+          "corroborationBonus": 0,
+          "retirementPenalty": 0,
+          "lastShowDaysAgo": 783,
+          "majorPressLast30Days": 0,
+          "independentMajorSources": 0,
+          "halfLifeDays": 45
+        }
+      }
     },
     {
       "artistId": "roger-waters",
@@ -1526,7 +1572,28 @@
         "note": "Verified last US show: Suffolk Theater, Riverhead, NY on 22 Nov 2026."
       },
       "signals": [],
-      "nextOnSaleAt": null
+      "nextOnSaleAt": null,
+      "prediction": {
+        "score": 32,
+        "question": "Chance of a tour being announced in the next 12 months",
+        "why": "no recent major-press signals · last show 1 month ago",
+        "reasons": [
+          "no recent major-press signals",
+          "last show 1 month ago"
+        ],
+        "computedAt": "2027-01-01T12:26:29.853Z",
+        "inputs": {
+          "watchType": "active",
+          "baseRate": 32,
+          "signalHeat": 0,
+          "corroborationBonus": 0,
+          "retirementPenalty": 0,
+          "lastShowDaysAgo": 41,
+          "majorPressLast30Days": 0,
+          "independentMajorSources": 0,
+          "halfLifeDays": 45
+        }
+      }
     },
     {
       "artistId": "metallica",
@@ -2015,7 +2082,27 @@
           }
         }
       ],
-      "nextOnSaleAt": null
+      "nextOnSaleAt": null,
+      "prediction": {
+        "score": 53,
+        "question": "Chance of a tour being announced in the next 12 months",
+        "why": "last show 1 month ago",
+        "reasons": [
+          "last show 1 month ago"
+        ],
+        "computedAt": "2027-01-01T12:26:29.853Z",
+        "inputs": {
+          "watchType": "active",
+          "baseRate": 32,
+          "signalHeat": 21,
+          "corroborationBonus": 0,
+          "retirementPenalty": 0,
+          "lastShowDaysAgo": 42,
+          "majorPressLast30Days": 0,
+          "independentMajorSources": 0,
+          "halfLifeDays": 45
+        }
+      }
     },
     {
       "artistId": "guns-n-roses",
@@ -2069,7 +2156,28 @@
           }
         }
       ],
-      "nextOnSaleAt": null
+      "nextOnSaleAt": null,
+      "prediction": {
+        "score": 32,
+        "question": "Chance of a tour being announced in the next 12 months",
+        "why": "no recent major-press signals · last show 2 months ago",
+        "reasons": [
+          "no recent major-press signals",
+          "last show 2 months ago"
+        ],
+        "computedAt": "2027-01-01T12:26:29.853Z",
+        "inputs": {
+          "watchType": "active",
+          "baseRate": 32,
+          "signalHeat": 0,
+          "corroborationBonus": 0,
+          "retirementPenalty": 0,
+          "lastShowDaysAgo": 62,
+          "majorPressLast30Days": 0,
+          "independentMajorSources": 0,
+          "halfLifeDays": 45
+        }
+      }
     },
     {
       "artistId": "dire-straits",
@@ -2128,7 +2236,28 @@
           }
         }
       ],
-      "nextOnSaleAt": null
+      "nextOnSaleAt": null,
+      "prediction": {
+        "score": 5,
+        "question": "Chance of a reunion being announced in the next 12 months",
+        "why": "no recent major-press signals · last show 34 years ago",
+        "reasons": [
+          "no recent major-press signals",
+          "last show 34 years ago"
+        ],
+        "computedAt": "2027-01-01T12:26:29.853Z",
+        "inputs": {
+          "watchType": "reunion",
+          "baseRate": 5,
+          "signalHeat": 0,
+          "corroborationBonus": 0,
+          "retirementPenalty": 0,
+          "lastShowDaysAgo": 12503,
+          "majorPressLast30Days": 0,
+          "independentMajorSources": 0,
+          "halfLifeDays": 45
+        }
+      }
     },
     {
       "artistId": "pink-floyd",
@@ -2182,7 +2311,28 @@
           }
         }
       ],
-      "nextOnSaleAt": null
+      "nextOnSaleAt": null,
+      "prediction": {
+        "score": 9,
+        "question": "Chance of a reunion being announced in the next 12 months",
+        "why": "no recent major-press signals · last show 22 years ago",
+        "reasons": [
+          "no recent major-press signals",
+          "last show 22 years ago"
+        ],
+        "computedAt": "2027-01-01T12:26:29.853Z",
+        "inputs": {
+          "watchType": "reunion",
+          "baseRate": 6,
+          "signalHeat": 3,
+          "corroborationBonus": 0,
+          "retirementPenalty": 0,
+          "lastShowDaysAgo": 7854,
+          "majorPressLast30Days": 0,
+          "independentMajorSources": 0,
+          "halfLifeDays": 45
+        }
+      }
     },
     {
       "artistId": "led-zeppelin",
@@ -2236,7 +2386,29 @@
           }
         }
       ],
-      "nextOnSaleAt": null
+      "nextOnSaleAt": null,
+      "prediction": {
+        "score": 3,
+        "question": "Chance of a reunion being announced in the next 12 months",
+        "why": "1 independent major source recently · last show 19 years ago · recent retirement or never-again language in press",
+        "reasons": [
+          "1 independent major source recently",
+          "last show 19 years ago",
+          "recent retirement or never-again language in press"
+        ],
+        "computedAt": "2027-01-01T12:26:29.853Z",
+        "inputs": {
+          "watchType": "reunion",
+          "baseRate": 8,
+          "signalHeat": 5,
+          "corroborationBonus": 0,
+          "retirementPenalty": 25,
+          "lastShowDaysAgo": 6963,
+          "majorPressLast30Days": 0,
+          "independentMajorSources": 1,
+          "halfLifeDays": 45
+        }
+      }
     }
   ]
 }

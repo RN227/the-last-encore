@@ -43,10 +43,28 @@ Enable **Settings → Actions → General → Allow GitHub Actions to create and
 
 IndexNow is **not** part of this workflow. `.github/workflows/indexnow.yml` pings IndexNow when `data/bands.json` lands on `main`.
 
+## Comeback predictions (v1)
+
+Quiet · Active Watch and Reunion Watch acts get one deterministic **comeback chance** (0–100%, clamped 3–95%). Touring / on-sale acts get none.
+
+Question:
+- Active Watch: chance of a **tour** announcement in the next 12 months
+- Reunion Watch: chance of a **reunion** announcement in the next 12 months
+
+Formula (no LLM, no votes):
+
+1. **Base rate** from days since the most recent of `lastPlayed` / `lastUsShow` (active: 8–32; reunion: 5–14).
+2. **Signal heat** (0–40): soft-capped sum of signal credibility after exponential **45-day half-life** decay (`0.5^(ageDays/45)`).
+3. **Corroboration** (0–15): `min(15, max(0, independentMajorSources - 1) * 5)` for major / official / promoter / Ticketmaster sources with decay ≥ 0.25 (~90 days).
+4. **Retirement / never-again penalty** (0–25): history notes and recent press titles matching retirement or never-again language.
+5. `score = clamp(round(base + heat + corroboration − penalty), 3, 95)`.
+
+Stored on each eligible act as `prediction` (`score`, `question`, `why`, `reasons`, `inputs`, `computedAt`). Every scan appends the same snapshot to `data/predictions-log.json` (silent history for a later hits-and-misses record; not shown on the site yet).
+
 ## Local refresh
 
 ```bash
 npm run refresh
 ```
 
-Writes `data/bands.json` and `scan-summary.md` (gitignored). Do not commit live API keys.
+Writes `data/bands.json`, appends `data/predictions-log.json`, and writes `scan-summary.md` (gitignored). Do not commit live API keys.

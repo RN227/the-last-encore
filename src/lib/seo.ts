@@ -170,7 +170,7 @@ function rumourAnswer(artist: Artist, record: BandRecord): string {
 }
 
 export function bandFaqItems(artist: Artist, record: BandRecord): FaqItem[] {
-  return [
+  const items: FaqItem[] = [
     {
       question: `Is ${artist.name} touring in 2027?`,
       answer: touringAnswer(artist, record),
@@ -184,6 +184,15 @@ export function bandFaqItems(artist: Artist, record: BandRecord): FaqItem[] {
       answer: rumourAnswer(artist, record),
     },
   ];
+
+  if (record.prediction) {
+    items.push({
+      question: `What does the ${record.prediction.score}% comeback chance for ${artist.name} mean?`,
+      answer: `It is The Last Encore's fixed estimate for: ${record.prediction.question}. The score uses time since the last live show, decayed press-signal credibility (45-day half-life), independent major-source corroboration, and retirement or never-again language, then clamps between 3% and 95%. Why line on this scan: ${record.prediction.why}. It is our estimate from press signals, not an announcement, and not a poll or betting line.`,
+    });
+  }
+
+  return items;
 }
 
 function verifiedDateModified(): string {

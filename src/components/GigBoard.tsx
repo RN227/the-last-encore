@@ -8,6 +8,7 @@ import {
   type BoardRegion,
   type RegionCard,
 } from "@/lib/board";
+import { predictionCardLabel } from "@/lib/prediction";
 import type { BandRecord } from "@/lib/schema";
 
 function lastLine(record: BandRecord, region: BoardRegion): string {
@@ -171,6 +172,9 @@ function WatchSection({
               <p className="mt-2 text-sm leading-5 text-muted">
                 {card.status === "quiet" ? lastLine(card.record, region) : card.record.verdict}
               </p>
+              {card.record.prediction ? (
+                <p className="label-mono mt-1.5 text-ink/75">{predictionCardLabel(card.record.prediction.score)}</p>
+              ) : null}
               <p className="label-mono mt-1 text-amber">
                 View band <span className="card-arrow">→</span>
               </p>
