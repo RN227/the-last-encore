@@ -9,8 +9,10 @@ import {
   PREDICTION_HALF_LIFE_DAYS,
   PREDICTION_SCORE_CEILING,
   PREDICTION_SCORE_FLOOR,
+  capitalizeReason,
   predictionAriaLabel,
   predictionBoardChipLine,
+  predictionColumnQuestion,
   predictionEstimateRows,
   predictionForBoardRegion,
   recencyDecay,
@@ -255,6 +257,10 @@ describe("prediction scoring", () => {
     expect(predictionAriaLabel([{ scope: "global", score: 9 } as never])).toBe(
       "Our estimate: reunion 9%. See how we score it",
     );
+    expect(predictionColumnQuestion("europe")).toBe("Tour announced in the next 12 months");
+    expect(predictionColumnQuestion("global")).toBe("Reunion announced in the next 12 months");
+    expect(capitalizeReason("last show 7 years ago")).toBe("Last show 7 years ago");
+    expect(capitalizeReason("History notes retirement")).toBe("History notes retirement");
   });
 
   it("lists estimate rows for both regions and skips touring nulls", () => {

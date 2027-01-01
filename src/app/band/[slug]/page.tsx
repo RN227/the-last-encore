@@ -246,7 +246,12 @@ export default async function BandPage({
       ) : null}
 
       <SignalLog signals={record.signals} region={region} />
-      <PredictionEstimateSection rows={estimateRows} />
+      <PredictionEstimateSection
+        rows={estimateRows}
+        watchType={artist.watchType}
+        europeTouring={record.upcoming.length > 0}
+        usTouring={record.upcomingUs.length > 0}
+      />
 
       <QuickAnswers items={faqItems} />
 

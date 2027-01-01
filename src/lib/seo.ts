@@ -193,7 +193,7 @@ export function bandFaqItems(artist: Artist, record: BandRecord): FaqItem[] {
         .map((row) => `${row!.scope}: ${row!.score}% — ${row!.question}. Why: ${row!.why}.`)
         .join(" ");
       items.push({
-        question: `What does the comeback chance for ${artist.name} mean?`,
+        question: `What does our estimate for ${artist.name} mean?`,
         answer: `It is The Last Encore's fixed estimate from press signals (not an LLM, poll, or betting line). Reunion Watch uses one global score; Quiet · Active Watch uses separate Europe/UK and US scores from that region's signals plus global ones, and skips a region that already has upcoming dates. Each score uses last-show base rate, 45-day half-life signal decay, corroboration, and retirement or never-again language, clamped 3–95%. On this scan: ${lines}`,
       });
     }

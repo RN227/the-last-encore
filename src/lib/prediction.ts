@@ -135,6 +135,18 @@ export function predictionEstimateTopic(scope: PredictionScope): string {
   return "Europe tour in the next 12 months";
 }
 
+/** Column question under a region label (EUROPE / US / Reunion). */
+export function predictionColumnQuestion(scope: PredictionScope): string {
+  if (scope === "global") return "Reunion announced in the next 12 months";
+  return "Tour announced in the next 12 months";
+}
+
+/** Display helper: capitalise the first letter of a reason row. */
+export function capitalizeReason(reason: string): string {
+  if (!reason) return reason;
+  return reason.charAt(0).toUpperCase() + reason.slice(1);
+}
+
 /** Compact region label for the Est. header / board chips. */
 export function predictionShortLabel(scope: PredictionScope): string {
   if (scope === "global") return "reunion";
@@ -525,4 +537,4 @@ export function predictionLogEntries(artistId: string, prediction: BandPredictio
 }
 
 export const PREDICTION_METHODOLOGY_BLURB =
-  "Comeback chance is a fixed board formula (not an LLM and not a poll). Reunion Watch uses one global score. Quiet · Active Watch uses separate Europe/UK and US scores from that region's signals plus global ones; a region that already has upcoming dates gets no score. Each score uses a base rate from the latest show (preferring that region when known), decayed press credibility (45-day half-life), independent major-source corroboration, and retirement or never-again language, then clamps between 3% and 95%. Our estimate from press signals, not an announcement.";
+  "Our estimate is a fixed board formula (not an LLM and not a poll). Reunion Watch uses one global score. Quiet · Active Watch uses separate Europe/UK and US scores from that region's signals plus global ones; a region that already has upcoming dates gets no score. Each score uses a base rate from the latest show (preferring that region when known), decayed press credibility (45-day half-life), independent major-source corroboration, and retirement or never-again language, then clamps between 3% and 95%. Based on press signals, not an announcement.";
