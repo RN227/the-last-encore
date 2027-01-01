@@ -23,6 +23,7 @@
 # misc
 .DS_Store
 *.pem
+scan-summary.md
 
 # debug
 npm-debug.log*
