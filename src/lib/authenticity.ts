@@ -209,19 +209,42 @@ function pickBestTicketUrl(concerts: Concert[], countryCode?: string | null): st
 }
 
 /**
- * Official/partner sold-out beats Ticketmaster. Otherwise use the latest TM reading
- * (later entries in the group are treated as fresher). If only a prior value exists, keep it.
+ * Official/partner pages can set or clear soldOut.
+ * Ticketmaster Discovery cannot: onsale/offsale leave soldOut unchanged, so TM rows never
+ * contribute a clearing or setting signal. Without an official row, any soldOut:true in the
+ * group (typically carried from previous board data) is preserved.
  */
 export function resolveSoldOut(group: Concert[]): boolean {
   const official = group.filter((concert) => !isTicketmasterConcert(concert));
   if (official.length > 0) {
-    return official[0]!.soldOut;
+    return official.some((concert) => concert.soldOut);
   }
-  const ticketmaster = group.filter((concert) => isTicketmasterConcert(concert));
-  if (ticketmaster.length > 0) {
-    return ticketmaster[ticketmaster.length - 1]!.soldOut;
-  }
-  return group[0]?.soldOut ?? false;
+  return group.some((concert) => concert.soldOut);
+}
+
+/**
+ * When a fresh Ticketmaster scan replaces prior TM rows, preserve soldOut from the previous
+ * board onto matching dates. An official/partner row that explicitly marks the night available
+ * (soldOut: false) clears the flag; TM alone never does.
+ */
+export function carrySoldOutFromPrevious(previous: Concert[], next: Concert[]): Concert[] {
+  const previousSoldOutKeys = new Set(
+    previous
+      .filter((concert) => concert.soldOut)
+      .map((concert) => `${concert.date}|${normalizeCity(concert.city)}`),
+  );
+  if (previousSoldOutKeys.size === 0) return next;
+
+  return next.map((concert) => {
+    const key = `${concert.date}|${normalizeCity(concert.city)}`;
+    if (!previousSoldOutKeys.has(key)) return concert;
+    // Official/partner explicitly available clears sold-out for that night.
+    if (!isTicketmasterConcert(concert) && !concert.soldOut) return concert;
+    if (concert.soldOut) {
+      return concert.onSale ? { ...concert, onSale: false } : concert;
+    }
+    return { ...concert, soldOut: true, onSale: false };
+  });
 }
 
 function pickOnSaleAt(concerts: Concert[]): string | null {
@@ -239,7 +262,7 @@ function concertIdFor(artistId: string, concert: Pick<Concert, "date" | "city">)
 /**
  * One show per calendar night. Prefer curated/official venue + city naming,
  * keep the strongest country-matched Ticketmaster ticket link, and resolve sold-out
- * from the latest successful source (official beats TM).
+ * from official/partner pages (or preserved previous sold-out). TM never clears soldOut.
  */
 export function mergeConcertsByDate(artistId: string, concerts: Concert[]): Concert[] {
   const byDate = new Map<string, Concert[]>();

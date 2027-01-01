@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   canonicalConcertKey,
+  carrySoldOutFromPrevious,
   corroboratedRumour,
   credibilityBand,
   dedupeConcertsByCanonicalKey,
@@ -195,7 +196,7 @@ describe("4-stage authenticity engine", () => {
     ]);
   });
 
-  it("clears sold-out when a later Ticketmaster scan reports the same night on sale", () => {
+  it("does not clear sold-out when Ticketmaster reports the same night as onsale", () => {
     const previous = concert({
       date: "2027-01-28",
       city: "Las Vegas, NV",
@@ -219,13 +220,61 @@ describe("4-stage authenticity engine", () => {
       sourceUrl: "https://www.ticketmaster.com/event/new",
     });
 
-    const merged = mergeConcertsByDate("metallica", [previous, fresh]);
+    const carried = carrySoldOutFromPrevious([previous], [fresh]);
+    const merged = mergeConcertsByDate("metallica", carried);
     expect(merged).toEqual([
       expect.objectContaining({
         venue: "Sphere",
+        soldOut: true,
+        onSale: false,
+        ticketUrl: "https://www.ticketmaster.com/event/new",
+      }),
+    ]);
+  });
+
+  it("clears sold-out only when an official/partner page marks the night available", () => {
+    const previous = concert({
+      date: "2027-05-21",
+      city: "Glasgow",
+      venue: "Celtic Park",
+      countryCode: "GB",
+      soldOut: true,
+      onSale: false,
+      ticketUrl: "https://www.ticketmaster.co.uk/event/celtic",
+      sourceName: "Ticketmaster",
+      sourceUrl: "https://www.ticketmaster.co.uk/event/celtic",
+    });
+    const officialAvailable = concert({
+      date: "2027-05-21",
+      city: "Glasgow",
+      venue: "Celtic Park",
+      countryCode: "GB",
+      soldOut: false,
+      onSale: true,
+      ticketUrl: "https://www.oasisinet.com/",
+      sourceName: "Oasis official site",
+      sourceUrl: "https://www.oasisinet.com/",
+    });
+    const ticketmasterOnsale = concert({
+      date: "2027-05-21",
+      city: "Glasgow",
+      venue: "Celtic Park",
+      countryCode: "GB",
+      soldOut: false,
+      onSale: true,
+      ticketUrl: "https://www.ticketmaster.co.uk/event/celtic",
+      sourceName: "Ticketmaster",
+      sourceUrl: "https://www.ticketmaster.co.uk/event/celtic",
+    });
+
+    const carried = carrySoldOutFromPrevious([previous], [officialAvailable, ticketmasterOnsale]);
+    const merged = mergeConcertsByDate("oasis", carried);
+    expect(merged).toEqual([
+      expect.objectContaining({
         soldOut: false,
         onSale: true,
-        ticketUrl: "https://www.ticketmaster.com/event/new",
+        sourceName: "Oasis official site",
+        ticketUrl: "https://www.ticketmaster.co.uk/event/celtic",
       }),
     ]);
   });

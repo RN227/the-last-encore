@@ -3,6 +3,7 @@ import path from "node:path";
 import historyFile from "../../config/history.json";
 import { ARTISTS, assertArtistRegistryIntegrity } from "./artists";
 import {
+  carrySoldOutFromPrevious,
   isTicketmasterConcert,
   isTributeListing,
   mergeConcertsByDate,
@@ -386,25 +387,27 @@ export async function refreshBoard(options?: {
     const upcoming = upcomingOnly(
       mergeConcertsByDate(
         artist.id,
-        // Fresh Ticketmaster rows come last so soldOut / ticket URL use the latest TM reading.
-        [...verifiedDates, ...ticketmasterDates].filter(
-          (concert) => !isTributeListing(`${concert.venue} ${artist.name}`, artist),
+        // Fresh Ticketmaster rows come last for ticket URL / on-sale metadata. soldOut is
+        // carried from previous board data and only cleared by official/partner pages.
+        carrySoldOutFromPrevious(
+          previousDates,
+          [...verifiedDates, ...ticketmasterDates].filter(
+            (concert) => !isTributeListing(`${concert.venue} ${artist.name}`, artist),
+          ),
         ),
       ),
     );
-    const usPool = reconcileUsDatesAfterTicketmasterScan(
+    const usPool = carrySoldOutFromPrevious(
       previousUsDates,
-      ticketmasterUsDates,
-      ticketmasterScanned,
-    );
-    const upcomingUs = upcomingOnly(
-      mergeConcertsByDate(
-        artist.id,
-        usPool.filter(
-          (concert) => !isTributeListing(`${concert.venue} ${concert.tourName ?? ""} ${artist.name}`, artist),
-        ),
+      reconcileUsDatesAfterTicketmasterScan(
+        previousUsDates,
+        ticketmasterUsDates,
+        ticketmasterScanned,
+      ).filter(
+        (concert) => !isTributeListing(`${concert.venue} ${concert.tourName ?? ""} ${artist.name}`, artist),
       ),
     );
+    const upcomingUs = upcomingOnly(mergeConcertsByDate(artist.id, usPool));
 
     let lastPlayed = lastPlayedFor(artist.id);
     if (!lastPlayed && setlistKey) {
