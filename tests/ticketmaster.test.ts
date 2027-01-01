@@ -4,6 +4,7 @@ import { dedupeConcertsByDateCity, isAuxiliaryListing } from "../src/lib/authent
 import {
   fetchTicketmasterEvents,
   mapTicketmasterEvents,
+  stripArtistTourPrefix,
   TicketmasterHttpError,
   TICKETMASTER_MAX_PAGES,
   TICKETMASTER_PAGE_SIZE,
@@ -187,7 +188,16 @@ describe("Ticketmaster attraction scanner", () => {
       countryCode: "US",
       // Discovery offsale is a sale-window signal, not inventory — never assert soldOut.
       soldOut: false,
+      tourName: "Life Burns Faster",
     });
+  });
+
+  it("strips leading artist-name prefixes from Ticketmaster tour titles", () => {
+    expect(stripArtistTourPrefix("Metallica: Life Burns Faster", "Metallica")).toBe("Life Burns Faster");
+    expect(stripArtistTourPrefix("Metallica M72 World Tour", "Metallica")).toBe("M72 World Tour");
+    expect(stripArtistTourPrefix("Oasis - Live '27", "Oasis")).toBe("Live '27");
+    expect(stripArtistTourPrefix("Life Burns Faster", "Metallica")).toBe("Life Burns Faster");
+    expect(stripArtistTourPrefix("Metallica", "Metallica")).toBe("Metallica");
   });
 
   it("does not treat Discovery onsale as clearing inventory sold-out", () => {

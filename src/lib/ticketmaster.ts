@@ -102,6 +102,21 @@ export function isCancelledTicketmasterStatus(code: string | null | undefined): 
   return code?.toLowerCase() === "cancelled";
 }
 
+/**
+ * Strip a leading artist-name prefix from Discovery event titles used as tour names.
+ * Handles "Metallica: X", "Metallica - X", and "Metallica X".
+ */
+export function stripArtistTourPrefix(eventName: string | undefined | null, artistName: string): string | undefined {
+  const raw = eventName?.trim();
+  if (!raw) return undefined;
+  const artist = artistName.trim();
+  if (!artist) return raw;
+
+  const escaped = artist.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const stripped = raw.replace(new RegExp(`^${escaped}(?:\\s*[:\\-–—]\\s*|\\s+)`, "i"), "").trim();
+  return stripped || raw;
+}
+
 export function mapTicketmasterEvents(
   events: TicketmasterEvent[],
   artist: Artist,
@@ -128,6 +143,7 @@ export function mapTicketmasterEvents(
       const statusCode = ticketmasterStatusCode(event);
       // Discovery onsale/offsale describe the sale window, not inventory. Never assert soldOut here.
       const soldOut = false;
+      const tourName = stripArtistTourPrefix(event.name, artist.name);
       const concert: Concert = {
         id: `${artist.slug}-${date}-${city.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
         date,
@@ -140,7 +156,7 @@ export function mapTicketmasterEvents(
         onSaleAt,
         soldOut,
         onSale: statusCode === "onsale" || Boolean(onSaleAt),
-        tourName: event.name,
+        ...(tourName ? { tourName } : {}),
       };
       return concert;
     })
