@@ -9,6 +9,9 @@ import {
   PREDICTION_HALF_LIFE_DAYS,
   PREDICTION_SCORE_CEILING,
   PREDICTION_SCORE_FLOOR,
+  predictionBoardChip,
+  predictionEstimateLine,
+  predictionEstimateRows,
   predictionForBoardRegion,
   recencyDecay,
   signalsForScope,
@@ -236,5 +239,57 @@ describe("prediction scoring", () => {
   it("keeps reunion base rates lower after long silence", () => {
     expect(baseRateFromLastShow("reunion", 12_000)).toBe(5);
     expect(baseRateFromLastShow("active", 100)).toBe(32);
+  });
+
+  it("formats quiet estimate lines and board chips without hero wording", () => {
+    expect(predictionEstimateLine(3, "europe")).toBe(
+      "Our estimate · Europe tour in the next 12 months · 3%",
+    );
+    expect(predictionEstimateLine(3, "us")).toBe("Our estimate · US tour in the next 12 months · 3%");
+    expect(predictionEstimateLine(9, "global")).toBe(
+      "Our estimate · Reunion announced in the next 12 months · 9%",
+    );
+    expect(predictionBoardChip(34, "europe")).toBe("Est. EU 34%");
+    expect(predictionBoardChip(3, "us")).toBe("Est. US 3%");
+    expect(predictionBoardChip(9, "global")).toBe("Est. 9%");
+  });
+
+  it("lists estimate rows for both regions and skips touring nulls", () => {
+    const reunion = computeBandPrediction({
+      artist: sampleFloydArtist,
+      status: "quiet",
+      signals: [],
+      lastPlayed: sampleQuietRecord.lastPlayed,
+      lastUsShow: sampleQuietRecord.lastUsShow,
+      upcoming: [],
+      upcomingUs: [],
+      now,
+    });
+    expect(predictionEstimateRows(reunion, "reunion")).toHaveLength(1);
+    expect(predictionEstimateRows(reunion, "reunion")[0]?.scope).toBe("global");
+
+    const both = computeBandPrediction({
+      artist: { ...sampleOasisArtist, watchType: "active" },
+      status: "quiet",
+      signals: [],
+      lastPlayed: sampleQuietRecord.lastPlayed,
+      lastUsShow: sampleQuietRecord.lastUsShow,
+      upcoming: [],
+      upcomingUs: [],
+      now,
+    });
+    expect(predictionEstimateRows(both, "active").map((row) => row.scope)).toEqual(["europe", "us"]);
+
+    const euOnly = computeBandPrediction({
+      artist: { ...sampleOasisArtist, id: "metallica", name: "Metallica", watchType: "active" },
+      status: "touring",
+      signals: [],
+      lastPlayed: sampleQuietRecord.lastPlayed,
+      lastUsShow: sampleQuietRecord.lastUsShow,
+      upcoming: [{ id: "eu" }] as never[],
+      upcomingUs: [],
+      now,
+    });
+    expect(predictionEstimateRows(euOnly, "active").map((row) => row.scope)).toEqual(["us"]);
   });
 });

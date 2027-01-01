@@ -8,12 +8,10 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/lab/", "/lab"],
       },
       ...AI_AND_SEARCH_BOTS.map((userAgent) => ({
         userAgent,
         allow: "/",
-        disallow: ["/lab/", "/lab"],
       })),
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,

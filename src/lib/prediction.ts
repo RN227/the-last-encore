@@ -128,8 +128,36 @@ export function predictionQuestion(watchType: WatchType, scope: PredictionScope)
   return "Chance of a Europe/UK tour being announced in the next 12 months";
 }
 
-export function predictionCardLabel(score: number): string {
-  return `${score}% comeback chance`;
+/** Quiet band-page topic copy for the estimate line (not the scoring question). */
+export function predictionEstimateTopic(scope: PredictionScope): string {
+  if (scope === "global") return "Reunion announced in the next 12 months";
+  if (scope === "us") return "US tour in the next 12 months";
+  return "Europe tour in the next 12 months";
+}
+
+/** Muted band-page line, e.g. "Our estimate · Europe tour in the next 12 months · 3%". */
+export function predictionEstimateLine(score: number, scope: PredictionScope): string {
+  return `Our estimate · ${predictionEstimateTopic(scope)} · ${score}%`;
+}
+
+/** Low-weight board chip, e.g. "Est. EU 3%" or "Est. 9%" for reunion. */
+export function predictionBoardChip(score: number, scope: PredictionScope): string {
+  if (scope === "global") return `Est. ${score}%`;
+  if (scope === "us") return `Est. US ${score}%`;
+  return `Est. EU ${score}%`;
+}
+
+/**
+ * Band-page estimate rows: reunion → global only; active → europe and/or us.
+ * Touring regions are already null in the stored prediction.
+ */
+export function predictionEstimateRows(
+  prediction: BandPrediction | null | undefined,
+  watchType: WatchType,
+): RegionalPrediction[] {
+  if (!prediction) return [];
+  if (watchType === "reunion") return prediction.global ? [prediction.global] : [];
+  return [prediction.europe, prediction.us].filter((row): row is RegionalPrediction => Boolean(row));
 }
 
 export function daysBetween(isoDate: string, now: Date): number {

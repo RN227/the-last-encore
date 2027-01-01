@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { AlbumArt } from "@/components/AlbumArt";
 import { Countdown } from "@/components/Countdown";
 import { JsonLd } from "@/components/JsonLd";
+import { PredictionEstimate } from "@/components/PredictionEstimate";
 import { QuickAnswers } from "@/components/QuickAnswers";
 import { RegionTabs } from "@/components/RegionTabs";
 import { SignalLog } from "@/components/SignalLog";
@@ -25,11 +26,7 @@ import {
   regionHref,
   statusForRegion,
 } from "@/lib/board";
-import {
-  PREDICTION_METHODOLOGY_BLURB,
-  predictionCardLabel,
-  predictionForBoardRegion,
-} from "@/lib/prediction";
+import { predictionEstimateRows } from "@/lib/prediction";
 import { bandFaqItems, bandPageJsonLd, bandPageMetadata } from "@/lib/seo";
 import type { LastPlayed, LastUsShow } from "@/lib/schema";
 
@@ -99,6 +96,7 @@ export default async function BandPage({
   const jump = dates.length === 0 ? otherRegionJump(record, region) : null;
   const lastShow = lastShowForRegion(record, region);
   const faqItems = bandFaqItems(artist, record);
+  const estimateRows = predictionEstimateRows(record.prediction, artist.watchType);
 
   return (
     <main className="mx-auto min-h-screen w-full max-w-4xl px-4 py-8 sm:px-6">
@@ -111,8 +109,8 @@ export default async function BandPage({
         {artist.name}
       </p>
 
-      <header className="mt-6 grid gap-6 sm:grid-cols-[180px_1fr] sm:items-end">
-        <div className="aspect-[16/10] w-full max-w-xs overflow-hidden rounded-xl sm:max-w-none">
+      <header className="mt-6 grid gap-6 sm:grid-cols-[minmax(220px,42%)_1fr] sm:items-end lg:grid-cols-[minmax(280px,46%)_1fr]">
+        <div className="aspect-[16/10] w-full overflow-hidden rounded-xl sm:min-h-[220px] lg:min-h-[280px]">
           <AlbumArt
             src={artist.artwork.squareUrl}
             alt={`${artist.name} artist photo`}
@@ -128,23 +126,6 @@ export default async function BandPage({
               <Countdown iso={`${next.date}T00:00:00Z`} label={nextDateLabel(region)} />
             </div>
           ) : null}
-          {(() => {
-            const prediction = predictionForBoardRegion(record.prediction, region, artist.watchType);
-            return prediction ? (
-              <div className="mt-5 max-w-xl">
-                <p className="font-display text-[1.85rem] leading-none text-ink">
-                  {predictionCardLabel(prediction.score)}
-                </p>
-                <p className="mt-2 text-sm leading-6 text-muted">{prediction.why}</p>
-                <p className="label-mono mt-3 text-muted">Our estimate from press signals, not an announcement.</p>
-                <details className="mt-3">
-                  <summary className="label-mono cursor-pointer text-muted hover:text-ink">How we score this</summary>
-                  <p className="mt-2 text-sm leading-6 text-muted">{PREDICTION_METHODOLOGY_BLURB}</p>
-                  <p className="mt-2 text-sm leading-6 text-muted">{prediction.question}.</p>
-                </details>
-              </div>
-            ) : null;
-          })()}
           <div className="mt-5 flex flex-wrap gap-x-3 gap-y-0">
             <a
               href={artist.officialUrls.site}
@@ -264,6 +245,11 @@ export default async function BandPage({
       ) : null}
 
       <SignalLog signals={record.signals} region={region} />
+      {estimateRows.length > 0 ? (
+        <div className="mt-4">
+          <PredictionEstimate rows={estimateRows} />
+        </div>
+      ) : null}
 
       <QuickAnswers items={faqItems} />
 
