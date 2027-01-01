@@ -1,0 +1,92 @@
+name: Board scan
+
+on:
+  schedule:
+    - cron: "0 6 */2 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Refresh board
+        run: npm run refresh
+        env:
+          TICKETMASTER_API_KEY: ${{ secrets.TICKETMASTER_API_KEY }}
+          SETLISTFM_API_KEY: ${{ secrets.SETLISTFM_API_KEY }}
+      - name: Open or update preview PR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          SCAN_DATE="$(date -u +%F)"
+          BRANCH="scan/board-refresh"
+          SUMMARY_FILE="scan-summary.md"
+
+          if [[ ! -f data/bands.json ]]; then
+            echo "data/bands.json missing after refresh"
+            exit 1
+          fi
+
+          # Ignore scannedAt-only churn: compare board payload without that timestamp.
+          python3 - <<'PY'
+          import json, pathlib, subprocess
+
+          path = pathlib.Path("data/bands.json")
+          current = json.loads(path.read_text())
+          current.pop("scannedAt", None)
+
+          raw = subprocess.check_output(["git", "show", "HEAD:data/bands.json"], text=True)
+          previous = json.loads(raw)
+          previous.pop("scannedAt", None)
+
+          changed = current != previous
+          pathlib.Path("/tmp/board-changed").write_text("true" if changed else "false")
+          print("No board changes (ignoring scannedAt)" if not changed else "Board content changed")
+          PY
+
+          if [[ "$(cat /tmp/board-changed)" != "true" ]]; then
+            echo "Board unchanged; skipping PR"
+            exit 0
+          fi
+
+          if [[ ! -f "$SUMMARY_FILE" ]]; then
+            echo "Missing $SUMMARY_FILE" >&2
+            exit 1
+          fi
+
+          cp data/bands.json /tmp/bands.refreshed.json
+          cp "$SUMMARY_FILE" /tmp/scan-summary.md
+
+          git config user.name "RN227"
+          git config user.email "10534388+RN227@users.noreply.github.com"
+
+          git fetch origin main
+          git checkout -B "$BRANCH" origin/main
+          cp /tmp/bands.refreshed.json data/bands.json
+          cp /tmp/scan-summary.md "$SUMMARY_FILE"
+
+          git add data/bands.json
+          git commit -m "chore: refresh tour board (${SCAN_DATE})"
+          git push --force origin "HEAD:refs/heads/${BRANCH}"
+
+          PR_NUMBER="$(gh pr list --head "$BRANCH" --base main --state open --json number --jq '.[0].number // empty')"
+          TITLE="Board scan ${SCAN_DATE}"
+          BODY="$(cat "$SUMMARY_FILE")"
+
+          if [[ -n "$PR_NUMBER" ]]; then
+            gh pr edit "$PR_NUMBER" --title "$TITLE" --body "$BODY"
+            echo "Updated PR #${PR_NUMBER}"
+          else
+            gh pr create --base main --head "$BRANCH" --title "$TITLE" --body "$BODY"
+          fi

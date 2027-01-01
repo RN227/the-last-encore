@@ -1,0 +1,471 @@
+{
+  "artists": [
+    {
+      "id": "oasis",
+      "slug": "oasis",
+      "name": "Oasis",
+      "aliases": [
+        "Oasis",
+        "Oasis Live"
+      ],
+      "watchType": "active",
+      "relatedIds": [],
+      "newsQuery": "Oasis tour",
+      "officialSite": "https://www.oasisinet.com/",
+      "ticketmasterKeyword": "Oasis",
+      "onboardingStatus": "live",
+      "officialUrls": {
+        "site": "https://www.oasisinet.com/",
+        "tourPage": "https://www.oasisinet.com/live/"
+      },
+      "artwork": {
+        "squareUrl": "https://s1.ticketm.net/dam/a/f3b/4e5c700e-50bb-4b8c-9673-9e4f9f2bef3b_SOURCE",
+        "dominantColor": "#312624",
+        "source": "ticketmaster",
+        "imageCredit": "Photo via Ticketmaster",
+        "imageCreditUrl": "https://www.ticketmaster.com"
+      },
+      "tributeBlocklist": [
+        "noasis",
+        "definitely mightbe",
+        "oesis",
+        "maine road",
+        "oasissy",
+        "faux-asis"
+      ],
+      "sideProjectAllowlist": [],
+      "ownerSignOff": {
+        "signedOffBy": "Raghav Nair",
+        "signedOffAt": "2026-12-24T20:19:00Z",
+        "verifiedOfficialPage": true
+      },
+      "ticketmasterAttractionId": "K8vZ9171fw7"
+    },
+    {
+      "id": "robert-plant",
+      "slug": "robert-plant",
+      "name": "Robert Plant",
+      "aliases": [
+        "Robert Plant",
+        "Saving Grace"
+      ],
+      "watchType": "active",
+      "relatedIds": [
+        "led-zeppelin"
+      ],
+      "newsQuery": "\"Robert Plant\" tour",
+      "officialSite": "https://www.robertplant.com/",
+      "ticketmasterKeyword": "Robert Plant",
+      "onboardingStatus": "live",
+      "officialUrls": {
+        "site": "https://www.robertplant.com/",
+        "tourPage": "https://www.robertplant.com/"
+      },
+      "artwork": {
+        "squareUrl": "https://s1.ticketm.net/dam/a/68a/ccfdd1a1-51ca-451c-9ab2-ff3865e1168a_SOURCE",
+        "dominantColor": "#682024",
+        "source": "ticketmaster",
+        "imageCredit": "Photo via Ticketmaster",
+        "imageCreditUrl": "https://www.ticketmaster.com"
+      },
+      "tributeBlocklist": [
+        "letz zep",
+        "zepparella",
+        "lets zeppelin",
+        "the music of led zeppelin",
+        "robert plant tribute"
+      ],
+      "sideProjectAllowlist": [
+        "saving grace",
+        "robert plant & saving grace",
+        "robert plant and saving grace",
+        "robert plant & alison krauss",
+        "band of joy"
+      ],
+      "ownerSignOff": {
+        "signedOffBy": "Raghav Nair",
+        "signedOffAt": "2026-12-24T20:19:00Z",
+        "verifiedOfficialPage": true
+      },
+      "ticketmasterAttractionId": "K8vZ91712lf"
+    },
+    {
+      "id": "eric-clapton",
+      "slug": "eric-clapton",
+      "name": "Eric Clapton",
+      "aliases": [
+        "Eric Clapton",
+        "Clapton"
+      ],
+      "watchType": "active",
+      "relatedIds": [],
+      "newsQuery": "\"Eric Clapton\" tour",
+      "officialSite": "https://ericclapton.com/",
+      "ticketmasterKeyword": "Eric Clapton",
+      "onboardingStatus": "live",
+      "officialUrls": {
+        "site": "https://ericclapton.com/",
+        "tourPage": "https://ericclapton.com/pages/tour"
+      },
+      "artwork": {
+        "squareUrl": "https://s1.ticketm.net/dam/a/3da/e651c5ed-62f9-499c-b245-a67963d583da_SOURCE",
+        "dominantColor": "#784437",
+        "source": "ticketmaster",
+        "imageCredit": "Photo via Ticketmaster",
+        "imageCreditUrl": "https://www.ticketmaster.com"
+      },
+      "tributeBlocklist": [
+        "forever eric",
+        "crossroads tribute",
+        "clapton chronicles tribute",
+        "claptonation",
+        "best of clapton tribute"
+      ],
+      "sideProjectAllowlist": [
+        "crossroads guitar festival",
+        "eric clapton & steve winwood"
+      ],
+      "ownerSignOff": {
+        "signedOffBy": "Raghav Nair",
+        "signedOffAt": "2026-12-24T20:19:00Z",
+        "verifiedOfficialPage": true
+      },
+      "ticketmasterAttractionId": "K8vZ9171CFf"
+    },
+    {
+      "id": "mark-knopfler",
+      "slug": "mark-knopfler",
+      "name": "Mark Knopfler",
+      "aliases": [
+        "Mark Knopfler",
+        "Knopfler"
+      ],
+      "watchType": "active",
+      "relatedIds": [
+        "dire-straits"
+      ],
+      "newsQuery": "\"Mark Knopfler\" tour",
+      "officialSite": "https://www.markknopfler.com/",
+      "ticketmasterKeyword": "Mark Knopfler",
+      "onboardingStatus": "live",
+      "officialUrls": {
+        "site": "https://www.markknopfler.com/",
+        "tourPage": "https://www.markknopfler.com/news/"
+      },
+      "artwork": {
+        "squareUrl": "https://s1.ticketm.net/dam/a/159/81b66a84-7bf2-4ed8-a322-bbb243504159_SOURCE",
+        "dominantColor": "#254133",
+        "source": "ticketmaster",
+        "imageCredit": "Photo via Ticketmaster",
+        "imageCreditUrl": "https://www.ticketmaster.com"
+      },
+      "tributeBlocklist": [
+        "dire straits experience",
+        "dire straits legacy",
+        "ds:uk",
+        "direstrats",
+        "the music of dire straits"
+      ],
+      "sideProjectAllowlist": [],
+      "ownerSignOff": {
+        "signedOffBy": "Raghav Nair",
+        "signedOffAt": "2026-12-24T20:19:00Z",
+        "verifiedOfficialPage": true
+      },
+      "ticketmasterAttractionId": "K8vZ9171mSf"
+    },
+    {
+      "id": "david-gilmour",
+      "slug": "david-gilmour",
+      "name": "David Gilmour",
+      "aliases": [
+        "David Gilmour",
+        "Gilmour"
+      ],
+      "watchType": "active",
+      "relatedIds": [
+        "pink-floyd",
+        "roger-waters"
+      ],
+      "newsQuery": "\"David Gilmour\" tour",
+      "officialSite": "https://www.davidgilmour.com/",
+      "ticketmasterKeyword": "David Gilmour",
+      "onboardingStatus": "live",
+      "officialUrls": {
+        "site": "https://www.davidgilmour.com/",
+        "tourPage": "https://www.davidgilmour.com/news/"
+      },
+      "artwork": {
+        "squareUrl": "https://s1.ticketm.net/dam/a/d6c/64e7643c-8647-4000-8906-c765c4299d6c_SOURCE",
+        "dominantColor": "#121D47",
+        "source": "ticketmaster",
+        "imageCredit": "Photo via Ticketmaster",
+        "imageCreditUrl": "https://www.ticketmaster.com"
+      },
+      "tributeBlocklist": [
+        "remember that night",
+        "the gilmour project",
+        "brit floyd",
+        "australian pink floyd",
+        "think floyd"
+      ],
+      "sideProjectAllowlist": [],
+      "ownerSignOff": {
+        "signedOffBy": "Raghav Nair",
+        "signedOffAt": "2026-12-24T20:19:00Z",
+        "verifiedOfficialPage": true
+      },
+      "ticketmasterAttractionId": "K8vZ9175Uz0"
+    },
+    {
+      "id": "roger-waters",
+      "slug": "roger-waters",
+      "name": "Roger Waters",
+      "aliases": [
+        "Roger Waters"
+      ],
+      "watchType": "active",
+      "relatedIds": [
+        "pink-floyd",
+        "david-gilmour"
+      ],
+      "newsQuery": "\"Roger Waters\" tour",
+      "officialSite": "https://rogerwaters.com/",
+      "ticketmasterKeyword": "Roger Waters",
+      "onboardingStatus": "live",
+      "officialUrls": {
+        "site": "https://rogerwaters.com/",
+        "tourPage": "https://rogerwaters.com/news/"
+      },
+      "artwork": {
+        "squareUrl": "https://s1.ticketm.net/dam/a/45c/1916d2b4-6826-4732-91e1-f988d1e4845c_SOURCE",
+        "dominantColor": "#3F6263",
+        "source": "ticketmaster",
+        "imageCredit": "Photo via Ticketmaster",
+        "imageCreditUrl": "https://www.ticketmaster.com"
+      },
+      "tributeBlocklist": [
+        "roger waters presents legacy",
+        "legacy: a pink floyd show",
+        "legacy a pink floyd tribute",
+        "harry waters",
+        "brit floyd",
+        "australian pink floyd"
+      ],
+      "sideProjectAllowlist": [],
+      "ownerSignOff": {
+        "signedOffBy": "Raghav Nair",
+        "signedOffAt": "2026-12-24T20:19:00Z",
+        "verifiedOfficialPage": true
+      },
+      "ticketmasterAttractionId": "K8vZ91712nV"
+    },
+    {
+      "id": "metallica",
+      "slug": "metallica",
+      "name": "Metallica",
+      "aliases": [
+        "Metallica",
+        "M72"
+      ],
+      "watchType": "active",
+      "relatedIds": [],
+      "newsQuery": "Metallica tour",
+      "officialSite": "https://www.metallica.com/",
+      "ticketmasterKeyword": "Metallica",
+      "onboardingStatus": "live",
+      "officialUrls": {
+        "site": "https://www.metallica.com/",
+        "tourPage": "https://www.metallica.com/tour/"
+      },
+      "artwork": {
+        "squareUrl": "https://s1.ticketm.net/dam/a/6bf/4d98a9bf-2443-4152-8137-143cfa25a6bf_SOURCE",
+        "dominantColor": "#5E281F",
+        "source": "ticketmaster",
+        "imageCredit": "Photo via Ticketmaster",
+        "imageCreditUrl": "https://www.ticketmaster.com"
+      },
+      "tributeBlocklist": [
+        "apocalyptica plays metallica",
+        "meatallica",
+        "sad european metallica tribute",
+        "magnetica",
+        "metalicover"
+      ],
+      "sideProjectAllowlist": [],
+      "ownerSignOff": {
+        "signedOffBy": "Raghav Nair",
+        "signedOffAt": "2026-12-24T20:19:00Z",
+        "verifiedOfficialPage": true
+      },
+      "ticketmasterAttractionId": "K8vZ9171G9V"
+    },
+    {
+      "id": "guns-n-roses",
+      "slug": "guns-n-roses",
+      "name": "Guns N' Roses",
+      "aliases": [
+        "Guns N' Roses",
+        "Guns N Roses",
+        "Guns 'n' Roses"
+      ],
+      "watchType": "active",
+      "relatedIds": [],
+      "newsQuery": "\"Guns N' Roses\" tour",
+      "officialSite": "https://www.gunsnroses.com/",
+      "ticketmasterKeyword": "Guns N' Roses",
+      "onboardingStatus": "live",
+      "officialUrls": {
+        "site": "https://www.gunsnroses.com/",
+        "tourPage": "https://www.gunsnroses.com/tour"
+      },
+      "artwork": {
+        "squareUrl": "https://s1.ticketm.net/dam/a/ff0/bfc0ce5a-c7ad-4584-a30e-795584aeeff0_SOURCE",
+        "dominantColor": "#56473A",
+        "source": "ticketmaster",
+        "imageCredit": "Photo via Ticketmaster",
+        "imageCreditUrl": "https://www.ticketmaster.com"
+      },
+      "tributeBlocklist": [
+        "the guns n roses experience",
+        "gansos rosas",
+        "roses n' guns",
+        "uk guns 'n' roses",
+        "guns n roses jam",
+        "machine guns n roses"
+      ],
+      "sideProjectAllowlist": [],
+      "ownerSignOff": {
+        "signedOffBy": "Raghav Nair",
+        "signedOffAt": "2026-12-25T12:56:00Z",
+        "verifiedOfficialPage": true
+      },
+      "ticketmasterAttractionId": "K8vZ9171C80"
+    },
+    {
+      "id": "dire-straits",
+      "slug": "dire-straits",
+      "name": "Dire Straits",
+      "aliases": [
+        "Dire Straits"
+      ],
+      "watchType": "reunion",
+      "relatedIds": [
+        "mark-knopfler"
+      ],
+      "newsQuery": "\"Dire Straits\" reunion",
+      "officialSite": "https://www.direstraits.com/",
+      "ticketmasterKeyword": "Dire Straits",
+      "onboardingStatus": "live",
+      "officialUrls": {
+        "site": "https://www.direstraits.com/",
+        "tourPage": "https://www.direstraits.com/"
+      },
+      "artwork": {
+        "squareUrl": "https://s1.ticketm.net/dam/c/fbc/b293c0ad-c904-4215-bc59-8d7f2414dfbc_106141_RETINA_LANDSCAPE_16_9.jpg",
+        "dominantColor": "#2889C6",
+        "source": "ticketmaster",
+        "imageCredit": "Photo via Ticketmaster",
+        "imageCreditUrl": "https://www.ticketmaster.com"
+      },
+      "tributeBlocklist": [
+        "dire straits experience",
+        "dire straits legacy",
+        "ds:uk",
+        "direstrats",
+        "the music of dire straits"
+      ],
+      "sideProjectAllowlist": [],
+      "ownerSignOff": {
+        "signedOffBy": "Raghav Nair",
+        "signedOffAt": "2026-12-24T20:19:00Z",
+        "verifiedOfficialPage": true
+      },
+      "ticketmasterAttractionId": "K8vZ9171CvV"
+    },
+    {
+      "id": "pink-floyd",
+      "slug": "pink-floyd",
+      "name": "Pink Floyd",
+      "aliases": [
+        "Pink Floyd"
+      ],
+      "watchType": "reunion",
+      "relatedIds": [
+        "david-gilmour",
+        "roger-waters"
+      ],
+      "newsQuery": "\"Pink Floyd\" reunion",
+      "officialSite": "https://www.pinkfloyd.com/",
+      "ticketmasterKeyword": "Pink Floyd",
+      "onboardingStatus": "live",
+      "officialUrls": {
+        "site": "https://www.pinkfloyd.com/",
+        "tourPage": "https://www.pinkfloyd.com/latest/"
+      },
+      "artwork": {
+        "squareUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8f/DarkSideOfTheMoon1973.jpg",
+        "dominantColor": "#CB1C2C",
+        "source": "wikimedia",
+        "imageCredit": "Photo: TimDuncan (CC BY 3.0) · Wikimedia Commons",
+        "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:DarkSideOfTheMoon1973.jpg"
+      },
+      "tributeBlocklist": [
+        "brit floyd",
+        "australian pink floyd",
+        "think floyd",
+        "roger waters presents legacy",
+        "legacy: a pink floyd show"
+      ],
+      "sideProjectAllowlist": [],
+      "ownerSignOff": {
+        "signedOffBy": "Raghav Nair",
+        "signedOffAt": "2026-12-24T20:19:00Z",
+        "verifiedOfficialPage": true
+      },
+      "ticketmasterAttractionId": null
+    },
+    {
+      "id": "led-zeppelin",
+      "slug": "led-zeppelin",
+      "name": "Led Zeppelin",
+      "aliases": [
+        "Led Zeppelin",
+        "Zeppelin"
+      ],
+      "watchType": "reunion",
+      "relatedIds": [
+        "robert-plant"
+      ],
+      "newsQuery": "\"Led Zeppelin\" reunion",
+      "officialSite": "https://www.ledzeppelin.com/",
+      "ticketmasterKeyword": "Led Zeppelin",
+      "onboardingStatus": "live",
+      "officialUrls": {
+        "site": "https://www.ledzeppelin.com/",
+        "tourPage": "https://www.ledzeppelin.com/news"
+      },
+      "artwork": {
+        "squareUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Jimmy_Page_with_Robert_Plant_2_-_Led_Zeppelin_-_1977.jpg",
+        "dominantColor": "#2A2B32",
+        "source": "wikimedia",
+        "imageCredit": "Photo: Jim Summaria (CC BY-SA 3.0) · Wikimedia Commons",
+        "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Jimmy_Page_with_Robert_Plant_2_-_Led_Zeppelin_-_1977.jpg"
+      },
+      "tributeBlocklist": [
+        "letz zep",
+        "zepparella",
+        "lets zeppelin",
+        "the music of led zeppelin",
+        "physical graffiti tribute"
+      ],
+      "sideProjectAllowlist": [],
+      "ownerSignOff": {
+        "signedOffBy": "Raghav Nair",
+        "signedOffAt": "2026-12-24T20:19:00Z",
+        "verifiedOfficialPage": true
+      },
+      "ticketmasterAttractionId": null
+    }
+  ]
+}

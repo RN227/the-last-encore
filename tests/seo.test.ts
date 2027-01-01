@@ -1,0 +1,222 @@
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import robots from "../src/app/robots";
+import sitemap from "../src/app/sitemap";
+import { GET as getLlmsFullTxt } from "../src/app/llms-full.txt/route";
+import { GET as getLlmsTxt } from "../src/app/llms.txt/route";
+import { getArtistById, visibleArtists } from "../src/lib/artists";
+import { getBandRecord, loadBoard } from "../src/lib/board";
+import {
+  AI_AND_SEARCH_BOTS,
+  bandFaqItems,
+  bandPageDescription,
+  bandPageJsonLd,
+  bandPageMetadata,
+  bandPageTitle,
+  buildLlmsFullTxt,
+  buildLlmsTxt,
+  homepageJsonLd,
+  serializeJsonLd,
+} from "../src/lib/seo";
+import { SITE_URL, bandUrl } from "../src/lib/site";
+import {
+  sampleFloydArtist,
+  sampleFloydRecord,
+  sampleOasisArtist,
+  sampleOasisRecord,
+} from "./fixtures/sample-board";
+
+const FORBIDDEN_COUNT = new RegExp(["11", "acts"].join(" ") + "|" + ["eleven", "acts"].join(" "), "i");
+
+function walkFiles(dir: string): string[] {
+  return readdirSync(dir).flatMap((entry) => {
+    const full = path.join(dir, entry);
+    return statSync(full).isDirectory() ? walkFiles(full) : [full];
+  });
+}
+
+describe("SEO and AEO package", () => {
+  it("allows search and AI bots and points robots at the canonical sitemap", () => {
+    const result = robots();
+    const rules = Array.isArray(result.rules) ? result.rules : [result.rules];
+    const agents = rules.map((rule) => rule.userAgent);
+    expect(agents).toContain("*");
+    for (const bot of AI_AND_SEARCH_BOTS) {
+      expect(agents).toContain(bot);
+    }
+    expect(rules.every((rule) => rule.allow === "/")).toBe(true);
+    expect(result.sitemap).toBe(`${SITE_URL}/sitemap.xml`);
+  });
+
+  it("lists the homepage and every public band page with the latest scan timestamp", () => {
+    const entries = sitemap();
+    const lastModified = new Date(loadBoard().scannedAt).toISOString();
+    expect(entries[0]).toMatchObject({ url: SITE_URL });
+    expect(new Date(entries[0].lastModified as Date).toISOString()).toBe(lastModified);
+    expect(entries.map((entry) => entry.url)).toEqual([
+      SITE_URL,
+      ...visibleArtists().map((artist) => bandUrl(artist.slug)),
+    ]);
+    for (const entry of entries) {
+      expect(new Date(entry.lastModified as Date).toISOString()).toBe(lastModified);
+    }
+  });
+
+  it("serves llmstxt.org discovery files as UTF-8 plain text", async () => {
+    const llms = await getLlmsTxt();
+    const full = await getLlmsFullTxt();
+    expect(llms.headers.get("content-type")).toBe("text/plain; charset=utf-8");
+    expect(full.headers.get("content-type")).toBe("text/plain; charset=utf-8");
+
+    const llmsBody = await llms.text();
+    const fullBody = await full.text();
+    expect(llmsBody).toBe(buildLlmsTxt());
+    expect(fullBody).toBe(buildLlmsFullTxt());
+    expect(llmsBody.startsWith("# The Last Encore\n")).toBe(true);
+    expect(llmsBody).toContain("Ticketmaster for acts with a Ticketmaster listing");
+    expect(llmsBody).toContain("official artist pages for select acts");
+    expect(llmsBody).toContain("Google News feeds reunion and tour signals");
+    expect(llmsBody).toContain("Setlist.fm backs last-played history");
+    expect(llmsBody).toContain("70/100");
+    expect(llmsBody).toContain("Tribute acts are excluded");
+    expect(llmsBody).toContain("100% free");
+    expect(llmsBody).toContain(`${SITE_URL}/llms-full.txt`);
+    expect(fullBody).toContain("Ticketmaster for acts with a Ticketmaster listing");
+    expect(fullBody).toContain("Setlist.fm backs last-played history");
+    for (const artist of visibleArtists()) {
+      expect(llmsBody).toContain(bandUrl(artist.slug));
+      expect(fullBody).toContain(`## ${artist.name}`);
+      expect(fullBody).toContain(bandUrl(artist.slug));
+    }
+    expect(fullBody).toContain("Signal log");
+    expect(fullBody).toMatch(/Celtic Park|Sphere|Hampton Court/);
+  });
+
+  it("builds query-matched band titles and descriptions from fixtures", () => {
+    expect(bandPageTitle(sampleOasisArtist, sampleOasisRecord)).toBe(
+      "Oasis 2027 Tour Dates (EU, UK & US) · The Last Encore",
+    );
+    expect(bandPageDescription(sampleOasisArtist, sampleOasisRecord)).toContain("2 in the EU + UK and 3 in the US");
+    expect(bandPageDescription(sampleOasisArtist, sampleOasisRecord)).toContain("Live '27");
+    expect(bandPageMetadata(sampleOasisArtist, sampleOasisRecord).title).toBe(
+      bandPageTitle(sampleOasisArtist, sampleOasisRecord),
+    );
+
+    const guns = getArtistById("guns-n-roses")!;
+    const gunsRecord = getBandRecord("guns-n-roses")!;
+    expect(bandPageTitle(guns, gunsRecord)).toContain("Guns N' Roses");
+    expect(bandPageDescription(guns, gunsRecord)).toContain("Accor Arena");
+    expect(bandPageDescription(guns, gunsRecord)).toContain("Hollywood Bowl");
+
+    expect(bandPageTitle(sampleFloydArtist, sampleFloydRecord)).toBe(
+      "Pink Floyd 2027 Tour & Reunion Status · The Last Encore",
+    );
+    expect(bandPageDescription(sampleFloydArtist, sampleFloydRecord)).toContain("Hyde Park (Live 8)");
+    expect(bandPageDescription(sampleFloydArtist, sampleFloydRecord)).toContain("Giants Stadium");
+    expect(bandPageDescription(sampleFloydArtist, sampleFloydRecord)).toContain("Reunion Watch");
+  });
+
+  it("emits homepage and band JSON-LD for MusicGroup, MusicEvent, and FAQPage", () => {
+    const home = homepageJsonLd();
+    const homeGraph = home["@graph"] as Array<Record<string, unknown>>;
+    expect(homeGraph[0]).toMatchObject({
+      "@type": "WebSite",
+      name: "The Last Encore",
+      url: SITE_URL,
+      dateModified: loadBoard().scannedAt,
+    });
+    expect(homeGraph[1]).toMatchObject({
+      "@type": "ItemList",
+      dateModified: loadBoard().scannedAt,
+    });
+    const itemList = homeGraph[1] as { "@type": string; itemListElement: Array<{ item: { name: string; url: string } }> };
+    expect(itemList["@type"]).toBe("ItemList");
+    expect(itemList.itemListElement.map((entry) => entry.item.url)).toEqual(
+      visibleArtists().map((artist) => bandUrl(artist.slug)),
+    );
+
+    const oasisLd = bandPageJsonLd(sampleOasisArtist, sampleOasisRecord);
+    const oasisGraph = oasisLd["@graph"] as Array<Record<string, unknown>>;
+    const oasisGroup = oasisGraph.find((node) => node["@type"] === "MusicGroup") as Record<string, unknown>;
+    expect(oasisGroup).toMatchObject({
+      "@type": "MusicGroup",
+      name: "Oasis",
+      url: bandUrl("oasis"),
+      image: sampleOasisArtist.artwork.squareUrl,
+    });
+    const events = oasisGraph.filter((node) => node["@type"] === "MusicEvent");
+    expect(events).toHaveLength(sampleOasisRecord.upcoming.length + sampleOasisRecord.upcomingUs.length);
+    expect(events[0]).toMatchObject({
+      startDate: sampleOasisRecord.upcoming[0].date,
+      eventStatus: "https://schema.org/EventScheduled",
+      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    });
+    expect(events[0].location).toMatchObject({
+      "@type": "Place",
+      name: sampleOasisRecord.upcoming[0].venue,
+    });
+    expect(events[0].offers).toMatchObject({
+      "@type": "Offer",
+      url: sampleOasisRecord.upcoming[0].ticketUrl,
+      availability: "https://schema.org/SoldOut",
+    });
+
+    const faqItems = bandFaqItems(sampleOasisArtist, sampleOasisRecord);
+    const faqPage = oasisGraph.find((node) => node["@type"] === "FAQPage") as {
+      mainEntity: Array<{ name: string; acceptedAnswer: { text: string } }>;
+    };
+    expect(faqPage.mainEntity.map((item) => item.name)).toEqual(faqItems.map((item) => item.question));
+    expect(faqPage.mainEntity.map((item) => item.acceptedAnswer.text)).toEqual(faqItems.map((item) => item.answer));
+    expect(faqItems[0].question).toBe("Is Oasis touring in 2027?");
+    expect(faqItems[0].answer).toContain("2 in the EU + UK and 3 in the US");
+    expect(faqItems[1].answer).toContain("Wembley Stadium");
+    expect(faqItems[1].answer).toContain("Rose Bowl");
+
+    const floydEvents = (bandPageJsonLd(sampleFloydArtist, sampleFloydRecord)["@graph"] as Array<Record<string, unknown>>).filter(
+      (node) => node["@type"] === "MusicEvent",
+    );
+    expect(floydEvents).toHaveLength(0);
+    expect(bandFaqItems(sampleFloydArtist, sampleFloydRecord)[0].answer).toContain("No verified 2027 dates");
+  });
+
+  it("serializes JSON-LD without raw script-breaking characters", () => {
+    expect(serializeJsonLd({ text: "</script><b>" })).toBe('{"text":"\\u003c/script>\\u003cb>"}');
+  });
+
+  it("capitalizes every llms.txt status sentence", () => {
+    const llmsBody = buildLlmsTxt();
+    expect(llmsBody).not.toMatch(/On tour\. no /);
+    for (const line of llmsBody.split("\n")) {
+      const status = line.split("): ")[1];
+      if (!status) continue;
+      expect(status[0]).toBe(status[0]?.toUpperCase());
+    }
+  });
+
+  it("keeps roster-count copy out of metadata, llms files, JSON-LD, and source", () => {
+    const generated = [
+      buildLlmsTxt(),
+      buildLlmsFullTxt(),
+      JSON.stringify(homepageJsonLd()),
+      ...visibleArtists().flatMap((artist) => {
+        const record = getBandRecord(artist.id)!;
+        return [
+          bandPageTitle(artist, record),
+          bandPageDescription(artist, record),
+          JSON.stringify(bandPageJsonLd(artist, record)),
+          ...bandFaqItems(artist, record).flatMap((item) => [item.question, item.answer]),
+        ];
+      }),
+    ];
+    for (const text of generated) {
+      expect(text).not.toMatch(FORBIDDEN_COUNT);
+    }
+
+    const roots = ["src", "README.md"].map((entry) => path.join(process.cwd(), entry));
+    const files = roots.flatMap((entry) => (statSync(entry).isDirectory() ? walkFiles(entry) : [entry]));
+    for (const file of files) {
+      expect(readFileSync(file, "utf8"), file).not.toMatch(FORBIDDEN_COUNT);
+    }
+  });
+});

@@ -1,0 +1,2219 @@
+{
+  "scannedAt": "2026-12-27T21:09:13.480Z",
+  "ticketmasterUsed": true,
+  "bands": [
+    {
+      "artistId": "oasis",
+      "status": "touring",
+      "verdict": "Verified European dates are on the books. Next: 2027-05-21 · Celtic Park, Glasgow (GB). The listed run is sold out.",
+      "credibility": 100,
+      "citations": [
+        {
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "publishedAt": null
+        }
+      ],
+      "upcoming": [
+        {
+          "id": "oasis-2027-05-21-glasgow",
+          "date": "2027-05-21",
+          "venue": "Celtic Park",
+          "city": "Glasgow",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.ticketmaster.co.uk/oasis-live-27-glasgow-21-05-2027/event/3500652A88FE1835",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Oasis Live '27"
+        },
+        {
+          "id": "oasis-2027-05-23-glasgow",
+          "date": "2027-05-23",
+          "venue": "Celtic Park",
+          "city": "Glasgow",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.ticketmaster.co.uk/oasis-live-27-glasgow-23-05-2027/event/35006532CAE588E0",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Oasis Live '27"
+        },
+        {
+          "id": "oasis-2027-05-25-glasgow",
+          "date": "2027-05-25",
+          "venue": "Celtic Park",
+          "city": "Glasgow",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.ticketmaster.co.uk/oasis-live-27-glasgow-25-05-2027/event/35006532CB4C8962",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Oasis Live '27"
+        },
+        {
+          "id": "oasis-2027-05-28-glasgow",
+          "date": "2027-05-28",
+          "venue": "Celtic Park",
+          "city": "Glasgow",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.ticketmaster.co.uk/oasis-live-27-glasgow-28-05-2027/event/35006532CB9589E3",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Oasis Live '27"
+        },
+        {
+          "id": "oasis-2027-05-29-glasgow",
+          "date": "2027-05-29",
+          "venue": "Celtic Park",
+          "city": "Glasgow",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.ticketmaster.co.uk/oasis-live-27-glasgow-29-05-2027/event/35006532CD2E8B98",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Oasis Live '27"
+        },
+        {
+          "id": "oasis-2027-06-04-manchester",
+          "date": "2027-06-04",
+          "venue": "Etihad Stadium",
+          "city": "Manchester",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.ticketmaster.co.uk/oasis-live-27-manchester-04-06-2027/event/3E00652AF20160D6",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Oasis Live '27"
+        },
+        {
+          "id": "oasis-2027-06-06-manchester",
+          "date": "2027-06-06",
+          "venue": "Etihad Stadium",
+          "city": "Manchester",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.ticketmaster.co.uk/oasis-live-27-manchester-06-06-2027/event/3E00652AF7E66404",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Oasis Live '27"
+        },
+        {
+          "id": "oasis-2027-06-08-manchester",
+          "date": "2027-06-08",
+          "venue": "Etihad Stadium",
+          "city": "Manchester",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.ticketmaster.co.uk/oasis-live-27-manchester-08-06-2027/event/3E00652AFA37656D",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Oasis Live '27"
+        },
+        {
+          "id": "oasis-2027-06-11-manchester",
+          "date": "2027-06-11",
+          "venue": "Etihad Stadium",
+          "city": "Manchester",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.ticketmaster.co.uk/oasis-live-27-manchester-11-06-2027/event/3E00652AFD3A6770",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Oasis Live '27"
+        },
+        {
+          "id": "oasis-2027-06-12-manchester",
+          "date": "2027-06-12",
+          "venue": "Etihad Stadium",
+          "city": "Manchester",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.ticketmaster.co.uk/oasis-live-27-manchester-12-06-2027/event/3E00652AFEBB6866",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Oasis Live '27"
+        },
+        {
+          "id": "oasis-2027-06-15-manchester",
+          "date": "2027-06-15",
+          "venue": "Etihad Stadium",
+          "city": "Manchester",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.ticketmaster.co.uk/oasis-live-27-manchester-15-06-2027/event/3E00652A9A5C2B58",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Oasis Live '27"
+        },
+        {
+          "id": "oasis-2027-06-18-manchester",
+          "date": "2027-06-18",
+          "venue": "Etihad Stadium",
+          "city": "Manchester",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.ticketmaster.co.uk/oasis-live-27-manchester-18-06-2027/event/3E00652AC11C4260",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Oasis Live '27"
+        },
+        {
+          "id": "oasis-2027-06-19-manchester",
+          "date": "2027-06-19",
+          "venue": "Etihad Stadium",
+          "city": "Manchester",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.ticketmaster.co.uk/oasis-live-27-manchester-19-06-2027/event/3E00652AE186559F",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Oasis Live '27"
+        },
+        {
+          "id": "oasis-2027-06-22-manchester",
+          "date": "2027-06-22",
+          "venue": "Etihad Stadium",
+          "city": "Manchester",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.ticketmaster.co.uk/oasis-live-27-manchester-22-06-2027/event/3E00652AE49757CC",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Oasis Live '27"
+        },
+        {
+          "id": "oasis-2027-06-25-manchester",
+          "date": "2027-06-25",
+          "venue": "Etihad Stadium",
+          "city": "Manchester",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.ticketmaster.co.uk/oasis-live-27-manchester-25-06-2027/event/3E00652AE6835929",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Oasis Live '27"
+        },
+        {
+          "id": "oasis-2027-06-26-manchester",
+          "date": "2027-06-26",
+          "venue": "Etihad Stadium",
+          "city": "Manchester",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.ticketmaster.co.uk/oasis-live-27-manchester-26-06-2027/event/3E00652AEA965BC1",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Oasis Live '27"
+        },
+        {
+          "id": "oasis-2027-07-02-munich",
+          "date": "2027-07-02",
+          "venue": "Allianz Arena",
+          "city": "Munich",
+          "countryCode": "DE",
+          "ticketUrl": "https://www.ticketmaster.de/event/oasis-live-27-tickets/1385439776?language=en-us",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": "2026-09-27T10:00:00Z",
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Oasis Live '27"
+        },
+        {
+          "id": "oasis-2027-07-03-munich",
+          "date": "2027-07-03",
+          "venue": "Allianz Arena",
+          "city": "Munich",
+          "countryCode": "DE",
+          "ticketUrl": "https://www.ticketmaster.de/event/oasis-live-27-tickets/2020208474?language=en-us",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": "2026-09-27T10:00:00Z",
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Oasis Live '27"
+        },
+        {
+          "id": "oasis-2027-07-06-munich",
+          "date": "2027-07-06",
+          "venue": "Allianz Arena",
+          "city": "Munich",
+          "countryCode": "DE",
+          "ticketUrl": "https://www.ticketmaster.de/event/oasis-live-27-tickets/1108119575?language=en-us",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": "2026-09-27T10:00:00Z",
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Oasis Live '27"
+        },
+        {
+          "id": "oasis-2027-07-10-barcelona",
+          "date": "2027-07-10",
+          "venue": "Estadi Olímpic Lluís Companys",
+          "city": "Barcelona",
+          "countryCode": "ES",
+          "ticketUrl": "https://www.ticketmaster.es/event/oasis-live-27-tickets/471692885?language=en-us",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": "2026-09-27T10:00:00Z",
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Oasis Live '27"
+        },
+        {
+          "id": "oasis-2027-07-11-barcelona",
+          "date": "2027-07-11",
+          "venue": "Estadi Olímpic Lluís Companys",
+          "city": "Barcelona",
+          "countryCode": "ES",
+          "ticketUrl": "https://www.ticketmaster.es/event/oasis-live-27-tickets/78105577?language=en-us",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": "2026-09-27T10:00:00Z",
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Oasis Live '27"
+        },
+        {
+          "id": "oasis-2027-07-16-amsterdam",
+          "date": "2027-07-16",
+          "venue": "Johan Cruijff ArenA",
+          "city": "Amsterdam",
+          "countryCode": "NL",
+          "ticketUrl": "https://www.ticketmaster.nl/event/oasis-live-27-tickets/1783021418?language=en-us",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": "2026-09-27T06:00:00Z",
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Oasis Live '27"
+        },
+        {
+          "id": "oasis-2027-07-17-amsterdam",
+          "date": "2027-07-17",
+          "venue": "Johan Cruijff ArenA",
+          "city": "Amsterdam",
+          "countryCode": "NL",
+          "ticketUrl": "https://www.ticketmaster.nl/event/oasis-live-27-tickets/443952484?language=en-us",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": "2026-09-27T06:00:00Z",
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Oasis Live '27"
+        },
+        {
+          "id": "oasis-2027-07-20-paris",
+          "date": "2027-07-20",
+          "venue": "Stade de France",
+          "city": "Paris",
+          "countryCode": "FR",
+          "ticketUrl": "https://www.oasisinet.com/",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true,
+          "onSale": false
+        },
+        {
+          "id": "oasis-2027-07-23-paris",
+          "date": "2027-07-23",
+          "venue": "Stade de France",
+          "city": "Paris",
+          "countryCode": "FR",
+          "ticketUrl": "https://www.oasisinet.com/",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true,
+          "onSale": false
+        },
+        {
+          "id": "oasis-2027-07-26-rome",
+          "date": "2027-07-26",
+          "venue": "Stadio Olimpico",
+          "city": "Rome",
+          "countryCode": "IT",
+          "ticketUrl": "https://www.oasisinet.com/",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true,
+          "onSale": false
+        },
+        {
+          "id": "oasis-2027-07-29-rome",
+          "date": "2027-07-29",
+          "venue": "Stadio Olimpico",
+          "city": "Rome",
+          "countryCode": "IT",
+          "ticketUrl": "https://www.oasisinet.com/",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true,
+          "onSale": false
+        },
+        {
+          "id": "oasis-2027-07-30-rome",
+          "date": "2027-07-30",
+          "venue": "Stadio Olimpico",
+          "city": "Rome",
+          "countryCode": "IT",
+          "ticketUrl": "https://www.oasisinet.com/",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true,
+          "onSale": false
+        },
+        {
+          "id": "oasis-2027-09-04-slane",
+          "date": "2027-09-04",
+          "venue": "Slane Castle",
+          "city": "Slane",
+          "countryCode": "IE",
+          "ticketUrl": "https://www.ticketmaster.ie/oasis-live-27-co-meath-04-09-2027/event/1800652BEA5AE351",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Oasis Live '27"
+        },
+        {
+          "id": "oasis-2027-09-05-slane",
+          "date": "2027-09-05",
+          "venue": "Slane Castle",
+          "city": "Slane",
+          "countryCode": "IE",
+          "ticketUrl": "https://www.ticketmaster.ie/oasis-live-27-co-meath-05-09-2027/event/1800652BEA5DE355",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Oasis Live '27"
+        },
+        {
+          "id": "oasis-2027-09-11-knebworth",
+          "date": "2027-09-11",
+          "venue": "Knebworth Park",
+          "city": "Knebworth",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.ticketmaster.co.uk/oasis-live-27-stevenage-11-09-2027/event/3700652AD4AB9482",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Oasis Live '27"
+        },
+        {
+          "id": "oasis-2027-09-12-knebworth",
+          "date": "2027-09-12",
+          "venue": "Knebworth Park",
+          "city": "Knebworth",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.ticketmaster.co.uk/oasis-live-27-stevenage-12-09-2027/event/3700652BDEBB9123",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Oasis Live '27"
+        },
+        {
+          "id": "oasis-2027-09-18-knebworth",
+          "date": "2027-09-18",
+          "venue": "Knebworth Park",
+          "city": "Knebworth",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.ticketmaster.co.uk/oasis-live-27-stevenage-18-09-2027/event/3700652BE39A9559",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Oasis Live '27"
+        },
+        {
+          "id": "oasis-2027-09-19-knebworth",
+          "date": "2027-09-19",
+          "venue": "Knebworth Park",
+          "city": "Knebworth",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.ticketmaster.co.uk/oasis-live-27-stevenage-19-09-2027/event/3700652BE7A399A4",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Oasis Live '27"
+        },
+        {
+          "id": "oasis-2027-09-25-knebworth",
+          "date": "2027-09-25",
+          "venue": "Knebworth Park",
+          "city": "Knebworth",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.ticketmaster.co.uk/oasis-live-27-stevenage-25-09-2027/event/3700652BF34AA653",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Oasis Live '27"
+        },
+        {
+          "id": "oasis-2027-09-26-knebworth",
+          "date": "2027-09-26",
+          "venue": "Knebworth Park",
+          "city": "Knebworth",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.ticketmaster.co.uk/oasis-live-27-stevenage-26-09-2027/event/3700652BF829AD09",
+          "sourceName": "Oasis official site",
+          "sourceUrl": "https://www.oasisinet.com/",
+          "onSaleAt": null,
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Oasis Live '27"
+        }
+      ],
+      "upcomingUs": [
+        {
+          "id": "oasis-2027-08-10-foxborough-ma",
+          "date": "2027-08-10",
+          "venue": "Gillette Stadium",
+          "city": "Foxborough, MA",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/oasis-live-27-foxborough-massachusetts-08-10-2027/event/01006529BCAA6867",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/oasis-live-27-foxborough-massachusetts-08-10-2027/event/01006529BCAA6867",
+          "onSaleAt": null,
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Oasis Live '27"
+        },
+        {
+          "id": "oasis-2027-08-13-foxborough-ma",
+          "date": "2027-08-13",
+          "venue": "Gillette Stadium",
+          "city": "Foxborough, MA",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/oasis-live-27-foxborough-massachusetts-08-13-2027/event/01006535A431B940",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/oasis-live-27-foxborough-massachusetts-08-13-2027/event/01006535A431B940",
+          "onSaleAt": null,
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Oasis Live '27"
+        },
+        {
+          "id": "oasis-2027-08-14-foxborough-ma",
+          "date": "2027-08-14",
+          "venue": "Gillette Stadium",
+          "city": "Foxborough, MA",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/oasis-live-27-foxborough-massachusetts-08-14-2027/event/01006535A441B96C",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/oasis-live-27-foxborough-massachusetts-08-14-2027/event/01006535A441B96C",
+          "onSaleAt": null,
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Oasis Live '27"
+        },
+        {
+          "id": "oasis-2027-08-20-las-vegas-nv",
+          "date": "2027-08-20",
+          "venue": "Allegiant Stadium",
+          "city": "Las Vegas, NV",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/oasis-live-27-las-vegas-nevada-08-20-2027/event/170065119F2C9700",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/oasis-live-27-las-vegas-nevada-08-20-2027/event/170065119F2C9700",
+          "onSaleAt": null,
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Oasis Live '27"
+        },
+        {
+          "id": "oasis-2027-08-21-las-vegas-nv",
+          "date": "2027-08-21",
+          "venue": "Allegiant Stadium",
+          "city": "Las Vegas, NV",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/oasis-live-27-las-vegas-nevada-08-21-2027/event/170065119F309702",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/oasis-live-27-las-vegas-nevada-08-21-2027/event/170065119F309702",
+          "onSaleAt": null,
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Oasis Live '27"
+        },
+        {
+          "id": "oasis-2027-08-24-las-vegas-nv",
+          "date": "2027-08-24",
+          "venue": "Allegiant Stadium",
+          "city": "Las Vegas, NV",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/oasis-live-27-las-vegas-nevada-08-24-2027/event/170065119F359706",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/oasis-live-27-las-vegas-nevada-08-24-2027/event/170065119F359706",
+          "onSaleAt": null,
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Oasis Live '27"
+        }
+      ],
+      "lastPlayed": {
+        "date": "2025-09-28",
+        "venue": "Wembley Stadium",
+        "city": "London",
+        "country": "England, UK",
+        "countryCode": "GB",
+        "sourceName": "Oasis official site",
+        "sourceUrl": "https://www.oasisinet.com/live/page/2/",
+        "note": "Closing UK nights of Live '25 (27 and 28 Sep 2025, Wembley). Later 2025 tour dates were in Asia, Australia and South America; the tour ended 23 Nov 2025 in São Paulo."
+      },
+      "lastUsShow": {
+        "date": "2025-09-07",
+        "venue": "Rose Bowl",
+        "city": "Pasadena, CA",
+        "country": "United States",
+        "countryCode": "US",
+        "sourceName": "Oasis official site",
+        "sourceUrl": "https://oasisinet.com/live/",
+        "note": "Verified last US show: Rose Bowl, Pasadena, CA on 7 Sep 2025."
+      },
+      "signals": [
+        {
+          "id": "oasis-6f949ad8",
+          "title": "Oasis announce UK tour for 2027, including a historic return to Knebworth",
+          "sourceName": "Ticketmaster Discover",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPbUdSZTl5M1Z0S0I5cENfR2o1dzFfS3pPWUMxZzBDUkhuUGhuSnBqVm0xM0VrdlJydFlVM2VwcUhrU0xtVUJpRDdPUl9COXM5UmV1Mkh1M3NDd0RYODF3djVvUGNIYlA1Z3NjM2t3N1JUM0FQMDlLV2RlN3AyUVkyQklsdnByVVc2MmhVUHRGSHppeEszNFNwTnJyWWMwR1M5TTA2MmlNaXluMWNlM2c?oc=5",
+          "publishedAt": "2026-09-23T07:00:00.000Z",
+          "credibility": 100,
+          "breakdown": {
+            "sourceKind": "ticketmaster_no_onsale",
+            "base": 85,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 100
+          }
+        },
+        {
+          "id": "oasis-e012f7b6",
+          "title": "More Oasis tickets for every sold-out Manchester show at Etihad Stadium",
+          "sourceName": "Manchester Evening News",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQUjFRTTFCSDE3QWtxYjk0a2lreENoZDJOOXVvZlpnamhFMk1IcXc2SXc1Z2JOWkltdlhnYzhzVGUxMjJxSXZkNC1MYVQ1N2ZWX1ZSelJ5T0RkejdpVExNSkdWVFFsRV9NSll1LUdRZ0RxLU5QZmMyTVFQOXZNclR6Sm9PcHRsMHZhRlAxUjhINVNQb3FHQmpyeVlNZVpkcG5qWG92eUlDUm1pVEZE0gGyAUFVX3lxTE5Ra1VWSkhkVkdJdnkwbG84YUhESE1kTGpGaVJDdlc2V3Q3Q0JvajRBT1ZYdkFoRXBCUkwydGo0QXY2R3F1RDEtZWk5bzRpRnlHU254MWpDd2VsWmxFZ09IZm5pWjRnUEtORWRpUWU2cEV0VnZvY09OakQ2dmZ0Vzc0bzYza2pSQjFMckZCdzZxb2J0MGxIVjBMMENwUzlZSlBkT1o0c1A3alVCWVVhenV2dVE?oc=5",
+          "publishedAt": "2026-12-23T14:56:00.000Z",
+          "credibility": 88,
+          "breakdown": {
+            "sourceKind": "major_music_press",
+            "base": 70,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 88
+          }
+        },
+        {
+          "id": "oasis-a637c902",
+          "title": "'That's all folks': Liam Gallagher comments on Oasis 2027 tour tickets selling out",
+          "sourceName": "Sky News",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNUGZmLWFJRS12NEMxaW5fQkNmSW5STm9BZHFRazJYX2NVdlFIZUo4VjZYQVotdzN6ZjE2bFVnVTZaLUZOT3hsbDdYb3dVRktjZ01zT0o2dXVELVUtbUtGNnhpVlhqbWpTdWFVdGxvbjdmZVNQbUdHeGlYVzFkQTdaN1NDYTBJNGM1UXhhY3dpZUxNV0hLek9RSXhUZHo0U19BSUROVnpRdDJDSUlzUzRoY1Q0bzc?oc=5",
+          "publishedAt": "2026-09-28T07:00:00.000Z",
+          "credibility": 88,
+          "breakdown": {
+            "sourceKind": "major_music_press",
+            "base": 70,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 88
+          }
+        },
+        {
+          "id": "oasis-996d80af",
+          "title": "Oasis’ ‘Live ’27’ tour completely sells out after staggered weekend ticket sales",
+          "sourceName": "NME",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNb0Q0YWxWamF1Ulk2MG1rUDRZaUtRM0lCOE92SnYtNlF0ZTN5QWdNbm9uMkwyblZQSzV3d3d4N0tFbnQ3OERBb2oxMHJsTG5ZN0hodXFEV0MtSzlpbFVpUmR4aUpFbi1sVElaMWJpRWFPTl9Rd05BN1ZUcFlJc2Rham9nUUVpMDIxS3ZYbEFHMV9qS2JDUW1VWnNBZS12b1RCQUlGTnF6aFVZZDVkZXlZQ1d2QXhGZw?oc=5",
+          "publishedAt": "2026-09-28T07:00:00.000Z",
+          "credibility": 88,
+          "breakdown": {
+            "sourceKind": "major_music_press",
+            "base": 70,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 88
+          }
+        },
+        {
+          "id": "oasis-17f1bcb1",
+          "title": "Are Oasis 2027 tour tickets sold out?",
+          "sourceName": "Manchester Evening News",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQMVBXckVoVGNxLXBDbmF6UlBzQ2RkMlZZZDdtUGZMeHRCWDFreWRvMnV1SjkzRTVTRkptU2sxMW95TGVsYV9Kc1MzQVF6aVpsUFpvdmFyMk5qc2YxbTJTWXdJZ0VNLWNMR3hEU09hck9fU25wc2UtRXpkdi1KX2JOamZSdExsY3RzMHp1OFpwMzVKWEVMSjNzZFBhbkNlOEh6clpadWRNeUVfeHfSAbABQVVfeXFMUFJBQ2YzZk5fQmFDc1IzUXhGbVlzR24wT0c5bVhndVRJUkU1Yi1NamZGMXBYalhNZ0J6Q0JNX2RoLXpKcGNfdmxMWkV6M0plOVZPT0cydEVhZVExenFPRE8wTkJwTzlVOEVTOVRfeTZYTE9hX3phLWxDd1dpNmk5M0phY0VRUTBGUUdiU0w0bjZyTkJvbkx4N21TOE5sYzRfM05nMWRVeThlOHNUQ2xRbS0?oc=5",
+          "publishedAt": "2026-09-27T07:00:00.000Z",
+          "credibility": 88,
+          "breakdown": {
+            "sourceKind": "major_music_press",
+            "base": 70,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 88
+          }
+        },
+        {
+          "id": "oasis-c0d611e6",
+          "title": "Liam Gallagher sends blunt message to fans amid complaints over Oasis tour ticket prices",
+          "sourceName": "The Independent",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQVmRDbkxGbURfeVJERXBZQ2lCY1dNVjcxaVptYmZYbkE1QkF1eXkyQTVhZXdVeWpka0tYdXRwQkx4YmY3OGc3aF9ZUnFpT21qanlfcVJQRHJBUlFoTk1hVWF6emtRclJScWszSnR0TmlmV0FBanlLWjdUQWZyZEwzSWxjRHRBZ2lrR3hvM3pQQjlNUmRJakk3NjE2UU9JSGczc2J5Tm8wVkg?oc=5",
+          "publishedAt": "2026-09-26T07:00:00.000Z",
+          "credibility": 88,
+          "breakdown": {
+            "sourceKind": "major_music_press",
+            "base": 70,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 88
+          }
+        },
+        {
+          "id": "oasis-7811d62e",
+          "title": "What Oasis fans need to know as ticket sales for 2027 tour begin",
+          "sourceName": "The Independent",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPeFZubHN3MkxIZ3A1eDFMMFJiZXlrNFFUMkhsMkxCUTJNdmVTLWVTc294dkNPcTFjUFE4ZlhQSEtjcEdtVDdYZDk5S2YtSzl0VFNpSnp0R0MwSURMRUdYRm1sMVlaYms0NkNiM29Jc2xsdXljNWpIdW1lOGFhMHhHU25ZVGhfMXpOdE5FZERhdHpOM054aXc4?oc=5",
+          "publishedAt": "2026-09-25T07:00:00.000Z",
+          "credibility": 88,
+          "breakdown": {
+            "sourceKind": "major_music_press",
+            "base": 70,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 88
+          }
+        },
+        {
+          "id": "oasis-fd2690a2",
+          "title": "Oasis Adds Four Dates To 2027 Tour",
+          "sourceName": "Pollstar News",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1GVzAwaFJ6LTA0WkN5WnR5QTM4Y1RpNk5qUEpLU0tXUWc4SGRRUWt0dElrbFRadkwxemxkc1MzbVl0d1ppeU1UeklJM0kxNFo3X2d5dmh3MXdubm82T2JtYW5Gbl80NVBhRVc5Z3Foakx6Q1NfMXVoZ3d2MDM?oc=5",
+          "publishedAt": "2026-09-23T07:00:00.000Z",
+          "credibility": 88,
+          "breakdown": {
+            "sourceKind": "major_music_press",
+            "base": 70,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 88
+          }
+        }
+      ],
+      "nextOnSaleAt": "2026-09-27T06:00:00Z"
+    },
+    {
+      "artistId": "robert-plant",
+      "status": "touring",
+      "verdict": "Verified European dates are on the books. Next: 2027-06-19 · Hampton Court Palace, London (GB).",
+      "credibility": 98,
+      "citations": [
+        {
+          "sourceName": "Pollstar News",
+          "sourceUrl": "https://news.pollstar.com/2026/11/16/robert-plant-expands-2027-tour-with-saving-grace/",
+          "publishedAt": null
+        }
+      ],
+      "upcoming": [
+        {
+          "id": "robert-plant-2027-06-19-london",
+          "date": "2027-06-19",
+          "venue": "Hampton Court Palace",
+          "city": "London",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.ticketmaster.co.uk/robert-plant-with-saving-grace-and-london-19-06-2027/event/1F00655FB36F4A95",
+          "sourceName": "Pollstar News",
+          "sourceUrl": "https://news.pollstar.com/2026/11/16/robert-plant-expands-2027-tour-with-saving-grace/",
+          "onSaleAt": "2026-11-06T10:00:00Z",
+          "soldOut": false,
+          "onSale": true,
+          "tourName": "Robert Plant with Saving Grace and Suzi Dian"
+        },
+        {
+          "id": "robert-plant-2027-06-21-birmingham",
+          "date": "2027-06-21",
+          "venue": "Birmingham Town Hall",
+          "city": "Birmingham",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.robertplant.com/",
+          "sourceName": "Pollstar News",
+          "sourceUrl": "https://news.pollstar.com/2026/11/16/robert-plant-expands-2027-tour-with-saving-grace/",
+          "onSaleAt": null,
+          "soldOut": false,
+          "onSale": false
+        },
+        {
+          "id": "robert-plant-2027-06-22-bristol",
+          "date": "2027-06-22",
+          "venue": "Bristol Beacon",
+          "city": "Bristol",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.robertplant.com/",
+          "sourceName": "Pollstar News",
+          "sourceUrl": "https://news.pollstar.com/2026/11/16/robert-plant-expands-2027-tour-with-saving-grace/",
+          "onSaleAt": null,
+          "soldOut": false,
+          "onSale": false
+        },
+        {
+          "id": "robert-plant-2027-06-24-lincoln",
+          "date": "2027-06-24",
+          "venue": "Lincoln Castle",
+          "city": "Lincoln",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.ticketmaster.co.uk/robert-plant-upgrade-only-lincoln-24-06-2027/event/1F006589A2C025CB",
+          "sourceName": "Pollstar News",
+          "sourceUrl": "https://news.pollstar.com/2026/11/16/robert-plant-expands-2027-tour-with-saving-grace/",
+          "onSaleAt": "2026-12-10T00:00:00Z",
+          "soldOut": false,
+          "onSale": true,
+          "tourName": "Robert Plant - Upgrade ONLY"
+        },
+        {
+          "id": "robert-plant-2027-06-26-scarborough",
+          "date": "2027-06-26",
+          "venue": "Open Air Theatre",
+          "city": "Scarborough",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.ticketmaster.co.uk/robert-plant-with-saving-grace-and-scarborough-26-06-2027/event/35006547E48BA291",
+          "sourceName": "Pollstar News",
+          "sourceUrl": "https://news.pollstar.com/2026/11/16/robert-plant-expands-2027-tour-with-saving-grace/",
+          "onSaleAt": "2026-11-06T10:00:00Z",
+          "soldOut": false,
+          "onSale": true,
+          "tourName": "Robert Plant with Saving Grace and Suzi Dian: Root and Branch"
+        },
+        {
+          "id": "robert-plant-2027-06-27-halifax",
+          "date": "2027-06-27",
+          "venue": "The Piece Hall",
+          "city": "Halifax",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.ticketmaster.co.uk/robert-plant-with-saving-grace-and-halifax-27-06-2027/event/35006548A0AE3FE6",
+          "sourceName": "Pollstar News",
+          "sourceUrl": "https://news.pollstar.com/2026/11/16/robert-plant-expands-2027-tour-with-saving-grace/",
+          "onSaleAt": "2026-11-06T10:00:00Z",
+          "soldOut": false,
+          "onSale": true,
+          "tourName": "Robert Plant with Saving Grace and Suzi Dian: Root and Branch"
+        },
+        {
+          "id": "robert-plant-2027-06-29-dublin",
+          "date": "2027-06-29",
+          "venue": "Trinity College",
+          "city": "Dublin",
+          "countryCode": "IE",
+          "ticketUrl": "https://www.ticketmaster.ie/robert-plant-dublin-29-06-2027/event/1800654E7D3D1D06",
+          "sourceName": "Pollstar News",
+          "sourceUrl": "https://news.pollstar.com/2026/11/16/robert-plant-expands-2027-tour-with-saving-grace/",
+          "onSaleAt": "2026-11-06T10:00:00Z",
+          "soldOut": false,
+          "onSale": true,
+          "tourName": "Robert Plant"
+        },
+        {
+          "id": "robert-plant-2027-07-10-ghent",
+          "date": "2027-07-10",
+          "venue": "Gent Jazz",
+          "city": "Ghent",
+          "countryCode": "BE",
+          "ticketUrl": "https://www.robertplant.com/",
+          "sourceName": "Pollstar News",
+          "sourceUrl": "https://news.pollstar.com/2026/11/16/robert-plant-expands-2027-tour-with-saving-grace/",
+          "onSaleAt": null,
+          "soldOut": false,
+          "onSale": false
+        },
+        {
+          "id": "robert-plant-2027-07-13-uppsala",
+          "date": "2027-07-13",
+          "venue": "Parksnäckan",
+          "city": "Uppsala",
+          "countryCode": "SE",
+          "ticketUrl": "https://www.robertplant.com/",
+          "sourceName": "Pollstar News",
+          "sourceUrl": "https://news.pollstar.com/2026/11/16/robert-plant-expands-2027-tour-with-saving-grace/",
+          "onSaleAt": null,
+          "soldOut": false,
+          "onSale": false
+        },
+        {
+          "id": "robert-plant-2027-07-15-pori",
+          "date": "2027-07-15",
+          "venue": "Pori Jazz Festival",
+          "city": "Pori",
+          "countryCode": "FI",
+          "ticketUrl": "https://www.robertplant.com/",
+          "sourceName": "Pollstar News",
+          "sourceUrl": "https://news.pollstar.com/2026/11/16/robert-plant-expands-2027-tour-with-saving-grace/",
+          "onSaleAt": null,
+          "soldOut": false,
+          "onSale": false
+        },
+        {
+          "id": "robert-plant-2027-07-17-sigulda",
+          "date": "2027-07-17",
+          "venue": "Sigulda Castle",
+          "city": "Sigulda",
+          "countryCode": "LV",
+          "ticketUrl": "https://www.robertplant.com/",
+          "sourceName": "Pollstar News",
+          "sourceUrl": "https://news.pollstar.com/2026/11/16/robert-plant-expands-2027-tour-with-saving-grace/",
+          "onSaleAt": null,
+          "soldOut": false,
+          "onSale": false
+        },
+        {
+          "id": "robert-plant-2027-07-19-munich",
+          "date": "2027-07-19",
+          "venue": "Isarphilharmonie",
+          "city": "Munich",
+          "countryCode": "DE",
+          "ticketUrl": "https://www.robertplant.com/",
+          "sourceName": "Pollstar News",
+          "sourceUrl": "https://news.pollstar.com/2026/11/16/robert-plant-expands-2027-tour-with-saving-grace/",
+          "onSaleAt": null,
+          "soldOut": false,
+          "onSale": false
+        },
+        {
+          "id": "robert-plant-2027-07-20-sankt-margarethen-im-burgenland",
+          "date": "2027-07-20",
+          "venue": "St Margarethen Roman Quarry",
+          "city": "Sankt Margarethen im Burgenland",
+          "countryCode": "AT",
+          "ticketUrl": "https://www.robertplant.com/",
+          "sourceName": "Pollstar News",
+          "sourceUrl": "https://news.pollstar.com/2026/11/16/robert-plant-expands-2027-tour-with-saving-grace/",
+          "onSaleAt": null,
+          "soldOut": false,
+          "onSale": false
+        },
+        {
+          "id": "robert-plant-2027-07-24-modena",
+          "date": "2027-07-24",
+          "venue": "Jazz Open Modena",
+          "city": "Modena",
+          "countryCode": "IT",
+          "ticketUrl": "https://www.robertplant.com/",
+          "sourceName": "Pollstar News",
+          "sourceUrl": "https://news.pollstar.com/2026/11/16/robert-plant-expands-2027-tour-with-saving-grace/",
+          "onSaleAt": null,
+          "soldOut": false,
+          "onSale": false
+        }
+      ],
+      "upcomingUs": [],
+      "lastPlayed": {
+        "date": "2026-12-03",
+        "venue": "Royal Albert Hall",
+        "city": "London",
+        "country": "England, UK",
+        "countryCode": "GB",
+        "sourceName": "Setlist.fm",
+        "sourceUrl": "https://www.setlist.fm/search?query=artist:%28Robert+Plant%29+date:%282026%29",
+        "note": "Robert Plant & Saving Grace with Suzi Dian, short sets at the 'Stand By Me: Bob Harris – A Celebration of Life in Music' concerts on 2 and 3 Dec 2026. Next EU date: 19 Jun 2027, Hampton Court Palace."
+      },
+      "lastUsShow": {
+        "date": "2026-10-15",
+        "venue": "Chicago Theatre",
+        "city": "Chicago, IL",
+        "country": "United States",
+        "countryCode": "US",
+        "sourceName": "Setlist.fm",
+        "sourceUrl": "https://www.setlist.fm/setlist/robert-plant-saving-grace-with-suzi-dian/2026/the-chicago-theatre-chicago-il-237560b3.html",
+        "note": "Verified last US show: Chicago Theatre, Chicago, IL on 15 Oct 2026."
+      },
+      "signals": [
+        {
+          "id": "robert-plant-2a151a45",
+          "title": "Robert Plant and Saving Grace announces tour dates for 2027",
+          "sourceName": "UNCUT",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPVndSbjMtRERtLTNOUU5MeUlWV3lpOGp6c29qN2ctV1ZiU3ZRRGZsdy1oSEdnUmk3cjY5SVRqbVJWT2M0dERMdk5zVWh2VHotQXVKNVpUMVVZRFQ5TnJheDlhdEhXU0dGQ0JUalY0MGczTmdta0I4X0lEck5UdHhZbXVMWUY0V2VVM0Qtd2tHcW1kd1JkaHVZNUZqbHQ?oc=5",
+          "publishedAt": "2026-11-02T08:00:00.000Z",
+          "credibility": 98,
+          "breakdown": {
+            "sourceKind": "major_music_press",
+            "base": 70,
+            "boosts": [
+              {
+                "label": "announces tour",
+                "delta": 10
+              }
+            ],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 98
+          }
+        },
+        {
+          "id": "robert-plant-173dce58",
+          "title": "Robert Plant and Saving Grace announce new 2027 UK and Ireland summer tour",
+          "sourceName": "Far Out Magazine",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQZTdCai1JYTRvTkxWVFhxLWlJX3JfcnNmT3U4dHpZZFc2U1JralZSQVlJWWJsc2VJdWMxYi1XU1FfUUN4QWpoRU5RX1REYzJyd2kyV3otZlBKc0YyVnRzR2xTVDBFRXRLYnRtLTJGR0RKXzFsbldjWW42aTdUVUt0MVlHb2ZvdHlIbk5VYnhrRjlhZGRSaURUUEpWcjI?oc=5",
+          "publishedAt": "2026-11-02T08:00:00.000Z",
+          "credibility": 96,
+          "breakdown": {
+            "sourceKind": "major_music_press",
+            "base": 70,
+            "boosts": [
+              {
+                "label": "european dates",
+                "delta": 8
+              }
+            ],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 96
+          }
+        },
+        {
+          "id": "robert-plant-5e55bccf",
+          "title": "Robert Plant and Saving Grace extend 2027 UK tour",
+          "sourceName": "Far Out Magazine",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQMl9MbXdRTjdSeVUzNnBRTVdfYVNGaGJHc1FZdk56MGs1bklXRWw5LWJVTDRHVl82V19ZRW1EZktpRGd6RGJGQU5WUk1vVDc2X1BWOGRDc0RVbWZTRERDeFByTmhRbjE3N0JqejVCajlLVHlfSl94NnFVTzFZekNXTWdBRV9qTUhJbnYwNWlrREg?oc=5",
+          "publishedAt": "2026-11-17T08:00:00.000Z",
+          "credibility": 88,
+          "breakdown": {
+            "sourceKind": "major_music_press",
+            "base": 70,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 88
+          }
+        },
+        {
+          "id": "robert-plant-4822b7a0",
+          "title": "Worcestershire rock legend Robert Plant adds new Birmingham date to 2027 tour",
+          "sourceName": "The Worcester News",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPOE5Wa2dwbzNzLU8tTGowZUJWLUhJQmZSMkpOeV8wc19vYzJoS242bUNkVDRaVDM0TW1jbnRaTkhaXzNaX3RUbF9YaWZmVEFBUjhvY21haE5zeDk4MkJjZmJoVU1tN09JLXlyYXFpaW9ieVF2eEY0NUIxWTdnNDBzS09GQTV0b21VTUFsalZqaVdmQkQ3THlMNWVta21NaGc?oc=5",
+          "publishedAt": "2026-11-16T08:00:00.000Z",
+          "credibility": 88,
+          "breakdown": {
+            "sourceKind": "major_music_press",
+            "base": 70,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 88
+          }
+        },
+        {
+          "id": "robert-plant-9f65ec1d",
+          "title": "Robert Plant reveals first tour dates for 2027",
+          "sourceName": "Far Out Magazine",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNelRnQThUenlHd3N0SFNqbWVFN0xRUDBKYzdqQUdLMWgzekNGWGs1bEljRlpsSWVNZ2x3ck1maGVYWFdYTnAybFVCWWlVSHNHNVU0V0pMVjg1bUxINGRrV2hUdHhwN3VwelozZlpVbTNYNVhqZS1GLVV1SHdfcXUtb2x3?oc=5",
+          "publishedAt": "2026-10-28T07:00:00.000Z",
+          "credibility": 88,
+          "breakdown": {
+            "sourceKind": "major_music_press",
+            "base": 70,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 88
+          }
+        },
+        {
+          "id": "robert-plant-384e4537",
+          "title": "Robert Plant confirms new North American tour with Saving Grace",
+          "sourceName": "Far Out Magazine",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMihgFBVV95cUxORzV1ekNiM3VSRjRFd05oSlFFRXphX3psdTN1RXg4SFFBdnBVeWpORDlZZ1BmRHByNXlKV01GbWhBTEpZd1pERkJZOS02eGt1RUt5MGZuWTlOMTlWakJKZVBpNXA0TUJSdHlvcDhycU5ZcHVYeXRwakxLY2tLNkxpdG1VVTNCZw?oc=5",
+          "publishedAt": "2026-06-10T07:00:00.000Z",
+          "credibility": 88,
+          "breakdown": {
+            "sourceKind": "major_music_press",
+            "base": 70,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 88
+          }
+        },
+        {
+          "id": "robert-plant-a35863a2",
+          "title": "Tickets go on sale Friday for Robert Plant, Saving Grace tour",
+          "sourceName": "Rapid City Journal",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQX1ZvT01HVGtZSTFfSWJCTVd6Tm5ucndMSkRXa3JvVUlMTFlrUXRPVm5YQVBzT1ZLdk9paVlrVXZGM3gwdmo1U1BIRjB3ck4weEhiTmZ4QTBhSzktaW5tNGRmb3lzaHpkeW1mSjBYOHpJQ19LM1FlMVZadmNidFBfLVMxclprcVpXU2VnQTNCTnJPRkUyMzE5aW5FS2VLTnh4MXE3VGUzOW1HUnhmY1E?oc=5",
+          "publishedAt": "2026-06-10T22:37:20.000Z",
+          "credibility": 56,
+          "breakdown": {
+            "sourceKind": "small_blog",
+            "base": 30,
+            "boosts": [
+              {
+                "label": "tickets on sale",
+                "delta": 8
+              }
+            ],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 56
+          }
+        },
+        {
+          "id": "robert-plant-5f7e95c9",
+          "title": "ROBERT PLANT & SAVING GRACE Announce June 2027 UK & Ireland Tour – LED ZEPPELIN Legend Returns For Five Spectacular Outdoor Shows!",
+          "sourceName": "https://theriffreport.co.uk/",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxQM3c4dzZYY0tkUTBER0tHTEpXbDFkYlNhUWhZZkxrMHRrSHprQ0p0YWwzOEZJVUhRWFhUQVlDVEhtdW04ZnQ5eEtlaWZTLXZjMWJhZnBlbGg0eUtoNjJsT084NnEzTWtUWW94VWw2d1VpRTBuNGlTUUxZZnFFRXdNbXhPSF9leHZyR0xnRlRqZXp5VEZHQTFaN2tJOTlHLXc0Wkh2NGlFd3NvWV84dEpyWjZRb04xWmhESjlZV0d1QmVtTXlnaFRZdU9EekdmWDJ5NlNBVl8wMi1lSHE3VHo2aHlkSlpMUFVnTzNjeUo3TXh6NmZPakVPZ0NlX2dzck9sZmZTcktNcXZiVjA?oc=5",
+          "publishedAt": "2026-11-04T19:40:09.000Z",
+          "credibility": 48,
+          "breakdown": {
+            "sourceKind": "small_blog",
+            "base": 30,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 48
+          }
+        }
+      ],
+      "nextOnSaleAt": "2026-11-06T10:00:00Z"
+    },
+    {
+      "artistId": "eric-clapton",
+      "status": "touring",
+      "verdict": "Verified European dates are on the books. Next: 2027-05-05 · Arena Zagreb, Zagreb (HR).",
+      "credibility": 88,
+      "citations": [
+        {
+          "sourceName": "Eric Clapton official tour page",
+          "sourceUrl": "https://ericclapton.com/pages/tour",
+          "publishedAt": null
+        }
+      ],
+      "upcoming": [
+        {
+          "id": "eric-clapton-2027-05-05-zagreb",
+          "date": "2027-05-05",
+          "venue": "Arena Zagreb",
+          "city": "Zagreb",
+          "countryCode": "HR",
+          "ticketUrl": "https://ericclapton.com/pages/tour",
+          "sourceName": "Eric Clapton official tour page",
+          "sourceUrl": "https://ericclapton.com/pages/tour",
+          "onSaleAt": null,
+          "soldOut": false,
+          "onSale": false
+        },
+        {
+          "id": "eric-clapton-2027-05-07-sofia",
+          "date": "2027-05-07",
+          "venue": "Arena 8888 Sofia",
+          "city": "Sofia",
+          "countryCode": "BG",
+          "ticketUrl": "https://ericclapton.com/pages/tour",
+          "sourceName": "Eric Clapton official tour page",
+          "sourceUrl": "https://ericclapton.com/pages/tour",
+          "onSaleAt": null,
+          "soldOut": false,
+          "onSale": false
+        },
+        {
+          "id": "eric-clapton-2027-05-10-budapest",
+          "date": "2027-05-10",
+          "venue": "MVM Dome",
+          "city": "Budapest",
+          "countryCode": "HU",
+          "ticketUrl": "https://ericclapton.com/pages/tour",
+          "sourceName": "Eric Clapton official tour page",
+          "sourceUrl": "https://ericclapton.com/pages/tour",
+          "onSaleAt": null,
+          "soldOut": false,
+          "onSale": false
+        },
+        {
+          "id": "eric-clapton-2027-05-12--d-",
+          "date": "2027-05-12",
+          "venue": "Atlas Arena",
+          "city": "Łódź",
+          "countryCode": "PL",
+          "ticketUrl": "https://www.ticketmaster.pl/event/eric-clapton-tickets/1755857939?language=en-us",
+          "sourceName": "Eric Clapton official tour page",
+          "sourceUrl": "https://ericclapton.com/pages/tour",
+          "onSaleAt": "2026-11-20T11:00:00Z",
+          "soldOut": false,
+          "onSale": true,
+          "tourName": "Eric Clapton"
+        },
+        {
+          "id": "eric-clapton-2027-05-17-birmingham",
+          "date": "2027-05-17",
+          "venue": "bp pulse LIVE",
+          "city": "Birmingham",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.ticketmaster.co.uk/eric-clapton-birmingham-17-05-2027/event/2300654CC1BC0E6F",
+          "sourceName": "Eric Clapton official tour page",
+          "sourceUrl": "https://ericclapton.com/pages/tour",
+          "onSaleAt": "2026-10-16T09:00:00Z",
+          "soldOut": false,
+          "onSale": true,
+          "tourName": "Eric Clapton"
+        },
+        {
+          "id": "eric-clapton-2027-05-20-london",
+          "date": "2027-05-20",
+          "venue": "Royal Albert Hall",
+          "city": "London",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.ticketmaster.co.uk/eric-clapton-london-20-05-2027/event/1F00654E2230AFCE",
+          "sourceName": "Eric Clapton official tour page",
+          "sourceUrl": "https://ericclapton.com/pages/tour",
+          "onSaleAt": "2026-10-16T09:00:00Z",
+          "soldOut": false,
+          "onSale": true,
+          "tourName": "Eric Clapton"
+        },
+        {
+          "id": "eric-clapton-2027-05-21-london",
+          "date": "2027-05-21",
+          "venue": "Royal Albert Hall",
+          "city": "London",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.ticketmaster.co.uk/eric-clapton-london-21-05-2027/event/1F00654E28BFB295",
+          "sourceName": "Eric Clapton official tour page",
+          "sourceUrl": "https://ericclapton.com/pages/tour",
+          "onSaleAt": "2026-10-16T09:00:00Z",
+          "soldOut": false,
+          "onSale": true,
+          "tourName": "Eric Clapton"
+        },
+        {
+          "id": "eric-clapton-2027-05-23-london",
+          "date": "2027-05-23",
+          "venue": "Royal Albert Hall",
+          "city": "London",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.ticketmaster.co.uk/eric-clapton-london-23-05-2027/event/1F00654E2DB1B45B",
+          "sourceName": "Eric Clapton official tour page",
+          "sourceUrl": "https://ericclapton.com/pages/tour",
+          "onSaleAt": "2026-10-16T09:00:00Z",
+          "soldOut": false,
+          "onSale": true,
+          "tourName": "Eric Clapton"
+        },
+        {
+          "id": "eric-clapton-2027-05-24-london",
+          "date": "2027-05-24",
+          "venue": "Royal Albert Hall",
+          "city": "London",
+          "countryCode": "GB",
+          "ticketUrl": "https://www.ticketmaster.co.uk/eric-clapton-london-24-05-2027/event/1F00654E31B7B5AD",
+          "sourceName": "Eric Clapton official tour page",
+          "sourceUrl": "https://ericclapton.com/pages/tour",
+          "onSaleAt": "2026-10-16T09:00:00Z",
+          "soldOut": false,
+          "onSale": true,
+          "tourName": "Eric Clapton"
+        }
+      ],
+      "upcomingUs": [],
+      "lastPlayed": {
+        "date": "2026-05-17",
+        "venue": "Olympiahalle",
+        "city": "Munich",
+        "country": "Germany",
+        "countryCode": "DE",
+        "sourceName": "Setlist.fm",
+        "sourceUrl": "https://www.setlist.fm/setlist/eric-clapton/2026/olympiahalle-munich-germany-1b4e3108.html",
+        "note": "Last night of his European Tour 2026. His later 2026 shows (Sep–Oct) were in the US, including Crossroads Guitar Festival, Austin, 26–27 Sep 2026."
+      },
+      "lastUsShow": {
+        "date": "2026-09-27",
+        "venue": "Moody Center",
+        "city": "Austin, TX",
+        "country": "United States",
+        "countryCode": "US",
+        "sourceName": "Setlist.fm",
+        "sourceUrl": "https://www.setlist.fm/setlist/eric-clapton/2026/moody-center-austin-tx-7376aaf5.html",
+        "note": "Verified last US show: Moody Center, Austin, TX on 27 Sep 2026."
+      },
+      "signals": [
+        {
+          "id": "eric-clapton-36a2b005",
+          "title": "Eric Clapton confirms new European tour dates for 2027",
+          "sourceName": "Far Out Magazine",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPUHNES3M3TV83WkxFVWlZcUNJNHl6cjNFalhWUW1qWEpleWVpUEJpTE9ZekxqZE1Xa1llaS1RLWxOblR3SVE3cHltME9sRHpNbzM5TFNjbXF6SFZxWEtCNDFLUGJMSzhKWkZ5NkphWG50UDVnZ1BZaWF1WHpPc282T0JuMHlBbjg?oc=5",
+          "publishedAt": "2026-11-17T08:00:00.000Z",
+          "credibility": 88,
+          "breakdown": {
+            "sourceKind": "major_music_press",
+            "base": 70,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 88
+          }
+        },
+        {
+          "id": "eric-clapton-c1433f84",
+          "title": "Eric Clapton Announces Expanded 2027 Tour Dates",
+          "sourceName": "Ultimate Classic Rock",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4wMXlnZm1SYUxvTk5QUHB5bWwzNWFBTlNmaF91cURpX0tpSVJMMHZqVGRJeXBBdHdzTXB4VWhSdW1RWlFBcFJXeXlPeFR0eFFIWWtNMlQzSmVOd3BGSFB2ZUpULW8tZ0pIVkZ2QXBn?oc=5",
+          "publishedAt": "2026-11-16T08:00:00.000Z",
+          "credibility": 88,
+          "breakdown": {
+            "sourceKind": "major_music_press",
+            "base": 70,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 88
+          }
+        },
+        {
+          "id": "eric-clapton-cff52373",
+          "title": "Eric Clapton confirms new UK tour for 2027",
+          "sourceName": "Far Out Magazine",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1EQ2RFMV9XUGFCYVVJN0N5RHNCX2I1eGI3LXp5d18wVnpzNUd3Y1dKMXY3Q1VBUW5WeW5ONHd6VWM2N09jZkdrYUk5dS1rQlBueV9Hbk5ibllWeHE0U3dQdkNlRXFjRW02TWY1SzJPLVpWNUtXSFlkOVBJVXZaZw?oc=5",
+          "publishedAt": "2026-10-13T07:00:00.000Z",
+          "credibility": 88,
+          "breakdown": {
+            "sourceKind": "major_music_press",
+            "base": 70,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 88
+          }
+        },
+        {
+          "id": "eric-clapton-954df889",
+          "title": "All Heritage Live festivals – with shows from Eric Clapton, Richard Ashcroft, Christina Aguilera – cancelled due to low ticket sales",
+          "sourceName": "NME",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxObDdtRnZ4bFRrNVNwdERJVUxlUkhsZ0ktbmdZT2NpMjkxN0p3MS1ITmlvTm5NYjYwam5iaUxoS1BvOE5tem9QS1U0RlZvdjBrZkxDTjhLODJGV09sOFRXLXV3SkNLbHhiR2ZyR1MwMXNUTXBZZS1sTVUwSzkxVXktbzViSzB0X1JLeGMzcFBUcEw3NVQxSVlERWZnMVhJSmVaenBXdEpEU3NEeDlzUy1hUmlTRFpuZ1p3U00zV3ZOZ19hLWUzZTY1WWNRVVJISkxUY3J4V3FQWlh5cnpiZTh1YkNDMlFQZjFZNVhucVJkdlJXYUNzZS1LOA?oc=5",
+          "publishedAt": "2026-07-14T07:00:00.000Z",
+          "credibility": 88,
+          "breakdown": {
+            "sourceKind": "major_music_press",
+            "base": 70,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 88
+          }
+        },
+        {
+          "id": "eric-clapton-592b761b",
+          "title": "Eric Clapton announces US tour dates",
+          "sourceName": "Louder",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9jYXVEV1RzUWg4Qkt1WUxZS3E0OFc0U2R2ZlJuNTkwMG8wd0NHNE81U2xRNnpURnUzWHh4cko4VmRUSU90Z1Q1S0hfc0tQbXNib2FnbHBuTVVRVkhjT3haNG9GVU5xVVBKdHQxdS1oZUVINFNqTnpPU2dB?oc=5",
+          "publishedAt": "2026-03-02T08:00:00.000Z",
+          "credibility": 88,
+          "breakdown": {
+            "sourceKind": "major_music_press",
+            "base": 70,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 88
+          }
+        },
+        {
+          "id": "eric-clapton-24dc1c7f",
+          "title": "Eric Clapton Tickets For Spring Shows In Birmingham And London On Sale 10am Today",
+          "sourceName": "Stereoboard.com",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9QOXBmNmNlenQ2bTJqVDcyUnlqOUhPUlR2dUVUWFJsZ3Y4bjM5N3hGejVVejhxSWpEZ3pyQk1wa1g4NEpBQkJIYXVQdnpYMHNKQ083RGR1eXA0ZzBLZGc?oc=5",
+          "publishedAt": "2026-10-16T07:00:00.000Z",
+          "credibility": 56,
+          "breakdown": {
+            "sourceKind": "small_blog",
+            "base": 30,
+            "boosts": [
+              {
+                "label": "tickets on sale",
+                "delta": 8
+              }
+            ],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 56
+          }
+        },
+        {
+          "id": "eric-clapton-f9d69909",
+          "title": "Eric Clapton to return to Birmingham for 2027 UK tour 50 years - https://www.birmingham-now.co.uk/",
+          "sourceName": "https://www.birmingham-now.co.uk/",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNWE94RnY3YTM2SnJnSk9GRG5wdHlyRTUteEc2TWV0RnlDbzBzMnRRTDd3Z3o4LTNMbGhLaThTdUVsNWUzN0tvbVRua0U5dzNJNzAyNnVoYzhoRnpvX3ZuNU5KQndxNkphS2hBQ3Y3b2lmd3AxUVhOMEdfcGtaUE9nSTdHTnZOVVRZOEdjeFNsRkRFLTNhMVZaVQ?oc=5",
+          "publishedAt": "2026-12-08T08:00:00.000Z",
+          "credibility": 48,
+          "breakdown": {
+            "sourceKind": "small_blog",
+            "base": 30,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 48
+          }
+        },
+        {
+          "id": "eric-clapton-d4c98e6c",
+          "title": "Eric Clapton European Tour 2027: New Dates & Tickets",
+          "sourceName": "https://www.thebluesmagazine.com/",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBSSDFvcDBXUUdqRzNTZEZmeWo1aDdVNHlJNUpyaUhDYk54ODFGRU13dFdiSWhWWGFIT2JidG5iZ19YZUdwdHU3MmlrNDZSNVJCelVQd1JoaFdDUlhrNTBhZ0E5NG5mUUpHRTRzX2FESktrSFNjWGc?oc=5",
+          "publishedAt": "2026-11-17T08:00:00.000Z",
+          "credibility": 48,
+          "breakdown": {
+            "sourceKind": "small_blog",
+            "base": 30,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 48
+          }
+        }
+      ],
+      "nextOnSaleAt": "2026-10-16T09:00:00Z"
+    },
+    {
+      "artistId": "mark-knopfler",
+      "status": "quiet",
+      "verdict": "No verified European dates announced.",
+      "credibility": null,
+      "citations": [
+        {
+          "sourceName": "Setlist.fm",
+          "sourceUrl": "https://www.setlist.fm/setlist/mark-knopfler/2019/arena-di-verona-verona-italy-7b9e3210.html",
+          "publishedAt": "2019-07-22"
+        }
+      ],
+      "upcoming": [],
+      "upcomingUs": [],
+      "lastPlayed": {
+        "date": "2019-07-22",
+        "venue": "Arena di Verona",
+        "city": "Verona",
+        "country": "Italy",
+        "countryCode": "IT",
+        "sourceName": "Setlist.fm",
+        "sourceUrl": "https://www.setlist.fm/setlist/mark-knopfler/2019/arena-di-verona-verona-italy-7b9e3210.html",
+        "note": "Last European date of the Down the Road Wherever Tour; the tour ended 25 Sep 2019 at Madison Square Garden, New York. He has since said he stopped touring. Setlist.fm also lists two minor later entries (17 Nov 2019, a filmed appearance with Brian Johnson at a Northumberland university; 17 Oct 2020, one song at an unknown Chichester venue), which are not counted as concerts."
+      },
+      "lastUsShow": {
+        "date": "2019-09-25",
+        "venue": "Madison Square Garden",
+        "city": "New York, NY",
+        "country": "United States",
+        "countryCode": "US",
+        "sourceName": "Wikipedia",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Down_the_Road_Wherever_Tour",
+        "note": "Verified last US show: Madison Square Garden, New York, NY on 25 Sep 2019."
+      },
+      "signals": [],
+      "nextOnSaleAt": null
+    },
+    {
+      "artistId": "david-gilmour",
+      "status": "quiet",
+      "verdict": "No verified European dates announced.",
+      "credibility": null,
+      "citations": [
+        {
+          "sourceName": "Wikipedia",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Luck_and_Strange_tour",
+          "publishedAt": "2024-10-15"
+        }
+      ],
+      "upcoming": [],
+      "upcomingUs": [],
+      "lastPlayed": {
+        "date": "2024-10-15",
+        "venue": "Royal Albert Hall",
+        "city": "London",
+        "country": "England, UK",
+        "countryCode": "GB",
+        "sourceName": "Wikipedia",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Luck_and_Strange_tour",
+        "note": "Last of six Royal Albert Hall nights (9–15 Oct 2024) on the Luck and Strange tour; the tour ended 10 Nov 2024 at Madison Square Garden, New York. He also sang at a memorial for Alan Yentob in a BBC studio in London on 5 Nov 2026, which was not a concert."
+      },
+      "lastUsShow": {
+        "date": "2024-11-10",
+        "venue": "Madison Square Garden",
+        "city": "New York, NY",
+        "country": "United States",
+        "countryCode": "US",
+        "sourceName": "Wikipedia",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Luck_and_Strange_(tour)",
+        "note": "Verified last US show: Madison Square Garden, New York, NY on 10 Nov 2024."
+      },
+      "signals": [],
+      "nextOnSaleAt": null
+    },
+    {
+      "artistId": "roger-waters",
+      "status": "quiet",
+      "verdict": "No verified European dates announced.",
+      "credibility": null,
+      "citations": [
+        {
+          "sourceName": "Wikipedia",
+          "sourceUrl": "https://en.wikipedia.org/wiki/This_Is_Not_a_Drill_Tour",
+          "publishedAt": "2023-06-10"
+        }
+      ],
+      "upcoming": [],
+      "upcomingUs": [],
+      "lastPlayed": {
+        "date": "2023-06-10",
+        "venue": "AO Arena",
+        "city": "Manchester",
+        "country": "England, UK",
+        "countryCode": "GB",
+        "sourceName": "Wikipedia",
+        "sourceUrl": "https://en.wikipedia.org/wiki/This_Is_Not_a_Drill_Tour",
+        "note": "Last European date of This Is Not a Drill; the tour ended 9 Dec 2023 in Quito, Ecuador. His 2026 appearances were in the US (SVA Theater New York 12 Apr 2026; Suffolk Theater Riverhead 22 Nov 2026). The 2027 LEGACY shows are performed by Harry Waters' band without Roger."
+      },
+      "lastUsShow": {
+        "date": "2026-11-22",
+        "venue": "Suffolk Theater",
+        "city": "Riverhead, NY",
+        "country": "United States",
+        "countryCode": "US",
+        "sourceName": "Setlist.fm",
+        "sourceUrl": "https://www.setlist.fm/setlist/roger-waters/2026/suffolk-theater-riverhead-ny-637d9e7b.html",
+        "note": "Verified last US show: Suffolk Theater, Riverhead, NY on 22 Nov 2026."
+      },
+      "signals": [],
+      "nextOnSaleAt": null
+    },
+    {
+      "artistId": "metallica",
+      "status": "quiet",
+      "verdict": "No verified European dates announced.",
+      "credibility": 88,
+      "citations": [
+        {
+          "sourceName": "Metallica official tour page",
+          "sourceUrl": "https://www.metallica.com/tour/2026-07-05-london-england.html",
+          "publishedAt": "2026-07-05"
+        }
+      ],
+      "upcoming": [],
+      "upcomingUs": [
+        {
+          "id": "metallica-2027-01-28-las-vegas-nv",
+          "date": "2027-01-28",
+          "venue": "Sphere",
+          "city": "Las Vegas, NV",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-01-28-2027/event/170064619015BB05",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-01-28-2027/event/170064619015BB05",
+          "onSaleAt": "2026-03-06T21:00:00Z",
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Life Burns Faster"
+        },
+        {
+          "id": "metallica-2027-01-30-las-vegas-nv",
+          "date": "2027-01-30",
+          "venue": "Sphere",
+          "city": "Las Vegas, NV",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-01-30-2027/event/1700646192ABBF9E",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-01-30-2027/event/1700646192ABBF9E",
+          "onSaleAt": "2026-03-06T21:00:00Z",
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Life Burns Faster"
+        },
+        {
+          "id": "metallica-2027-02-04-las-vegas-nv",
+          "date": "2027-02-04",
+          "venue": "Sphere",
+          "city": "Las Vegas, NV",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-02-04-2027/event/17006461A4E6DFE4",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-02-04-2027/event/17006461A4E6DFE4",
+          "onSaleAt": "2026-03-06T22:00:00Z",
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Life Burns Faster"
+        },
+        {
+          "id": "metallica-2027-02-06-las-vegas-nv",
+          "date": "2027-02-06",
+          "venue": "Sphere",
+          "city": "Las Vegas, NV",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-02-06-2027/event/17006461A5E1E1F1",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-02-06-2027/event/17006461A5E1E1F1",
+          "onSaleAt": "2026-03-06T22:00:00Z",
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Life Burns Faster"
+        },
+        {
+          "id": "metallica-2027-02-18-las-vegas-nv",
+          "date": "2027-02-18",
+          "venue": "Sphere",
+          "city": "Las Vegas, NV",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-02-18-2027/event/17006461A4E7DFEA",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-02-18-2027/event/17006461A4E7DFEA",
+          "onSaleAt": "2026-03-06T22:00:00Z",
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Life Burns Faster"
+        },
+        {
+          "id": "metallica-2027-02-20-las-vegas-nv",
+          "date": "2027-02-20",
+          "venue": "Sphere",
+          "city": "Las Vegas, NV",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-02-20-2027/event/17006461A5E1E1F5",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-02-20-2027/event/17006461A5E1E1F5",
+          "onSaleAt": "2026-03-06T22:00:00Z",
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Life Burns Faster"
+        },
+        {
+          "id": "metallica-2027-02-25-las-vegas-nv",
+          "date": "2027-02-25",
+          "venue": "Sphere",
+          "city": "Las Vegas, NV",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-02-25-2027/event/17006461A4E8DFEC",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-02-25-2027/event/17006461A4E8DFEC",
+          "onSaleAt": "2026-03-06T22:00:00Z",
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Life Burns Faster"
+        },
+        {
+          "id": "metallica-2027-02-27-las-vegas-nv",
+          "date": "2027-02-27",
+          "venue": "Sphere",
+          "city": "Las Vegas, NV",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-02-27-2027/event/17006461A5E2E1F9",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-02-27-2027/event/17006461A5E2E1F9",
+          "onSaleAt": "2026-03-06T22:00:00Z",
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Life Burns Faster"
+        },
+        {
+          "id": "metallica-2027-03-04-las-vegas-nv",
+          "date": "2027-03-04",
+          "venue": "Sphere",
+          "city": "Las Vegas, NV",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-03-04-2027/event/17006461A4E8DFF6",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-03-04-2027/event/17006461A4E8DFF6",
+          "onSaleAt": "2026-03-06T23:00:00Z",
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Life Burns Faster"
+        },
+        {
+          "id": "metallica-2027-03-06-las-vegas-nv",
+          "date": "2027-03-06",
+          "venue": "Sphere",
+          "city": "Las Vegas, NV",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-03-06-2027/event/17006461A5E2E1FD",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-03-06-2027/event/17006461A5E2E1FD",
+          "onSaleAt": "2026-03-06T23:00:00Z",
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Life Burns Faster"
+        },
+        {
+          "id": "metallica-2027-03-11-las-vegas-nv",
+          "date": "2027-03-11",
+          "venue": "Sphere",
+          "city": "Las Vegas, NV",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-03-11-2027/event/17006461A4E9DFF8",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-03-11-2027/event/17006461A4E9DFF8",
+          "onSaleAt": "2026-03-06T23:00:00Z",
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Life Burns Faster"
+        },
+        {
+          "id": "metallica-2027-03-13-las-vegas-nv",
+          "date": "2027-03-13",
+          "venue": "Sphere",
+          "city": "Las Vegas, NV",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-03-13-2027/event/17006461A5E3E208",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-03-13-2027/event/17006461A5E3E208",
+          "onSaleAt": "2026-03-06T23:00:00Z",
+          "soldOut": true,
+          "onSale": false,
+          "tourName": "Life Burns Faster"
+        },
+        {
+          "id": "metallica-2027-05-13-san-diego-ca",
+          "date": "2027-05-13",
+          "venue": "Snapdragon Stadium",
+          "city": "San Diego, CA",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/metallica-m72-world-tour-san-diego-california-05-13-2027/event/0A00652BF38BFCBB",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/metallica-m72-world-tour-san-diego-california-05-13-2027/event/0A00652BF38BFCBB",
+          "onSaleAt": "2026-09-25T17:00:00Z",
+          "soldOut": false,
+          "onSale": true,
+          "tourName": "M72 World Tour"
+        },
+        {
+          "id": "metallica-2027-05-18-el-paso-tx",
+          "date": "2027-05-18",
+          "venue": "Sun Bowl Stadium",
+          "city": "El Paso, TX",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/metallica-m72-world-tour-el-paso-texas-05-18-2027/event/0C00652E1C7A357B",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/metallica-m72-world-tour-el-paso-texas-05-18-2027/event/0C00652E1C7A357B",
+          "onSaleAt": "2026-09-25T16:00:00Z",
+          "soldOut": false,
+          "onSale": true,
+          "tourName": "M72 World Tour"
+        },
+        {
+          "id": "metallica-2027-05-22-san-antonio-tx",
+          "date": "2027-05-22",
+          "venue": "Alamodome",
+          "city": "San Antonio, TX",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/metallica-m72-world-tour-san-antonio-texas-05-22-2027/event/3A00652DE5A33846",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/metallica-m72-world-tour-san-antonio-texas-05-22-2027/event/3A00652DE5A33846",
+          "onSaleAt": "2026-09-25T15:00:00Z",
+          "soldOut": false,
+          "onSale": true,
+          "tourName": "M72 World Tour"
+        },
+        {
+          "id": "metallica-2027-05-26-fayetteville-ar",
+          "date": "2027-05-26",
+          "venue": "Donald W. Reynolds Razorback Stadium",
+          "city": "Fayetteville, AR",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/metallica-m72-world-tour-fayetteville-arkansas-05-26-2027/event/1B00651B92909FDF",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/metallica-m72-world-tour-fayetteville-arkansas-05-26-2027/event/1B00651B92909FDF",
+          "onSaleAt": "2026-09-25T15:00:00Z",
+          "soldOut": false,
+          "onSale": true,
+          "tourName": "M72 World Tour"
+        },
+        {
+          "id": "metallica-2027-05-29-kansas-city-mo",
+          "date": "2027-05-29",
+          "venue": "Arrowhead Stadium",
+          "city": "Kansas City, MO",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/metallica-m72-world-tour-kansas-city-missouri-05-29-2027/event/0600652CA7DC8453",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/metallica-m72-world-tour-kansas-city-missouri-05-29-2027/event/0600652CA7DC8453",
+          "onSaleAt": "2026-09-25T15:00:00Z",
+          "soldOut": false,
+          "onSale": true,
+          "tourName": "M72 World Tour"
+        },
+        {
+          "id": "metallica-2027-06-02-raleigh-nc",
+          "date": "2027-06-02",
+          "venue": "Carter-Finley Stadium",
+          "city": "Raleigh, NC",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/event/Z7r9jZ1AAvwAJ",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/event/Z7r9jZ1AAvwAJ",
+          "onSaleAt": "2026-09-25T14:00:00Z",
+          "soldOut": false,
+          "onSale": true,
+          "tourName": "M72 World Tour"
+        },
+        {
+          "id": "metallica-2027-06-05-indianapolis-in",
+          "date": "2027-06-05",
+          "venue": "Lucas Oil Stadium",
+          "city": "Indianapolis, IN",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/metallica-m72-world-tour-indianapolis-indiana-06-05-2027/event/0500652FDE41F8EC",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/metallica-m72-world-tour-indianapolis-indiana-06-05-2027/event/0500652FDE41F8EC",
+          "onSaleAt": "2026-09-25T14:00:00Z",
+          "soldOut": false,
+          "onSale": true,
+          "tourName": "M72 World Tour"
+        },
+        {
+          "id": "metallica-2027-06-08-orchard-park-ny",
+          "date": "2027-06-08",
+          "venue": "Highmark Stadium",
+          "city": "Orchard Park, NY",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/metallica-m72-world-tour-orchard-park-new-york-06-08-2027/event/0300652FEEBC2D96",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/metallica-m72-world-tour-orchard-park-new-york-06-08-2027/event/0300652FEEBC2D96",
+          "onSaleAt": "2026-09-25T14:00:00Z",
+          "soldOut": false,
+          "onSale": true,
+          "tourName": "M72 World Tour"
+        },
+        {
+          "id": "metallica-2027-06-12-madison-wi",
+          "date": "2027-06-12",
+          "venue": "Camp Randall Stadium",
+          "city": "Madison, WI",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/event/Z7r9jZ1AAvw0o",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/event/Z7r9jZ1AAvw0o",
+          "onSaleAt": "2026-09-25T15:00:00Z",
+          "soldOut": false,
+          "onSale": true,
+          "tourName": "M72 World Tour"
+        },
+        {
+          "id": "metallica-2027-06-15-cleveland-oh",
+          "date": "2027-06-15",
+          "venue": "Huntington Bank Field",
+          "city": "Cleveland, OH",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/metallica-m72-world-tour-cleveland-ohio-06-15-2027/event/0500652EF0CA330C",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/metallica-m72-world-tour-cleveland-ohio-06-15-2027/event/0500652EF0CA330C",
+          "onSaleAt": "2026-09-25T14:00:00Z",
+          "soldOut": false,
+          "onSale": true,
+          "tourName": "M72 World Tour"
+        },
+        {
+          "id": "metallica-2027-06-19-salt-lake-city-ut",
+          "date": "2027-06-19",
+          "venue": "Rice-Eccles Stadium",
+          "city": "Salt Lake City, UT",
+          "countryCode": "US",
+          "ticketUrl": "https://www.ticketmaster.com/metallica-m72-world-tour-salt-lake-city-utah-06-19-2027/event/1E00652F0259E857",
+          "sourceName": "Ticketmaster",
+          "sourceUrl": "https://www.ticketmaster.com/metallica-m72-world-tour-salt-lake-city-utah-06-19-2027/event/1E00652F0259E857",
+          "onSaleAt": "2026-09-25T16:00:00Z",
+          "soldOut": false,
+          "onSale": true,
+          "tourName": "M72 World Tour"
+        }
+      ],
+      "lastPlayed": {
+        "date": "2026-07-05",
+        "venue": "London Stadium",
+        "city": "London",
+        "country": "England, UK",
+        "countryCode": "GB",
+        "sourceName": "Metallica official tour page",
+        "sourceUrl": "https://www.metallica.com/tour/2026-07-05-london-england.html",
+        "note": "Second of two London Stadium nights (3 and 5 Jul 2026) and the M72 European leg finale. Later 2026 shows were the 'Life Burns Faster' US dates (Sphere Las Vegas, Mohegan Sun in Nov 2026)."
+      },
+      "lastUsShow": {
+        "date": "2026-11-21",
+        "venue": "Mohegan Sun Arena",
+        "city": "Uncasville, CT",
+        "country": "United States",
+        "countryCode": "US",
+        "sourceName": "Metallica official tour page",
+        "sourceUrl": "https://www.metallica.com/tour/2026-11-21-uncasville-connecticut.html",
+        "note": "Verified last US show: Mohegan Sun Arena, Uncasville, CT on 21 Nov 2026."
+      },
+      "signals": [
+        {
+          "id": "metallica-9c6795b5",
+          "title": "Metallica Announce 2027 North American Tour Dates with Limp Bizkit",
+          "sourceName": "Consequence of Sound",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9NUFAtYUZlQlBOckY1MFVwZUZLdk9xbEM0eXBtd3FyMmswb1JhaVNoRnRjQjE4T21vVVdZaE54WW1OSC16N1NGQ29Vdk15MnlyRk9DX0pqQzRDN2Jvb2VMYVMycXB6THVSTHAyY1p6WThRLVYxYXlYZTdfTUtaZw?oc=5",
+          "publishedAt": "2026-09-25T07:00:00.000Z",
+          "credibility": 88,
+          "breakdown": {
+            "sourceKind": "major_music_press",
+            "base": 70,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 88
+          }
+        },
+        {
+          "id": "metallica-19e882ba",
+          "title": "Metallica's M72 tour returns - with Limp Bizkit and Avatar",
+          "sourceName": "Louder",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBjbzUydlVvYzJ3Q1VEUEtYWkhWWmV5Q0dXVHBaRHNnbGNwM3JkVzctdnRmNGQ0aUtfS3R3REF6WDI4SjhqRHVxQTVpbkNXRVM4MnQxdThXUldWS29WVWJFRWFDZ1pSUDhiU25fbjM4dkJQdWlFam5Z?oc=5",
+          "publishedAt": "2026-09-16T07:00:00.000Z",
+          "credibility": 88,
+          "breakdown": {
+            "sourceKind": "major_music_press",
+            "base": 70,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 88
+          }
+        },
+        {
+          "id": "metallica-ddc5e74b",
+          "title": "Metallica Announce 2027 North American Tour Dates",
+          "sourceName": "Pitchfork",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNQl84cjdLSlczVThDa1RnLVRZbGJ5a3JaUHdlM0NpdE81NmlOWElTUGdVbV9SYm5UQlZFeW9KNHhILXpxVUhXSGcwc0JwQVBYR2s5TV9wZmF4eEUtOF9MYllKbGlpeC16SjBaMWZZbE1EU0JReEtlTFBYLWJmckw0QUhRTzI?oc=5",
+          "publishedAt": "2026-09-16T07:00:00.000Z",
+          "credibility": 88,
+          "breakdown": {
+            "sourceKind": "major_music_press",
+            "base": 70,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 88
+          }
+        },
+        {
+          "id": "metallica-a8c6eb67",
+          "title": "Metallica to Return to North America for More M72 Tour Dates in 2027",
+          "sourceName": "Rolling Stone",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQWXktNmUwRkxjS01XN2p5bXVwVXJ3NG5mTWtUd1BLZ2NFRU5yd0J0d0xCSF9tRWc2czh6SFlCaWdYQ3hVR3dHcEV3c3pRVFo4SWN4dkRfcWM0c2ZtRFhNSVdDT3dMV3lUcjMzTUJSSWUwRzJnY21QdFlGOHlmV1hhbVFlMHF1U1lyTkNVaGJlQk1NT0I4?oc=5",
+          "publishedAt": "2026-09-16T07:00:00.000Z",
+          "credibility": 88,
+          "breakdown": {
+            "sourceKind": "major_music_press",
+            "base": 70,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 88
+          }
+        },
+        {
+          "id": "metallica-1604975",
+          "title": "Metallica announce 2027 North American stadium tour with Limp Bizkit",
+          "sourceName": "Far Out Magazine",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPaTN6OXlETVBsSWJUSXl0U0pCendLOTNuaTZIWFd2eE5YeVE3bDVrYjhjNHB4c0tEa0lGSjFVWE55d01vSjJTMlRocTJLdkdnTVZfTzFDMzI5dzM5UnJHN2xZOC1XUlBMT3k4NzdkYS1lak1KdjhMSHBfSGdMUW5LRDNneW1sc01GZ2dqTUhLVVlIZ1RZ?oc=5",
+          "publishedAt": "2026-09-16T07:00:00.000Z",
+          "credibility": 88,
+          "breakdown": {
+            "sourceKind": "major_music_press",
+            "base": 70,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 88
+          }
+        },
+        {
+          "id": "metallica-1ee27bee",
+          "title": "Metallica Announces 12-Show North American Stadium Tour for 2027",
+          "sourceName": "TicketNews",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNWmswQVUtemxGLXJuV25YbXB3c1pDdm93Nk5XX0JVRVN2LWFuN0EwQ01CRC1Rc1g4UHFTUGRKaTBrUC1ZSnB0ZFN6M3VEUmlDaDF3RW9FY2pudDNienBNRnJIa0sxUEhNcjJLcWtQWXpqV2NnakhwRFhvUFdaS054ME5DVnpvcDJWb2dsZExvTG9FTzVIVmR6MENLcWc5WGNKVHc?oc=5",
+          "publishedAt": "2026-12-23T15:20:58.000Z",
+          "credibility": 48,
+          "breakdown": {
+            "sourceKind": "small_blog",
+            "base": 30,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 48
+          }
+        },
+        {
+          "id": "metallica-577dae14",
+          "title": "Metallica announces 2027 M72 World Tour, here's how to get tickets",
+          "sourceName": "USA Today",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNaW5CQjl4OExPTGROaHg2YkdldUlqNkRCMTVQOXFIaXctRjBoUXUzSXc3SUl1Smo3V3J3VmxtS215cmJmMi1fTnp6MjRsUG0wVHBTZ0NwYlZNMWFjZEt4TDBVZlpSbElQRVpBWVJtY3hVelVwMGRiTWtPRElaa1JEQlgwWG9IYlZuRlpRd0pUQzBYNHRqVUxlZUMtVjNMODJTc1V0Wjhpb3JlWnhRY3NmcWxqcnEtVVl6V3hzV2FJSDlEMmZad2hHQkJWMGZNdVI2NDJ1bXp5cFFabGM?oc=5",
+          "publishedAt": "2026-09-21T07:00:00.000Z",
+          "credibility": 48,
+          "breakdown": {
+            "sourceKind": "small_blog",
+            "base": 30,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 48
+          }
+        },
+        {
+          "id": "metallica-db65d50b",
+          "title": "Metallica: M72 World Tour: Where and when to buy tickets to see Metallica, tour dates, and more",
+          "sourceName": "Yahoo",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPem5jZXNyTTZiLW90Yl9mV1oxdlJuUTl2OGZyX1JycGV5ZzVJVlhOUGNVSTlCTnRlRG9lRmdMQUtkTGtpX0drX1ZnNmhEbmE4RVRQSDB2VU1mOXlYTkZQRDdPUFJ6Z0pOZWd1Y0ozd2J4R1BEUzQ3RF9vanB3N3lpY0l6RjZlMzFNR3pMUy1IeGNveUhHX2Z4NExrTEJhMXRtMFVyejUwM1VxRENLbUhjX3RlSXFqbHI1bV9waVY0TlI3ZFo5STU4M3VHd2tGRzdBbk5zbnpvSFJTa1RQN1VEa21yQ1NEdkZrNTQtSw?oc=5",
+          "publishedAt": "2026-09-21T07:00:00.000Z",
+          "credibility": 48,
+          "breakdown": {
+            "sourceKind": "small_blog",
+            "base": 30,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 18,
+            "total": 48
+          }
+        }
+      ],
+      "nextOnSaleAt": null
+    },
+    {
+      "artistId": "guns-n-roses",
+      "status": "quiet",
+      "verdict": "No verified European dates announced.",
+      "credibility": 70,
+      "citations": [
+        {
+          "sourceName": "Guns N' Roses official past dates",
+          "sourceUrl": "https://gunsnroses.com/pages/tour-past-dates",
+          "publishedAt": "2026-07-03"
+        }
+      ],
+      "upcoming": [],
+      "upcomingUs": [],
+      "lastPlayed": {
+        "date": "2026-07-03",
+        "venue": "Accor Arena",
+        "city": "Paris",
+        "country": "France",
+        "countryCode": "FR",
+        "sourceName": "Guns N' Roses official past dates",
+        "sourceUrl": "https://gunsnroses.com/pages/tour-past-dates",
+        "note": "Wrapped their World Tour 2026 European arena run in Paris on 3 July 2026. In October 2026 on SiriusXM's Trunk Nation (reported by American Songwriter), Slash confirmed Guns N' Roses are taking 2027 off the road to work on new material, while Slash tours Europe solo in summer 2027."
+      },
+      "lastUsShow": {
+        "date": "2026-11-01",
+        "venue": "Hollywood Bowl",
+        "city": "Los Angeles, CA",
+        "country": "United States",
+        "countryCode": "US",
+        "sourceName": "Guns N' Roses official past dates",
+        "sourceUrl": "https://gunsnroses.com/pages/tour-past-dates",
+        "note": "Verified last US show: Hollywood Bowl, Los Angeles, CA on 1 Nov 2026."
+      },
+      "signals": [
+        {
+          "id": "guns-n-roses-f717a137",
+          "title": "Guns N' Roses announce stadium tour in Australia and New Zealand with Airbourne",
+          "sourceName": "Louder",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPaURSMVlldy14Y3pWOEg2QXREOGphOVJNb3hzVl9vdzd2c0xBT3pfcnJLREtxXzNjbW0yLXNfcmtOX2Vxa3I0a1RkcDJrU1hsaFRYbFJfN2Y4Qzk5R3pJcE5pZ1cwWWtDeGNzdVcwWWlyY1dJZUJDVXpHNWxXc2NKOXpqa3ZpYzRSaWVzZjlYU1IyYzdPSGc?oc=5",
+          "publishedAt": "2026-03-05T08:00:00.000Z",
+          "credibility": 70,
+          "breakdown": {
+            "sourceKind": "major_music_press",
+            "base": 70,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 0,
+            "total": 70
+          }
+        }
+      ],
+      "nextOnSaleAt": null
+    },
+    {
+      "artistId": "dire-straits",
+      "status": "quiet",
+      "verdict": "Quiet. No verified reunion announced. Latest cited note: They might be Gen-Z's new favourite band, but the chances of a Dire Straits reunion are \"nil\"",
+      "credibility": 22,
+      "citations": [
+        {
+          "sourceName": "Yahoo",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQcFhhS2lGUERRLUNWVGxmRmpSRG5ETTBOeWNzZV81Z08tRVpTUGlTRDIwTl9RYW5BZDhhS1hBN3Q1Z3oyM0hkZU9IdEJBVjBtZjNDNFIwSTItdmhQZFM4dVVkQ05ENmlydnFiSnhmQnRvOEFPWVMzR2tpWDVfQlZ4aHduTkxxc2lwcWlhT2VrNkt4aVFXbkh1cA?oc=5",
+          "publishedAt": "2026-06-09T07:00:00.000Z"
+        }
+      ],
+      "upcoming": [],
+      "upcomingUs": [],
+      "lastPlayed": {
+        "date": "1992-10-09",
+        "venue": "Estadio de La Romareda",
+        "city": "Zaragoza",
+        "country": "Spain",
+        "countryCode": "ES",
+        "sourceName": "Wikipedia",
+        "sourceUrl": "https://en.wikipedia.org/wiki/On_Every_Street_Tour",
+        "note": "Final concert of the On Every Street Tour and the band's last show. No Dire Straits reunion performance since; Knopfler did not attend the 2018 Rock Hall induction and no performance took place there. Current 'Dire Straits Experience' / 'Dire Straits Legacy' shows are tribute-style acts."
+      },
+      "lastUsShow": {
+        "date": "1992-04-06",
+        "venue": "Veterans Memorial Coliseum",
+        "city": "Portland, OR",
+        "country": "United States",
+        "countryCode": "US",
+        "sourceName": "Wikipedia",
+        "sourceUrl": "https://en.wikipedia.org/wiki/On_Every_Street_Tour",
+        "note": "Verified last US show: Veterans Memorial Coliseum, Portland, OR on 6 Apr 1992."
+      },
+      "signals": [
+        {
+          "id": "dire-straits-56820351",
+          "title": "They might be Gen-Z's new favourite band, but the chances of a Dire Straits reunion are \"nil\"",
+          "sourceName": "Yahoo",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQcFhhS2lGUERRLUNWVGxmRmpSRG5ETTBOeWNzZV81Z08tRVpTUGlTRDIwTl9RYW5BZDhhS1hBN3Q1Z3oyM0hkZU9IdEJBVjBtZjNDNFIwSTItdmhQZFM4dVVkQ05ENmlydnFiSnhmQnRvOEFPWVMzR2tpWDVfQlZ4aHduTkxxc2lwcWlhT2VrNkt4aVFXbkh1cA?oc=5",
+          "publishedAt": "2026-06-09T07:00:00.000Z",
+          "credibility": 22,
+          "breakdown": {
+            "sourceKind": "small_blog",
+            "base": 30,
+            "boosts": [],
+            "penalties": [
+              {
+                "label": "might",
+                "delta": -8
+              }
+            ],
+            "corroboration": 0,
+            "total": 22
+          }
+        }
+      ],
+      "nextOnSaleAt": null
+    },
+    {
+      "artistId": "pink-floyd",
+      "status": "quiet",
+      "verdict": "Quiet. No verified reunion or European dates announced.",
+      "credibility": null,
+      "citations": [],
+      "upcoming": [],
+      "upcomingUs": [],
+      "lastPlayed": {
+        "date": "2005-07-02",
+        "venue": "Hyde Park (Live 8)",
+        "city": "London",
+        "country": "England, UK",
+        "countryCode": "GB",
+        "sourceName": "Wikipedia",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Live_8_concert,_London",
+        "note": "Live 8 London: the classic line-up (Gilmour, Waters, Wright, Mason) reunited, and the last time all four played together. Last tour show: 29 Oct 1994, Earls Court, London. Later partial reunion: 10 May 2007, Barbican Centre, London ('The Madcap's Last Laugh' Syd Barrett tribute), where Gilmour, Wright and Mason played 'Arnold Layne' with Andy Bell; Waters played separately that night, so it was not the full band."
+      },
+      "lastUsShow": {
+        "date": "1994-07-18",
+        "venue": "Giants Stadium",
+        "city": "East Rutherford, NJ",
+        "country": "United States",
+        "countryCode": "US",
+        "sourceName": "Wikipedia",
+        "sourceUrl": "https://en.wikipedia.org/wiki/The_Division_Bell_Tour",
+        "note": "Verified last US show: Giants Stadium, East Rutherford, NJ on 18 Jul 1994."
+      },
+      "signals": [],
+      "nextOnSaleAt": null
+    },
+    {
+      "artistId": "led-zeppelin",
+      "status": "quiet",
+      "verdict": "Quiet. No verified reunion announced. Latest cited note: Led Zeppelin reunion: Robert Plant says one-off show was always his plan",
+      "credibility": 70,
+      "citations": [
+        {
+          "sourceName": "Gold Radio",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9nWEFNcF84RVVKaFFrZ0NFbTdDdlk3NHl0LVY0MVgzYmNzM2wzY3F3VHNabTgwZzJSaFJwQlB3M19CcFFEYUVJcE92SmEzNmNXNHBnc0xRQ2dpSXRZOF82a2NPSl9RMXZNenpOUzYtaUpoa1E1aVNlLVBFTQ?oc=5",
+          "publishedAt": "2026-10-19T07:00:00.000Z"
+        }
+      ],
+      "upcoming": [],
+      "upcomingUs": [],
+      "lastPlayed": {
+        "date": "2007-12-10",
+        "venue": "The O2 Arena",
+        "city": "London",
+        "country": "England, UK",
+        "countryCode": "GB",
+        "sourceName": "Wikipedia",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Ahmet_Ertegun_Tribute_Concert",
+        "note": "Ahmet Ertegun Tribute Concert, a one-off reunion with Jason Bonham on drums; the last time the surviving members played together. Last tour show in Europe: Tour Over Europe, 1980."
+      },
+      "lastUsShow": {
+        "date": "1988-05-14",
+        "venue": "Madison Square Garden",
+        "city": "New York, NY",
+        "country": "United States",
+        "countryCode": "US",
+        "sourceName": "Led Zeppelin official site",
+        "sourceUrl": "https://www.ledzeppelin.com/event/may-14-1988",
+        "note": "Verified last US show: Madison Square Garden, New York, NY on 14 May 1988."
+      },
+      "signals": [
+        {
+          "id": "led-zeppelin-d694b0f3",
+          "title": "Led Zeppelin reunion: Robert Plant says one-off show was always his plan",
+          "sourceName": "Gold Radio",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9nWEFNcF84RVVKaFFrZ0NFbTdDdlk3NHl0LVY0MVgzYmNzM2wzY3F3VHNabTgwZzJSaFJwQlB3M19CcFFEYUVJcE92SmEzNmNXNHBnc0xRQ2dpSXRZOF82a2NPSl9RMXZNenpOUzYtaUpoa1E1aVNlLVBFTQ?oc=5",
+          "publishedAt": "2026-10-19T07:00:00.000Z",
+          "credibility": 70,
+          "breakdown": {
+            "sourceKind": "major_music_press",
+            "base": 70,
+            "boosts": [],
+            "penalties": [],
+            "corroboration": 0,
+            "total": 70
+          }
+        }
+      ],
+      "nextOnSaleAt": null
+    }
+  ]
+}
